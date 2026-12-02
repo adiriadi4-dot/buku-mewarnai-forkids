@@ -216,11 +216,34 @@
       box-shadow: 0 5px 0 #BE123C;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      transition: transform 0.12s;
+      min-width: 245px;
+      transition: transform 0.12s, background 0.2s;
     }
-    .btn-generate:active { transform: translateY(3px); box-shadow: 0 2px 0 #BE123C; }
-    .btn-generate:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-generate:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #BE123C; }
+    .btn-generate:disabled {
+      background: linear-gradient(135deg, #64748B, #475569);
+      box-shadow: 0 4px 0 #334155;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #FEF3C7;
+      border: 2px solid #FCD34D;
+      color: #92400E;
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-banner.show { display: flex; }
 
     .chips-row {
       margin-top: 14px;
@@ -318,7 +341,7 @@
     .ai-loader {
       position: absolute;
       inset: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -590,7 +613,6 @@
       cursor: pointer;
     }
 
-    /* Floating Sparkle & Confetti */
     .sparkle {
       position: fixed;
       pointer-events: none;
@@ -646,12 +668,16 @@
         </button>
       </div>
 
+      <div id="statusBanner" class="status-banner">
+        <span id="statusBannerText">⏳ Server AI sedang menyiapkan kuota berikutnya...</span>
+      </div>
+
       <div class="chips-row">
         <span>💡 Ide Cepat:</span>
         <button class="chip" onclick="useIdea('Kucing lucu naik roket ke bulan dikelilingi bintang')">🐱 Kucing Roket</button>
         <button class="chip" onclick="useIdea('Dinosaurus ramah makan es krim raksasa')">🦖 Dino Es Krim</button>
         <button class="chip" onclick="useIdea('Putri duyung tersenyum bersama kura-kura laut')">🧜‍♀️ Putri Duyung</button>
-        <button class="chip" onclick="useIdea('Mobil pemadam kebakaran lucu dengan senyum ceria')">🚒 Pemadam</button>
+        <button class="chip" onclick="useIdea('Gajah kecil mandi ceria di sungai dengan semprotan air')">🐘 Gajah Mandi</button>
         <button class="chip" onclick="useIdea('Unicorn terbang di atas pelangi dan awan lembut')">🦄 Unicorn</button>
         <span style="margin-left:auto;">Template Gratis:</span>
         <button class="chip" onclick="loadBuiltInTemplate('rocket')">🚀 Roket</button>
@@ -674,7 +700,7 @@
           <div class="ai-loader" id="aiLoader">
             <div class="magic-wand">🪄</div>
             <h3 id="loaderText" style="margin:12px 0 4px; font-size:20px;">AI Sedang Menggambar Sketsa...</h3>
-            <p style="margin:0; color:var(--muted); font-size:14px;">Menyiapkan garis hitam-putih bersih agar mudah diwarnai</p>
+            <p id="loaderSub" style="margin:0; color:var(--muted); font-size:14px;">Menyiapkan garis hitam-putih bersih agar mudah diwarnai</p>
           </div>
         </div>
       </div>
@@ -731,9 +757,7 @@
           Pindai kode QRIS di bawah ini menggunakan aplikasi e-wallet atau mobile banking Anda:
         </p>
 
-        <div class="qris-frame" id="qrisDisplayBox">
-          <!-- QRIS Image dari Admin akan tampil otomatis di sini; jika belum diunggah, tampil SVG QRIS siap scan -->
-        </div>
+        <div class="qris-frame" id="qrisDisplayBox"></div>
 
         <div style="font-size:12px; color:#475569; margin-top:6px;">
           ID Perangkat Anda: <strong id="deviceIdLabel">DEV-0000</strong>
@@ -763,7 +787,6 @@
         <button class="close-x" onclick="closeModal('adminModal')">✕</button>
       </div>
 
-      <!-- Pin Gate -->
       <div id="adminPinView">
         <p style="font-size:14px; color:var(--muted); margin-top:0;">
           Masukkan PIN Admin untuk mengelola gambar QRIS dan membuat kode voucher kredit pembeli.
@@ -772,7 +795,6 @@
         <button class="btn-generate" style="width:100%; justify-content:center;" onclick="verifyAdminPin()">Buka Panel Admin</button>
       </div>
 
-      <!-- Admin Content -->
       <div id="adminPanelView" style="display:none;">
         <div style="background:#F8FAFC; padding:12px; border-radius:14px; border:2px solid #E2E8F0; margin-bottom:14px;">
           <strong style="font-size:14px;">1. Unggah Gambar QRIS DANA Anda</strong>
@@ -798,7 +820,7 @@
         </div>
 
         <div style="background:#F8FAFC; padding:12px; border-radius:14px; border:2px solid #E2E8F0;">
-          <strong style="font-size:14px;">3. Opsional: Gemini API Key (Mode Pro)</strong>
+          <strong style="font-size:14px;">3. Opsional: Gemini API Key (Tanpa Antrean 45 Detik)</strong>
           <input id="geminiKeyInput" type="password" class="redeem-input" style="width:100%; margin-top:6px; text-transform:none;" placeholder="AIzaSy... (Kosongkan untuk Mode Gratis)" />
           <button class="btn-sub" style="width:100%; margin-top:8px;" onclick="saveGeminiKey()">Simpan API Key</button>
         </div>
@@ -811,15 +833,16 @@
        KONFIGURASI PENJUAL (ADMIN)
        ========================================================== */
     const ADMIN_PIN = "ADMIN2026";
-    const WA_ADMIN_NUMBER = "6281937143398"; // Untuk tombol konfirmasi WA
+    const WA_ADMIN_NUMBER = "6281937143398";
     const SECRET_SALT = "KRAYON-AJAIB-2026-SALT";
-
-    // Variabel ini otomatis terisi permanen jika Anda menekan tombol "Unduh File HTML Permanen" di Panel Admin
     const EMBEDDED_QRIS_DATA_URL = "";
 
     /* ==========================================================
-       MANAJEMEN KREDIT & PERANGKAT
+       MANAJEMEN KREDIT, PERANGKAT & COOLDOWN SERVER AI
        ========================================================== */
+    const FREE_COOLDOWN_SECONDS = 46; // Sedikit di atas batas 45 detik server gratis
+    let cooldownTimer = null;
+
     function getDeviceId() {
       let id = localStorage.getItem("ka_device_id");
       if (!id) {
@@ -832,7 +855,7 @@
     function getCredits() {
       const saved = localStorage.getItem("ka_credits");
       if (saved === null) {
-        localStorage.setItem("ka_credits", "10"); // 10 kredit awal saat pembelian
+        localStorage.setItem("ka_credits", "10");
         return 10;
       }
       return parseInt(saved, 10) || 0;
@@ -844,9 +867,50 @@
       document.getElementById("creditCount").textContent = clean;
     }
 
+    function startCooldown(seconds = FREE_COOLDOWN_SECONDS) {
+      if (localStorage.getItem("ka_gemini_key")) return; // Mode Gemini Pro tidak butuh jeda 45 detik
+      const until = Date.now() + seconds * 1000;
+      localStorage.setItem("ka_cooldown_until", String(until));
+      updateCooldownUI();
+    }
+
+    function updateCooldownUI() {
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      const btn = document.getElementById("btnGenerate");
+      const banner = document.getElementById("statusBanner");
+      const bannerText = document.getElementById("statusBannerText");
+
+      const tick = () => {
+        if (localStorage.getItem("ka_gemini_key")) {
+          btn.disabled = false;
+          btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
+          banner.classList.remove("show");
+          clearInterval(cooldownTimer);
+          return;
+        }
+        const until = parseInt(localStorage.getItem("ka_cooldown_until") || "0", 10);
+        const rem = Math.ceil((until - Date.now()) / 1000);
+        if (rem > 0) {
+          btn.disabled = true;
+          btn.innerHTML = `⏳ Siap dalam ${rem} dtk...`;
+          banner.classList.add("show");
+          bannerText.textContent = `⏳ Jeda server AI gratis (${rem} detik) agar gambar tidak gagal & kredit Anda tetap aman.`;
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
+          banner.classList.remove("show");
+          clearInterval(cooldownTimer);
+        }
+      };
+
+      tick();
+      cooldownTimer = setInterval(tick, 500);
+    }
+
     const DEVICE_ID = getDeviceId();
     document.getElementById("deviceIdLabel").textContent = DEVICE_ID;
     setCredits(getCredits());
+    updateCooldownUI();
 
     /* ==========================================================
        TAMPILAN QRIS & VOUCHER TOP-UP (+5 KREDIT = Rp 10.000)
@@ -858,7 +922,6 @@
       if (customQris) {
         box.innerHTML = `<img src="${customQris}" alt="QRIS Pembayaran" />`;
       } else {
-        // Placeholder QRIS visual siap scan sebelum gambar QRIS asli diunggah Admin
         box.innerHTML = `
           <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <rect width="200" height="200" fill="#ffffff"/>
@@ -891,7 +954,6 @@
       document.getElementById(id).classList.remove("show");
     }
 
-    // Hash sederhana berbasis ID Perangkat + Nomor Urut Voucher
     function computeVoucherCode(deviceId, batchNum) {
       const raw = `${deviceId.trim().toUpperCase()}|${batchNum}|${SECRET_SALT}`;
       let h1 = 0x811c9dc5;
@@ -923,7 +985,6 @@
         return;
       }
 
-      // Cek kecocokan untuk batch 1 s/d 200
       let valid = false;
       for (let b = 1; b <= 200; b++) {
         if (computeVoucherCode(DEVICE_ID, b) === code) {
@@ -975,7 +1036,7 @@
       reader.onload = function(e) {
         localStorage.setItem("ka_custom_qris", e.target.result);
         renderQrisDisplay();
-        alert("Gambar QRIS berhasil diperbarui! Anda juga dapat menekan tombol 'Unduh File HTML Permanen' agar QRIS tersimpan permanen saat di-upload ke GitHub.");
+        alert("Gambar QRIS berhasil diperbarui! Tekan 'Unduh File HTML Permanen' agar QRIS tersimpan permanen untuk di-upload ke GitHub.");
       };
       reader.readAsDataURL(file);
     }
@@ -1016,11 +1077,12 @@
     function saveGeminiKey() {
       const key = document.getElementById("geminiKeyInput").value.trim();
       localStorage.setItem("ka_gemini_key", key);
+      updateCooldownUI();
       alert("Pengaturan API Key berhasil disimpan.");
     }
 
     /* ==========================================================
-       KANVAS MEWARNAI 2 LAPIS (SUPPORT SENTUHAN HP/TABLET)
+       KANVAS MEWARNAI 2 LAPIS
        ========================================================== */
     const colorCanvas = document.getElementById("colorLayer");
     const lineCanvas = document.getElementById("lineLayer");
@@ -1124,7 +1186,6 @@
       setTimeout(() => el.remove(), 700);
     }
 
-    // Flood Fill yang menghormati garis hitam di lineLayer
     function floodFill(startX, startY, hexColor) {
       const w = colorCanvas.width;
       const h = colorCanvas.height;
@@ -1135,7 +1196,6 @@
       const data = colorImg.data;
 
       const startIdx = (startY * w + startX) * 4;
-      // Jangan isi jika mengenai garis hitam tebal
       if (lineData[startIdx] < 90 && lineData[startIdx + 1] < 90 && lineData[startIdx + 2] < 90) return;
 
       const rTarget = data[startIdx], gTarget = data[startIdx + 1], bTarget = data[startIdx + 2];
@@ -1158,7 +1218,6 @@
         visited[pos] = 1;
 
         const idx = pos * 4;
-        // Batas garis hitam
         if (lineData[idx] < 110 && lineData[idx + 1] < 110 && lineData[idx + 2] < 110) continue;
 
         if (
@@ -1229,7 +1288,7 @@
     window.addEventListener("touchend", handleEnd);
 
     /* ==========================================================
-       GENERATOR GAMBAR AI (POTONG 1 KREDIT PER GENERATE)
+       GENERATOR GAMBAR AI + DETEKSI GAMBAR ERROR/LIMIT
        ========================================================== */
     async function generateAIImage() {
       const credits = getCredits();
@@ -1284,15 +1343,21 @@
 
         await loadLineArtToCanvas(imgSrc);
 
-        // Potong 1 kredit setelah gambar berhasil dimuat
+        // Berhasil! Potong 1 kredit dan mulai cooldown 46 detik untuk mode gratis
         setCredits(credits - 1);
         document.getElementById("artTitle").textContent = "🎨 " + promptText;
         launchConfetti();
+        startCooldown(FREE_COOLDOWN_SECONDS);
       } catch (err) {
-        alert("Koneksi AI sedang sibuk. Kredit Anda tidak terpotong, silakan coba klik lagi.");
+        if (err && err.message === "RATE_LIMIT_IMAGE") {
+          startCooldown(FREE_COOLDOWN_SECONDS);
+          alert("Server AI gratis sedang dalam masa jeda 45 detik. Kredit Anda TIDAK terpotong. Silakan tunggu hitungan mundur selesai lalu klik lagi.");
+        } else {
+          alert("Koneksi AI sedang sibuk. Kredit Anda tidak terpotong, silakan coba klik lagi.");
+        }
       } finally {
-        btn.disabled = false;
         loader.classList.remove("show");
+        updateCooldownUI();
       }
     }
 
@@ -1301,22 +1366,42 @@
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
-          cCtx.fillStyle = "#FFFFFF";
-          cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
-          lCtx.fillStyle = "#FFFFFF";
-          lCtx.fillRect(0, 0, lineCanvas.width, lineCanvas.height);
+          // Deteksi gambar peringatan limit Pollinations (dimensi banner 1024x512 atau rasio 2:1, bukan 4:3)
+          if (!src.startsWith("data:") && Math.abs((img.naturalWidth / img.naturalHeight) - 2.0) < 0.05) {
+            reject(new Error("RATE_LIMIT_IMAGE"));
+            return;
+          }
 
-          lCtx.drawImage(img, 0, 0, lineCanvas.width, lineCanvas.height);
+          // Uji pada kanvas sementara sebelum menimpa kanvas anak
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = lineCanvas.width;
+          tempCanvas.height = lineCanvas.height;
+          const tCtx = tempCanvas.getContext("2d");
+          tCtx.fillStyle = "#FFFFFF";
+          tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+          tCtx.drawImage(img, 0, 0, tempCanvas.width, tempCanvas.height);
 
-          // Bersihkan piksel abu-abu menjadi hitam/putih murni agar Flood Fill rapi
-          const imgData = lCtx.getImageData(0, 0, lineCanvas.width, lineCanvas.height);
+          const imgData = tCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
           const d = imgData.data;
+          let blackPixels = 0;
+
           for (let i = 0; i < d.length; i += 4) {
             const avg = (d[i] + d[i + 1] + d[i + 2]) / 3;
             const v = avg < 175 ? 0 : 255;
+            if (v === 0) blackPixels++;
             d[i] = d[i + 1] = d[i + 2] = v;
             d[i + 3] = 255;
           }
+
+          // Jika piksel hitam terlalu banyak (>38%, biasanya blok hitam error banner), tolak tanpa potong kredit
+          const blackRatio = blackPixels / (tempCanvas.width * tempCanvas.height);
+          if (!src.startsWith("data:") && blackRatio > 0.38) {
+            reject(new Error("RATE_LIMIT_IMAGE"));
+            return;
+          }
+
+          cCtx.fillStyle = "#FFFFFF";
+          cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
           lCtx.putImageData(imgData, 0, 0);
           undoStack = [];
           document.getElementById("undoCount").textContent = "0";
@@ -1343,27 +1428,22 @@
 
       if (type === "rocket") {
         document.getElementById("artTitle").textContent = "🚀 Roket Luar Angkasa Ceria";
-        // Badan Roket
         lCtx.beginPath();
         lCtx.moveTo(400, 90);
         lCtx.quadraticCurveTo(490, 220, 460, 410);
         lCtx.lineTo(340, 410);
         lCtx.quadraticCurveTo(310, 220, 400, 90);
         lCtx.stroke();
-        // Jendela
         lCtx.beginPath();
         lCtx.arc(400, 250, 42, 0, Math.PI * 2);
         lCtx.stroke();
-        // Sayap Kiri & Kanan
         lCtx.beginPath();
         lCtx.moveTo(342, 330); lCtx.lineTo(280, 420); lCtx.lineTo(340, 400);
         lCtx.moveTo(458, 330); lCtx.lineTo(520, 420); lCtx.lineTo(460, 400);
         lCtx.stroke();
-        // Api Roket
         lCtx.beginPath();
         lCtx.moveTo(360, 410); lCtx.quadraticCurveTo(400, 520, 440, 410);
         lCtx.stroke();
-        // Planet & Bintang
         lCtx.beginPath();
         lCtx.arc(170, 170, 45, 0, Math.PI * 2);
         lCtx.stroke();
@@ -1457,7 +1537,6 @@
     }
 
     function launchConfetti() {
-      const emojis = ["🎉", "🌟", "🎨", "✨", "🎈"];
       for (let i = 0; i < 24; i++) {
         setTimeout(() => {
           spawnSparkle(Math.random() * window.innerWidth, Math.random() * (window.innerHeight * 0.7));
@@ -1465,7 +1544,6 @@
       }
     }
 
-    // Inisialisasi Awal
     initPalette();
     loadBuiltInTemplate("rocket");
   </script>
