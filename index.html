@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Belajar Bergambar & Lembar Kerja Cetak + Kredit Winme</title>
+  <title>Studio Belajar Bergambar & Lembar Kerja Cetak</title>
   <style>
     :root {
       --bg: #f0f7ff;
@@ -43,11 +43,6 @@
       border-radius: 20px;
       box-shadow: 0 12px 28px rgba(29, 78, 216, 0.2);
       margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
     }
 
     .top-banner h1 {
@@ -60,35 +55,6 @@
       margin: 0;
       font-size: 14px;
       opacity: 0.96;
-    }
-
-    .credit-pill {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      border-radius: 14px;
-      padding: 10px 16px;
-      text-align: right;
-      min-width: 210px;
-    }
-
-    .credit-pill .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      opacity: 0.9;
-    }
-
-    .credit-pill .value {
-      font-size: 20px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .credit-pill .sub {
-      font-size: 12px;
-      opacity: 0.92;
-      margin-top: 2px;
     }
 
     .panel {
@@ -211,95 +177,6 @@
     .btn-secondary {
       background: #0ea5e9;
       color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1.5px solid #cbd5e1;
-    }
-
-    .credit-grid {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .qr-card {
-      background: #f8fafc;
-      border: 2px solid #93c5fd;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .qr-card img {
-      width: 196px;
-      height: 196px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 10px;
-      border-radius: 10px;
-      background: #ffffff;
-      padding: 6px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .qr-caption {
-      font-size: 12px;
-      font-weight: 700;
-      color: #1e3a8a;
-      line-height: 1.4;
-    }
-
-    .topup-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .ledger-table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
-    table.ledger {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    table.ledger th,
-    table.ledger td {
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      text-align: left;
-    }
-
-    table.ledger th {
-      background: #eff6ff;
-      color: #1e3a8a;
-      font-weight: 700;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .badge-paid {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-wd {
-      background: #fef3c7;
-      color: #92400e;
     }
 
     .worksheet {
@@ -520,13 +397,6 @@
     }
 
     @media (max-width: 780px) {
-      .credit-grid {
-        grid-template-columns: 1fr;
-      }
-      .qr-card img {
-        width: 180px;
-        height: 180px;
-      }
       .grid-items,
       .coloring-grid {
         grid-template-columns: 1fr;
@@ -545,8 +415,7 @@
         padding: 0;
       }
       .top-banner,
-      .panel,
-      .no-print {
+      .panel {
         display: none !important;
       }
       .worksheet {
@@ -562,12 +431,7 @@
     <div class="top-banner">
       <div>
         <h1>🌈 Studio Belajar Bergambar & Lembar Kerja Cetak</h1>
-        <p>Mewarnai, Menulis, Membaca, Berhitung, Penjumlahan, Pengurangan, Perkalian & Pembagian — siap di-download & dicetak.</p>
-      </div>
-      <div class="credit-pill">
-        <div class="label">Saldo Kredit Admin</div>
-        <div class="value" id="creditBalanceDisplay">10 Kredit</div>
-        <div class="sub">Penampungan & WD via Winme</div>
+        <p>Mewarnai, Menulis, Membaca, Berhitung, Penjumlahan, Pengurangan, Perkalian & Pembagian — siap diunduh dan dicetak.</p>
       </div>
     </div>
 
@@ -612,7 +476,7 @@
         <button class="btn btn-primary" id="btnGenerate">🎲 Acak Gambar & Soal</button>
         <button class="btn btn-amber" id="btnToggleKey">👁️ Tampilkan Kunci</button>
         <button class="btn btn-success" id="btnPrint">🖨️ Cetak / Simpan PDF</button>
-        <button class="btn btn-secondary" id="btnDownloadHtml">⬇️ Download Lembar (.html)</button>
+        <button class="btn btn-secondary" id="btnDownloadHtml">⬇️ Unduh Lembar (.html)</button>
       </div>
     </div>
 
@@ -633,58 +497,6 @@
       <div class="ws-footer">
         <span>Studio Belajar Bergambar — Siap Cetak A4 / PDF</span>
         <span>Kunci Jawaban: <strong id="keyStatusText">Tersembunyi</strong></span>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-top: 20px;">
-      <div class="panel-title">💳 Pembayaran Kredit Admin & Catatan WD (Winme)</div>
-      <div class="credit-grid">
-        <div class="qr-card">
-          <img src="qr-kredit.png" alt="QR Pembayaran Kredit" onerror="this.src='qr-kredit.jpg'" />
-          <div class="qr-caption">Scan QR Pembayaran Kredit<br />Dana ditampung & di-WD ke rekening via Winme</div>
-        </div>
-
-        <div>
-          <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.55;">
-            Gunakan QR di samping untuk pembayaran paket kredit, lalu catat penambahan kredit dan penarikan dana (<strong>WD</strong>) ke rekening bank melalui saldo penampungan <strong>Winme</strong> di bawah ini:
-          </p>
-
-          <div class="options-grid" style="margin-bottom: 10px;">
-            <div class="field">
-              <label for="creditAmount">Jumlah Kredit (+)</label>
-              <select id="creditAmount">
-                <option value="10">+10 Kredit</option>
-                <option value="25" selected>+25 Kredit</option>
-                <option value="50">+50 Kredit</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="wdAmountRp">Nominal WD ke Rekening (Rp)</label>
-              <input type="number" id="wdAmountRp" value="100000" min="10000" step="5000" />
-            </div>
-          </div>
-
-          <div class="topup-controls">
-            <button class="btn btn-primary" id="btnAddCredit">➕ Konfirmasi Kredit Masuk</button>
-            <button class="btn btn-amber" id="btnRecordWd">🏦 Catat WD ke Rekening (Winme)</button>
-            <button class="btn btn-outline" id="btnResetLedger">🔄 Reset Catatan</button>
-          </div>
-
-          <div class="ledger-table-wrap">
-            <table class="ledger">
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Aktivitas</th>
-                  <th>Kredit</th>
-                  <th>Nominal WD (Rp)</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="ledgerBody"></tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -791,38 +603,12 @@
 
     let currentMode = "coloring";
     let showKey = false;
-    let creditBalance = 10;
-    let ledgerEntries = [
-      {
-        time: "Awal",
-        activity: "Saldo Kredit Awal Admin",
-        credit: "+10",
-        wd: "-",
-        statusType: "paid",
-        statusText: "Aktif"
-      }
-    ];
 
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const formatRp = (num) => "Rp" + Number(num || 0).toLocaleString("id-ID");
 
     function renderEmojis(emoji, count) {
       return Array.from({ length: count }, () => `<span class="emoji-token">${emoji}</span>`).join("");
-    }
-
-    function updateCreditUI() {
-      document.getElementById("creditBalanceDisplay").textContent = `${creditBalance} Kredit`;
-      const tbody = document.getElementById("ledgerBody");
-      tbody.innerHTML = ledgerEntries.map(item => `
-        <tr>
-          <td>${item.time}</td>
-          <td>${item.activity}</td>
-          <td><strong>${item.credit}</strong></td>
-          <td>${item.wd}</td>
-          <td><span class="badge badge-${item.statusType}">${item.statusText}</span></td>
-        </tr>
-      `).join("");
     }
 
     function generateWorksheet() {
@@ -1027,52 +813,7 @@
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById("btnAddCredit").addEventListener("click", () => {
-      const addVal = parseInt(document.getElementById("creditAmount").value, 10);
-      creditBalance += addVal;
-      const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      ledgerEntries.unshift({
-        time: nowStr,
-        activity: "Top-up Kredit via QR",
-        credit: `+${addVal}`,
-        wd: "-",
-        statusType: "paid",
-        statusText: "Masuk"
-      });
-      updateCreditUI();
-    });
-
-    document.getElementById("btnRecordWd").addEventListener("click", () => {
-      const wdVal = parseInt(document.getElementById("wdAmountRp").value, 10) || 0;
-      const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      ledgerEntries.unshift({
-        time: nowStr,
-        activity: "WD Rekening via Winme",
-        credit: "-",
-        wd: formatRp(wdVal),
-        statusType: "wd",
-        statusText: "Dicatat WD"
-      });
-      updateCreditUI();
-    });
-
-    document.getElementById("btnResetLedger").addEventListener("click", () => {
-      creditBalance = 10;
-      ledgerEntries = [
-        {
-          time: "Awal",
-          activity: "Saldo Kredit Awal Admin",
-          credit: "+10",
-          wd: "-",
-          statusType: "paid",
-          statusText: "Aktif"
-        }
-      ];
-      updateCreditUI();
-    });
-
     generateWorksheet();
-    updateCreditUI();
   </script>
 </body>
 </html>
