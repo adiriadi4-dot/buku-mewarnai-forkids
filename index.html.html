@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KrayonAjaib AI - Buku Mewarnai & Kanvas Anak</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (ramah anak) & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF untuk Ekspor PDF A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        kid: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        skykid: '#38BDF8',
+                        sun: '#FACC15',
+                        coral: '#FB7185',
+                        mint: '#34D399',
+                        grape: '#A78BFA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #F0F9FF;
+            background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Mencegah scroll halaman saat anak menggambar di kanvas pada HP/Tablet */
+        #coloringCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+        .tool-btn-active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 0 0 #0284C7;
+            border-color: #0284C7 !important;
+            background-color: #E0F2FE !important;
+            color: #0369A1 !important;
+        }
+        .swatch-active {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #0EA5E9;
+            z-index: 10;
+        }
+        /* Custom scrollbar untuk palet */
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 999px;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER CERIA -->
+    <header class="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-yellow-300 text-amber-900 rounded-2xl flex items-center justify-center shadow-md rotate-3 border-2 border-white">
+                    <i class="fa-solid fa-palette text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-none flex items-center gap-1.5">
+                        KrayonAjaib <span class="bg-yellow-300 text-amber-950 text-xs px-2 py-0.5 rounded-full font-extrabold">AI</span>
+                    </h1>
+                    <p class="text-xs text-sky-100 mt-0.5 hidden sm:block">Buat Gambar & Warnai Langsung di Layar atau Cetak PDF!</p>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Cepat Header (Simpan & PDF) -->
+            <div class="flex items-center gap-2">
+                <button onclick="downloadPNG()" class="bg-emerald-400 hover:bg-emerald-500 active:scale-95 text-emerald-950 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-md border-b-4 border-emerald-600 flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-image"></i>
+                    <span class="hidden md:inline">Simpan</span> PNG
+                </button>
+                <button onclick="exportToPDF()" class="bg-amber-300 hover:bg-amber-400 active:scale-95 text-amber-950 font-bold px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-md border-b-4 border-amber-500 flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Unduh PDF A4</span>
+                </button>
+                <button onclick="printCanvas()" title="Cetak Langsung" class="bg-white/20 hover:bg-white/30 active:scale-95 text-white font-bold p-2.5 rounded-2xl text-sm transition-all hidden sm:flex items-center justify-center">
+                    <i class="fa-solid fa-print text-base"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col gap-5">
+
+        <!-- BAGIAN 1: GENERATOR IDE GAMBAR AI -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-100">
+            <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+                <!-- Input Teks Ide -->
+                <div class="flex-1 relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-sky-500">
+                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                    </div>
+                    <input type="text" id="promptInput" 
+                        placeholder="Ketik ide gambarmu... contoh: Kucing lucu naik roket ke bulan" 
+                        class="w-full pl-11 pr-4 py-3.5 bg-sky-50/70 border-2 border-sky-200 focus:border-sky-500 focus:bg-white rounded-2xl text-base font-medium text-slate-800 placeholder-slate-400 focus:outline-none transition-all"
+                        onkeypress="if(event.key === 'Enter') generateAIColoringPage()">
+                </div>
+
+                <!-- Pilihan Tingkat Kerumitan Garis -->
+                <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl shrink-0">
+                    <button type="button" id="levelEasyBtn" onclick="setDifficulty('easy')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-600 shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-shapes"></i> PAUD / TK (Mudah)
+                    </button>
+                    <button type="button" id="levelMediumBtn" onclick="setDifficulty('medium')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-star"></i> Anak SD (Detail)
+                    </button>
+                </div>
+
+                <!-- Tombol Buat Gambar AI -->
+                <button id="generateBtn" onclick="generateAIColoringPage()" class="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 active:scale-95 text-white font-bold px-6 py-3.5 rounded-2xl shadow-md border-b-4 border-rose-700 flex items-center justify-center gap-2 text-base shrink-0 transition-all">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Buat Gambar AI!</span>
+                </button>
+            </div>
+
+            <!-- Chip Inspirasi Ide Cepat & Template Instan -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-500 mr-1"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>Ide Cepat:</span>
+                
+                <button onclick="useIdeaChip('Kucing lucu naik roket ke bulan dikelilingi bintang')" class="text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-full transition-all">
+                    🚀 Kucing Naik Roket
+                </button>
+                <button onclick="useIdeaChip('Dinosaurus T-Rex tersenyum makan es krim cone besar')" class="text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full transition-all">
+                    🦖 Dino Makan Es Krim
+                </button>
+                <button onclick="useIdeaChip('Putri duyung ceria bermain dengan ikan kecil dan kerang di laut')" class="text-xs font-semibold bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 px-3 py-1.5 rounded-full transition-all">
+                    🧜‍♀️ Putri Duyung
+                </button>
+                <button onclick="useIdeaChip('Mobil pemadam kebakaran tersenyum dengan tangga dan selang air')" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-full transition-all">
+                    🚒 Pemadam Kebakaran
+                </button>
+                <button onclick="useIdeaChip('Unicorn imut melompat di atas pelangi dan awan lembut')" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-full transition-all">
+                    🦄 Unicorn Pelangi
+                </button>
+
+                <!-- Pemisah & Tombol Gambar Bawaan Instan (Tanpa Tunggu AI) -->
+                <div class="ml-auto flex items-center gap-1.5">
+                    <span class="text-[11px] text-slate-400 hidden sm:inline">Atau coba instan:</span>
+                    <button onclick="loadBuiltInTemplate('rocket')" class="text-xs font-bold bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-700 px-2.5 py-1.5 rounded-xl border border-slate-200 transition-all" title="Muat gambar roket instan">
+                        🎨 Template Roket
+                    </button>
+                    <button onclick="loadBuiltInTemplate('dino')" class="text-xs font-bold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 px-2.5 py-1.5 rounded-xl border border-slate-200 transition-all" title="Muat gambar dinosaurus instan">
+                        🦕 Template Dino
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Notifikasi Status / Error -->
+            <div id="statusBanner" class="hidden mt-3 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i id="statusBannerIcon" class="fa-solid fa-circle-info"></i>
+                    <span id="statusBannerText">Pesan status</span>
+                </div>
+                <button onclick="hideStatusBanner()" class="opacity-70 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: AREA KERJA MEWARNAI (KANVAS DI ATAS PADA MOBILE, DI KIRI/TENGAH PADA DESKTOP) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start flex-1">
+            
+            <!-- KOLOM KANVAS GAMBAR (8 Kolom di Desktop, Urutan ke-1 di Mobile/Tablet) -->
+            <div class="lg:col-span-8 flex flex-col items-center">
+                <div class="w-full bg-white p-3 sm:p-4 rounded-3xl shadow-lg border-2 border-sky-100 relative flex flex-col items-center">
+                    
+                    <!-- Label Judul Gambar Aktif -->
+                    <div class="w-full flex items-center justify-between mb-2.5 px-1">
+                        <span id="currentArtworkTitle" class="text-sm sm:text-base font-bold text-slate-700 truncate max-w-[70%]">
+                            🎨 Roket Luar Angkasa Ceria
+                        </span>
+                        <span id="activeToolBadge" class="text-xs font-bold bg-sky-100 text-sky-700 px-3 py-1 rounded-full flex items-center gap-1.5">
+                            <i class="fa-solid fa-fill-drip"></i> Mode: Ember Cat
+                        </span>
+                    </div>
+
+                    <!-- Wrapper Kanvas dengan Rasio 4:3 Ramah Cetak A4 -->
+                    <div id="canvasWrapper" class="relative w-full max-w-[760px] aspect-[4/3] bg-white rounded-2xl border-2 border-dashed border-slate-300 overflow-hidden shadow-inner flex items-center justify-center">
+                        <canvas id="coloringCanvas" width="800" height="600" class="w-full h-full object-contain block"></canvas>
+
+                        <!-- Overlay Loading saat AI sedang menggambar -->
+                        <div id="loadingOverlay" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
+                            <div class="w-16 h-16 rounded-full bg-sky-100 text-sky-500 flex items-center justify-center mb-3 animate-bounce shadow-md">
+                                <i class="fa-solid fa-paintbrush text-3xl"></i>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Robot Pelukis AI Sedang Menggambar...</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xs">Menyiapkan garis hitam-putih yang rapi untuk kamu warnai. Tunggu sebentar ya!</p>
+                            <div class="w-48 h-2.5 bg-slate-200 rounded-full overflow-hidden mt-4">
+                                <div class="h-full bg-gradient-to-r from-sky-400 via-pink-400 to-amber-400 w-full animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Singkat Sentuhan di Bawah Kanvas -->
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-2.5 text-center">
+                        <i class="fa-solid fa-hand-pointer text-sky-400 mr-1"></i>
+                        Gunakan <strong>Ember Cat</strong> untuk mewarnai area secara instan dengan satu sentuhan, atau pilih <strong>Kuas</strong> untuk mewarnai bebas!
+                    </p>
+                </div>
+            </div>
+
+            <!-- KOLOM ALAT & PALET WARNA (4 Kolom di Desktop, Urutan ke-2 di Bawah Kanvas pada Mobile/Tablet) -->
+            <div class="lg:col-span-4 flex flex-col gap-4">
+                
+                <!-- Panel Alat Mewarnai -->
+                <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-sky-100">
+                    <h2 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-toolbox text-sky-500"></i> Alat Mewarnai
+                    </h2>
+
+                    <!-- Grid Tombol Alat Utama (Besar & Mudah Ditekan Jari Anak) -->
+                    <div class="grid grid-cols-3 gap-2.5 mb-3">
+                        <button id="toolBucket" onclick="selectTool('bucket')" class="tool-btn tool-btn-active flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs transition-all">
+                            <i class="fa-solid fa-fill-drip text-xl mb-1 text-sky-500"></i>
+                            <span>Ember Cat</span>
+                        </button>
+                        <button id="toolBrush" onclick="selectTool('brush')" class="tool-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs transition-all">
+                            <i class="fa-solid fa-paintbrush text-xl mb-1 text-rose-500"></i>
+                            <span>Kuas Spidol</span>
+                        </button>
+                        <button id="toolEraser" onclick="selectTool('eraser')" class="tool-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs transition-all">
+                            <i class="fa-solid fa-eraser text-xl mb-1 text-amber-500"></i>
+                            <span>Penghapus</span>
+                        </button>
+                    </div>
+
+                    <!-- Pilihan Ukuran Kuas (Muncul relevan untuk Kuas & Penghapus) -->
+                    <div id="brushSizeControl" class="mb-3 p-2.5 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-600">Ukuran Kuas:</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="setBrushSize(6, this)" class="size-btn w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:border-sky-400">
+                                <span class="w-2 h-2 rounded-full bg-slate-800 block"></span>
+                            </button>
+                            <button onclick="setBrushSize(14, this)" class="size-btn w-8 h-8 rounded-xl bg-sky-100 border-2 border-sky-500 flex items-center justify-center">
+                                <span class="w-3.5 h-3.5 rounded-full bg-sky-600 block"></span>
+                            </button>
+                            <button onclick="setBrushSize(26, this)" class="size-btn w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:border-sky-400">
+                                <span class="w-5 h-5 rounded-full bg-slate-800 block"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Undo & Reset Warna -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="undoBtn" onclick="undoAction()" disabled class="py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 disabled:opacity-40 disabled:pointer-events-none text-amber-800 border border-amber-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Urungkan (<span id="undoCount">0</span>)</span>
+                        </button>
+                        <button onclick="openResetConfirm()" class="py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Hapus Warna</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Palet 28 Warna Ceria + Warna Kustom -->
+                <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-sky-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-swatchbook text-rose-500"></i> Pilih Warna Ceria
+                        </h2>
+                        <!-- Preview Warna Aktif + Custom Color Picker -->
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-full transition-all" title="Pilih warna bebas lainnya">
+                            <span id="currentColorDot" class="w-4 h-4 rounded-full border border-white shadow-sm" style="background-color: #EF4444;"></span>
+                            <span class="text-[11px] font-bold text-slate-700">+ Kustom</span>
+                            <input type="color" id="customColorInput" value="#EF4444" class="sr-only" oninput="selectCustomColor(this.value)">
+                        </label>
+                    </div>
+
+                    <!-- Grid 28 Warna Ramah Anak -->
+                    <div id="paletteGrid" class="grid grid-cols-7 gap-2.5 p-1">
+                        <!-- Diisi otomatis lewat JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL KONFIRMASI RESET WARNA (Pengganti confirm()) -->
+    <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl border-2 border-rose-100">
+            <div class="w-14 h-14 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-eraser text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">Ulangi Mewarnai?</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Semua warna yang sudah kamu buat akan dihapus dan kembali ke gambar hitam-putih awal.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeResetConfirm()" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+                <button onclick="resetColors()" class="py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PREVIEW / KONFIRMASI UNDUH PDF A4 -->
+    <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-amber-200">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                    <i class="fa-solid fa-file-pdf text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 leading-tight">Cetak Lembar Mewarnai A4</h3>
+                    <p class="text-xs text-slate-500">Siap dicetak untuk belajar atau tugas sekolah</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Judul Lembar Kerja (Opsional)</label>
+                    <input type="text" id="pdfTitleInput" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500" value="Lembar Mewarnai Kreatif">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Nama Anak (Kosongkan jika ingin diisi manual setelah dicetak)</label>
+                    <input type="text" id="pdfStudentName" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:border-sky-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closePdfModal()" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+                <button onclick="generateAndDownloadPDF()" class="py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-sm shadow-md flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> Unduh PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. KONFIGURASI & STATE APLIKASI
+        // ==========================================
+        const canvas = document.getElementById('coloringCanvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        let currentTool = 'bucket';       // 'bucket' | 'brush' | 'eraser'
+        let currentColor = '#EF4444';     // Merah cerah default
+        let brushSize = 14;               // Ukuran kuas default
+        let difficulty = 'easy';          // 'easy' (PAUD/TK) | 'medium' (SD)
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        // Menyimpan snapshot gambar garis hitam-putih asli untuk fitur "Hapus Warna"
+        let baseLineArtData = null;
+
+        // Undo Stack (maksimal 15 langkah agar hemat memori di HP)
+        const MAX_UNDO = 15;
+        let undoStack = [];
+
+        // 28 Palet Warna Cerah Ramah Anak
+        const KID_COLORS = [
+            '#EF4444', '#F97316', '#F59E0B', '#FACC15', '#84CC16', '#22C55E', '#10B981',
+            '#14B8A6', '#06B6D4', '#0EA5E9', '#3B82F6', '#6366F1', '#8B5CF6', '#A855F7',
+            '#D946EF', '#EC4899', '#F43F5E', '#FDA4AF', '#FDE047', '#BEF264', '#67E8F9',
+            '#93C5FD', '#C4B5FD', '#FDBA74', '#D97706', '#92400E', '#64748B', '#1E293B'
+        ];
+
+        // ==========================================
+        // 2. INISIALISASI PALET & KANVAS
+        // ==========================================
+        function initPalette() {
+            const grid = document.getElementById('paletteGrid');
+            grid.innerHTML = KID_COLORS.map((hex, idx) => `
+                <button type="button" 
+                    onclick="selectColor('${hex}', this)" 
+                    class="color-swatch w-full aspect-square rounded-full border-2 border-white shadow-sm transition-transform active:scale-90 ${idx === 0 ? 'swatch-active' : ''}" 
+                    style="background-color: ${hex};"
+                    aria-label="Warna ${hex}">
+                </button>
+            `).join('');
+        }
+
+        function selectColor(hex, btnEl) {
+            currentColor = hex;
+            document.getElementById('currentColorDot').style.backgroundColor = hex;
+            document.getElementById('customColorInput').value = hex;
+
+            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('swatch-active'));
+            if (btnEl) btnEl.classList.add('swatch-active');
+
+            // Otomatis keluar dari mode penghapus jika memilih warna
+            if (currentTool === 'eraser') {
+                selectTool('bucket');
+            }
+        }
+
+        function selectCustomColor(hex) {
+            currentColor = hex;
+            document.getElementById('currentColorDot').style.backgroundColor = hex;
+            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('swatch-active'));
+            if (currentTool === 'eraser') selectTool('bucket');
+        }
+
+        function selectTool(tool) {
+            currentTool = tool;
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('tool-btn-active'));
+            
+            const badge = document.getElementById('activeToolBadge');
+            if (tool === 'bucket') {
+                document.getElementById('toolBucket').classList.add('tool-btn-active');
+                badge.innerHTML = '<i class="fa-solid fa-fill-drip"></i> Mode: Ember Cat';
+            } else if (tool === 'brush') {
+                document.getElementById('toolBrush').classList.add('tool-btn-active');
+                badge.innerHTML = '<i class="fa-solid fa-paintbrush"></i> Mode: Kuas Spidol';
+            } else if (tool === 'eraser') {
+                document.getElementById('toolEraser').classList.add('tool-btn-active');
+                badge.innerHTML = '<i class="fa-solid fa-eraser"></i> Mode: Penghapus';
+            }
+        }
+
+        function setBrushSize(size, btnEl) {
+            brushSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.className = 'size-btn w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:border-sky-400';
+                b.querySelector('span').classList.remove('bg-sky-600');
+                b.querySelector('span').classList.add('bg-slate-800');
+            });
+            btnEl.className = 'size-btn w-8 h-8 rounded-xl bg-sky-100 border-2 border-sky-500 flex items-center justify-center';
+            btnEl.querySelector('span').classList.remove('bg-slate-800');
+            btnEl.querySelector('span').classList.add('bg-sky-600');
+        }
+
+        function setDifficulty(level) {
+            difficulty = level;
+            const easyBtn = document.getElementById('levelEasyBtn');
+            const medBtn = document.getElementById('levelMediumBtn');
+            if (level === 'easy') {
+                easyBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-600 shadow-sm transition-all flex items-center justify-center gap-1.5';
+                medBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5';
+            } else {
+                medBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sky-600 shadow-sm transition-all flex items-center justify-center gap-1.5';
+                easyBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5';
+            }
+        }
+
+        function useIdeaChip(text) {
+            document.getElementById('promptInput').value = text;
+            generateAIColoringPage();
+        }
+
+        // ==========================================
+        // 3. SISTEM UNDO & RESET
+        // ==========================================
+        function saveUndoState() {
+            if (undoStack.length >= MAX_UNDO) {
+                undoStack.shift(); // Buang langkah paling lama
+            }
+            undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+            updateUndoUI();
+        }
+
+        function undoAction() {
+            if (undoStack.length === 0) return;
+            const prevData = undoStack.pop();
+            ctx.putImageData(prevData, 0, 0);
+            updateUndoUI();
+        }
+
+        function updateUndoUI() {
+            const btn = document.getElementById('undoBtn');
+            document.getElementById('undoCount').textContent = undoStack.length;
+            btn.disabled = undoStack.length === 0;
+        }
+
+        function openResetConfirm() {
+            document.getElementById('resetConfirmModal').classList.remove('hidden');
+            document.getElementById('resetConfirmModal').classList.add('flex');
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('resetConfirmModal').classList.add('hidden');
+            document.getElementById('resetConfirmModal').classList.remove('flex');
+        }
+
+        function resetColors() {
+            if (baseLineArtData) {
+                saveUndoState();
+                ctx.putImageData(baseLineArtData, 0, 0);
+            }
+            closeResetConfirm();
+        }
+
+        // ==========================================
+        // 4. INTERAKSI KANVAS (MOUSE & TOUCH HP/TABLET)
+        // ==========================================
+        function getCanvasCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            let clientX, clientY;
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+
+            return {
+                x: Math.floor((clientX - rect.left) * scaleX),
+                y: Math.floor((clientY - rect.top) * scaleY)
+            };
+        }
+
+        function handlePointerDown(e) {
+            e.preventDefault();
+            const { x, y } = getCanvasCoords(e);
+
+            if (currentTool === 'bucket') {
+                saveUndoState();
+                floodFill(x, y, currentColor);
+            } else {
+                saveUndoState();
+                isDrawing = true;
+                lastX = x;
+                lastY = y;
+                drawStroke(x, y, x, y);
+            }
+        }
+
+        function handlePointerMove(e) {
+            if (!isDrawing || currentTool === 'bucket') return;
+            e.preventDefault();
+            const { x, y } = getCanvasCoords(e);
+            drawStroke(lastX, lastY, x, y);
+            lastX = x;
+            lastY = y;
+        }
+
+        function handlePointerUp() {
+            isDrawing = false;
+        }
+
+        function drawStroke(x1, y1, x2, y2) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = brushSize;
+
+            if (currentTool === 'eraser') {
+                ctx.strokeStyle = '#FFFFFF';
+            } else {
+                ctx.strokeStyle = currentColor;
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Event Listeners Mouse & Sentuhan
+        canvas.addEventListener('mousedown', handlePointerDown);
+        canvas.addEventListener('mousemove', handlePointerMove);
+        window.addEventListener('mouseup', handlePointerUp);
+
+        canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+        canvas.addEventListener('touchmove', handlePointerMove, { passive: false });
+        window.addEventListener('touchend', handlePointerUp);
+
+        // ==========================================
+        // 5. ALGORITMA EMBER CAT (FLOOD FILL TOLERAN)
+        // ==========================================
+        function hexToRgb(hex) {
+            const clean = hex.replace('#', '');
+            const bigint = parseInt(clean, 16);
+            return {
+                r: (bigint >> 16) & 255,
+                g: (bigint >> 8) & 255,
+                b: bigint & 255
+            };
+        }
+
+        function floodFill(startX, startY, fillHex) {
+            if (startX < 0 || startX >= canvas.width || startY < 0 || startY >= canvas.height) return;
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
+            const width = canvas.width;
+            const height = canvas.height;
+
+            const startIdx = (startY * width + startX) * 4;
+            const startR = data[startIdx];
+            const startG = data[startIdx + 1];
+            const startB = data[startIdx + 2];
+
+            // Cegah mewarnai tepat di atas garis hitam outline (threshold gelap < 85)
+            if (startR < 85 && startG < 85 && startB < 85) {
+                return;
+            }
+
+            const fillRgb = hexToRgb(fillHex);
+
+            // Jika warna yang diketuk sudah sama dengan warna pilihan, abaikan
+            if (Math.abs(startR - fillRgb.r) < 5 && Math.abs(startG - fillRgb.g) < 5 && Math.abs(startB - fillRgb.b) < 5) {
+                return;
+            }
+
+            // Toleransi warna untuk mengatasi anti-aliasing di tepi garis hitam
+            const tolerance = 45;
+            const visited = new Uint8Array(width * height);
+            const stack = [startX, startY];
+
+            function matchesStartColor(idx) {
+                const r = data[idx];
+                const g = data[idx + 1];
+                const b = data[idx + 2];
+
+                // Berhenti jika menabrak piksel gelap (garis hitam sketsa)
+                if (r < 90 && g < 90 && b < 90) return false;
+
+                return (
+                    Math.abs(r - startR) <= tolerance &&
+                    Math.abs(g - startG) <= tolerance &&
+                    Math.abs(b - startB) <= tolerance
+                );
+            }
+
+            while (stack.length > 0) {
+                const y = stack.pop();
+                const x = stack.pop();
+                const pos = y * width + x;
+
+                if (visited[pos]) continue;
+                const idx = pos * 4;
+
+                if (!matchesStartColor(idx)) continue;
+
+                visited[pos] = 1;
+                data[idx] = fillRgb.r;
+                data[idx + 1] = fillRgb.g;
+                data[idx + 2] = fillRgb.b;
+                data[idx + 3] = 255;
+
+                if (x > 0) { stack.push(x - 1, y); }
+                if (x < width - 1) { stack.push(x + 1, y); }
+                if (y > 0) { stack.push(x, y - 1); }
+                if (y < height - 1) { stack.push(x, y + 1); }
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        // ==========================================
+        // 6. GENERATE GAMBAR DENGAN GEMINI IMAGE AI
+        // ==========================================
+        async function generateAIColoringPage() {
+            const rawIdea = document.getElementById('promptInput').value.trim();
+            if (!rawIdea) {
+                showStatusBanner('Ketik dulu ide gambar yang kamu inginkan di kotak atas ya!', 'warning');
+                document.getElementById('promptInput').focus();
+                return;
+            }
+
+            hideStatusBanner();
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const generateBtn = document.getElementById('generateBtn');
+            
+            loadingOverlay.classList.remove('hidden');
+            generateBtn.disabled = true;
+            generateBtn.classList.add('opacity-60');
+
+            // Instruksi prompt khusus buku mewarnai anak-anak agar garis bersih & mudah di-flood-fill
+            const complexityDesc = difficulty === 'easy'
+                ? 'very simple shapes, extra thick bold black outlines, large open spaces, designed for toddlers and kindergarten kids (ages 3-6)'
+                : 'clean bold black outlines, moderate cute details, clear closed regions, designed for elementary school kids (ages 7-10)';
+
+            const engineeredPrompt = `Create a kids coloring book page illustration of: "${rawIdea}". Style: pure black and white line art ONLY, ${complexityDesc}, pure solid white background (#FFFFFF), crisp closed black ink outlines, NO shading, NO gray tones, NO gradients, NO colors, NO text or watermarks, centered composition with generous white margin around the subject.`;
+
+            try {
+                const apiKey = ""; // Disediakan otomatis oleh runtime environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: engineeredPrompt }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['TEXT', 'IMAGE']
+                    }
+                };
+
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+
+                if (!base64Data) {
+                    throw new Error('Gambar tidak diterima dari AI.');
+                }
+
+                const imgSrc = `data:image/png;base64,${base64Data}`;
+                await drawImageToCanvasWithThreshold(imgSrc);
+
+                // Perbarui judul gambar
+                document.getElementById('currentArtworkTitle').textContent = `🎨 ${rawIdea}`;
+                document.getElementById('pdfTitleInput').value = rawIdea;
+                showStatusBanner('Hore! Gambar berhasil dibuat. Silakan warnai atau unduh PDF A4!', 'success');
+
+            } catch (error) {
+                console.error(error);
+                showStatusBanner('Maaf, koneksi AI sedang sibuk. Coba klik lagi atau gunakan tombol Template Instan!', 'error');
+            } finally {
+                loadingOverlay.classList.add('hidden');
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-60');
+            }
+        }
+
+        // Exponential backoff untuk ketahanan API
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                const res = await fetch(url, options);
+                if (res.ok) return res;
+                if (i < retries - 1) {
+                    await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+                } else {
+                    throw new Error(`HTTP Error: ${res.status}`);
+                }
+            }
+        }
+
+        // Memuat gambar ke kanvas & menajamkan kontras hitam-putih agar Ember Cat bekerja sempurna
+        function drawImageToCanvasWithThreshold(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    // Isi latar kanvas dengan putih murni
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Hitung rasio agar gambar pas di tengah kanvas tanpa terpotong
+                    const scale = Math.min((canvas.width - 40) / img.width, (canvas.height - 40) / img.height);
+                    const drawW = img.width * scale;
+                    const drawH = img.height * scale;
+                    const offsetX = (canvas.width - drawW) / 2;
+                    const offsetY = (canvas.height - drawH) / 2;
+
+                    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+                    // Binarisasi (Thresholding): ubah abu-abu tipis menjadi putih murni (#FFFFFF) dan garis gelap menjadi hitam pekat (#000000)
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imageData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const brightness = (d[i] + d[i + 1] + d[i + 2]) / 3;
+                        if (brightness < 175) {
+                            d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; d[i + 3] = 255;
+                        } else {
+                            d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; d[i + 3] = 255;
+                        }
+                    }
+                    ctx.putImageData(imageData, 0, 0);
+
+                    // Simpan sebagai base line art & reset undo stack
+                    baseLineArtData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    undoStack = [];
+                    updateUndoUI();
+                    resolve();
+                };
+                img.onerror = reject;
+                img.src = src;
+            });
+        }
+
+        // ==========================================
+        // 7. TEMPLATE SVG BAWAAN INSTAN (OFFLINE READY)
+        // ==========================================
+        function loadBuiltInTemplate(type) {
+            hideStatusBanner();
+            let svgString = '';
+            let title = '';
+
+            if (type === 'rocket') {
+                title = 'Roket Luar Angkasa Ceria';
+                svgString = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                    <rect width="800" height="600" fill="#FFFFFF"/>
+                    <!-- Bintang & Planet -->
+                    <circle cx="150" cy="130" r="45" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <ellipse cx="150" cy="130" rx="75" ry="16" fill="none" stroke="#000000" stroke-width="6" transform="rotate(-20 150 130)"/>
+                    <polygon points="650,90 665,125 702,125 672,147 683,182 650,160 617,182 628,147 598,125 635,125" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <polygon points="140,420 150,445 176,445 155,460 163,485 140,470 117,485 125,460 104,445 130,445" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+                    <!-- Api Roket -->
+                    <path d="M355 430 Q400 540 445 430 Z" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
+                    <path d="M375 430 Q400 495 425 430 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <!-- Sayap Kiri & Kanan -->
+                    <path d="M325 320 L255 410 L335 400 Z" fill="#FFFFFF" stroke="#000000" stroke-width="7" stroke-linejoin="round"/>
+                    <path d="M475 320 L545 410 L465 400 Z" fill="#FFFFFF" stroke="#000000" stroke-width="7" stroke-linejoin="round"/>
+                    <!-- Badan Utama Roket -->
+                    <path d="M400 85 C320 165 320 310 340 430 L460 430 C480 310 480 165 400 85 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
+                    <!-- Moncong Roket -->
+                    <path d="M352 155 Q400 175 448 155" fill="none" stroke="#000000" stroke-width="7"/>
+                    <!-- Jendela Kaca Bulat -->
+                    <circle cx="400" cy="255" r="46" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
+                    <circle cx="400" cy="255" r="32" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+                    <!-- Wajah Lucu di Jendela -->
+                    <circle cx="390" cy="248" r="4" fill="#000000"/>
+                    <circle cx="410" cy="248" r="4" fill="#000000"/>
+                    <path d="M390 263 Q400 273 410 263" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Awan Bawah -->
+                    <path d="M220 530 Q220 495 260 495 Q280 470 320 485 Q350 470 375 495 Q410 495 410 530 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <path d="M430 535 Q430 500 470 500 Q495 475 530 490 Q565 480 585 505 Q615 505 615 535 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                </svg>`;
+            } else {
+                title = 'Dinosaurus Kecil Ceria';
+                svgString = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                    <rect width="800" height="600" fill="#FFFFFF"/>
+                    <!-- Matahari & Awan -->
+                    <circle cx="130" cy="110" r="40" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <path d="M560 120 Q560 85 600 85 Q625 60 665 80 Q705 75 715 110 Q735 120 715 140 L565 140 Q550 135 560 120 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <!-- Duri Punggung -->
+                    <polygon points="335,215 305,190 325,245" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <polygon points="320,265 285,250 312,300" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <polygon points="305,320 270,315 298,355" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
+                    <!-- Badan & Ekor Dino -->
+                    <path d="M420 140 C490 140 535 180 535 225 C535 260 500 275 465 275 C475 320 485 385 455 435 L455 495 L410 495 L410 445 L365 445 L365 495 L320 495 L320 430 C265 430 205 405 180 365 C225 375 265 365 295 335 C315 275 340 140 420 140 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
+                    <!-- Perut Dino -->
+                    <path d="M445 285 C460 330 460 390 435 425 L385 425 C405 385 405 330 400 285 Z" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+                    <!-- Tangan Kecil -->
+                    <path d="M475 300 L515 310 L505 328 L470 320" fill="#FFFFFF" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+                    <!-- Mata & Senyum -->
+                    <circle cx="465" cy="188" r="14" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+                    <circle cx="469" cy="188" r="6" fill="#000000"/>
+                    <path d="M450 228 Q485 245 518 222" fill="none" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Bintik Lucu -->
+                    <circle cx="365" cy="270" r="12" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+                    <circle cx="350" cy="325" r="15" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
+                    <!-- Tanah & Semak -->
+                    <line x1="100" y1="495" x2="700" y2="495" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+                </svg>`;
+            }
+
+            const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+            drawImageToCanvasWithThreshold(url).then(() => {
+                URL.revokeObjectURL(url);
+                document.getElementById('currentArtworkTitle').textContent = `🎨 ${title}`;
+                document.getElementById('pdfTitleInput').value = title;
+            });
+        }
+
+        // ==========================================
+        // 8. UNDUH PNG, CETAK & EKSPOR PDF A4 (jsPDF)
+        // ==========================================
+        function downloadPNG() {
+            const link = document.createElement('a');
+            const title = document.getElementById('pdfTitleInput').value.trim() || 'karya-mewarnai';
+            link.download = `${title.toLowerCase().replace(/\s+/g, '-')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function exportToPDF() {
+            document.getElementById('pdfModal').classList.remove('hidden');
+            document.getElementById('pdfModal').classList.add('flex');
+        }
+
+        function closePdfModal() {
+            document.getElementById('pdfModal').classList.add('hidden');
+            document.getElementById('pdfModal').classList.remove('flex');
+        }
+
+        function generateAndDownloadPDF() {
+            const { jsPDF } = window.jspdf;
+            // Buat dokumen PDF ukuran A4 Portrait (210mm x 297mm)
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const pageWidth = 210;
+            const pageHeight = 297;
+            const margin = 15;
+
+            const titleText = document.getElementById('pdfTitleInput').value.trim() || 'Lembar Mewarnai Anak';
+            const studentName = document.getElementById('pdfStudentName').value.trim();
+
+            // 1. Bingkai Luar Dekoratif A4
+            doc.setDrawColor(30, 41, 59);
+            doc.setLineWidth(0.8);
+            doc.roundedRect(margin, margin, pageWidth - margin * 2, pageHeight - margin * 2, 4, 4);
+
+            // 2. Header Lembar Kerja Sekolah / Rumah
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(18);
+            doc.setTextColor(15, 23, 42);
+            doc.text(titleText.toUpperCase(), pageWidth / 2, margin + 14, { align: 'center' });
+
+            // Kolom Nama & Tanggal
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(11);
+            const nameLine = studentName ? `Nama: ${studentName}` : 'Nama: ____________________________________';
+            doc.text(nameLine, margin + 8, margin + 26);
+            doc.text('Tanggal / Kelas: ________________________', pageWidth - margin - 8, margin + 26, { align: 'right' });
+
+            // Garis pemisah header
+            doc.setLineWidth(0.4);
+            doc.line(margin + 6, margin + 31, pageWidth - margin - 6, margin + 31);
+
+            // 3. Masukkan Gambar dari Kanvas (Rasio 4:3)
+            const imgData = canvas.toDataURL('image/png');
+            const imgMaxWidth = pageWidth - (margin + 8) * 2; // ~164mm
+            const imgHeight = imgMaxWidth * 0.75;             // ~123mm
+            const imgX = (pageWidth - imgMaxWidth) / 2;
+            const imgY = margin + 45;
+
+            // Bingkai tipis di sekitar area gambar
+            doc.setDrawColor(148, 163, 184);
+            doc.setLineWidth(0.3);
+            doc.rect(imgX - 2, imgY - 2, imgMaxWidth + 4, imgHeight + 4);
+            doc.addImage(imgData, 'PNG', imgX, imgY, imgMaxWidth, imgHeight);
+
+            // 4. Footer Motivasi di Bagian Bawah A4
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(10);
+            doc.setTextColor(100, 116, 139);
+            doc.text('Dibuat dengan KrayonAjaib AI • Selamat Berkarya & Mewarnai!', pageWidth / 2, pageHeight - margin - 8, { align: 'center' });
+
+            // Simpan file PDF
+            const safeFilename = titleText.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            doc.save(`${safeFilename}-a4.pdf`);
+            closePdfModal();
+            showStatusBanner('File PDF A4 berhasil diunduh dan siap dicetak!', 'success');
+        }
+
+        function printCanvas() {
+            const dataUrl = canvas.toDataURL('image/png');
+            const titleText = document.getElementById('pdfTitleInput').value.trim() || 'Lembar Mewarnai Anak';
+            const printWin = window.open('', '_blank');
+            if (!printWin) {
+                showStatusBanner('Pop-up diblokir browser. Gunakan tombol "Unduh PDF A4" untuk mencetak!', 'warning');
+                return;
+            }
+            printWin.document.write(`
+                <html>
+                <head><title>Cetak - ${titleText}</title></head>
+                <body style="font-family: sans-serif; text-align: center; padding: 20px;">
+                    <div style="border: 2px solid #000; padding: 20px; max-width: 750px; margin: auto; border-radius: 12px;">
+                        <h2 style="margin-top:0;">${titleText.toUpperCase()}</h2>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:14px;">
+                            <span>Nama: ___________________________</span>
+                            <span>Tanggal: ___________________</span>
+                        </div>
+                        <hr/>
+                        <img src="${dataUrl}" style="width:100%; max-width:680px; margin-top:20px;" />
+                    </div>
+                    <script>window.onload = function(){ window.print(); window.close(); }<\/script>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+        }
+
+        // ==========================================
+        // 9. NOTIFIKASI STATUS BANNER
+        // ==========================================
+        function showStatusBanner(msg, type = 'info') {
+            const banner = document.getElementById('statusBanner');
+            const text = document.getElementById('statusBannerText');
+            const icon = document.getElementById('statusBannerIcon');
+
+            banner.className = 'mt-3 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between';
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+                icon.className = 'fa-solid fa-circle-check text-emerald-500';
+            } else if (type === 'error' || type === 'warning') {
+                banner.classList.add('bg-amber-50', 'text-amber-800', 'border', 'border-amber-200');
+                icon.className = 'fa-solid fa-triangle-exclamation text-amber-500';
+            } else {
+                banner.classList.add('bg-sky-50', 'text-sky-800', 'border', 'border-sky-200');
+                icon.className = 'fa-solid fa-circle-info text-sky-500';
+            }
+
+            text.textContent = msg;
+        }
+
+        function hideStatusBanner() {
+            document.getElementById('statusBanner').classList.add('hidden');
+        }
+
+        // Mulai aplikasi dengan palet warna & template roket agar anak bisa langsung mewarnai
+        window.addEventListener('DOMContentLoaded', () => {
+            initPalette();
+            loadBuiltInTemplate('rocket');
+        });
+    </script>
+</body>
+</html>
