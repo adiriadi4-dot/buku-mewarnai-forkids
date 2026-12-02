@@ -137,7 +137,8 @@
       cursor: pointer;
     }
 
-    .json-helper-box {
+    /* Alur 2 Langkah Prompt <-> JSON */
+    .json-workflow-box {
       margin-top: 12px;
       background: #EFF6FF;
       border: 2px solid #93C5FD;
@@ -145,21 +146,65 @@
       padding: 14px;
       display: none;
     }
-    .json-helper-box.show { display: block; }
+    .json-workflow-box.show { display: block; }
 
-    .json-textarea {
-      width: 100%;
-      min-height: 155px;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
+    .json-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 780px) {
+      .json-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-panel {
+      background: #FFFFFF;
       border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .code-area {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
       background: #0F172A;
       color: #E2E8F0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
       line-height: 1.45;
       resize: vertical;
+    }
+    .code-area.light-paste {
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .btn-render-json {
+      margin-top: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1E40AF;
     }
 
     .btn-generate {
@@ -399,30 +444,42 @@
       </div>
 
       <div class="mode-bar">
-        <span>🤖 Mesin / Bantuan AI:</span>
+        <span>🤖 Pilih Cara Buat Gambar:</span>
         <select id="aiEngineSelect" class="mode-select" onchange="handleEngineChange()">
-          <option value="free">1. Mode Gratis Otomatis (Pollinations)</option>
-          <option value="json_chatgpt">2. Bantuan ChatGPT (Prompt JSON)</option>
-          <option value="json_gemini">3. Bantuan Gemini (Prompt JSON)</option>
-          <option value="gemini_api">4. Langsung Pakai Gemini API Key</option>
+          <option value="json_bridge" selected>1. Bantuan ChatGPT / Gemini (Salin Prompt &rarr; Tempel JSON)</option>
+          <option value="gemini_api">2. Langsung Otomatis via Gemini API Key</option>
+          <option value="free">3. Server Gratis Otomatis (Pollinations)</option>
         </select>
       </div>
 
-      <div id="jsonHelperBox" class="json-helper-box">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <strong id="jsonHelperTitle" style="font-size:14px; color:#1E3A8A;">📋 Prompt JSON untuk ChatGPT / Gemini</strong>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="chip" onclick="copyJsonPrompt()">📄 Salin JSON</button>
-            <label class="chip" style="margin:0;">
-              🖼️ Muat Gambar Hasil AI
-              <input type="file" accept="image/*" style="display:none;" onchange="loadUploadedSketch(event)" />
-            </label>
+      <!-- ALUR SALIN PROMPT -> GEMINI/CHATGPT -> TEMPEL JSON -> JADI GAMBAR -->
+      <div id="jsonWorkflowBox" class="json-workflow-box show">
+        <div style="font-size:13px; font-weight:800; color:#1E3A8A;">
+          ✨ Langkah Mudah: (1) Salin Prompt di kiri &rarr; (2) Tempel di Gemini / ChatGPT &rarr; (3) Tempel JSON balasannya di kanan &rarr; Gambar langsung jadi di kanvas!
+        </div>
+
+        <div class="json-grid">
+          <!-- Langkah 1: Ambil Prompt -->
+          <div class="step-panel">
+            <div class="step-head">
+              <strong style="font-size:13px; color:#1D4ED8;">1. Ambil Prompt untuk Gemini / ChatGPT</strong>
+              <button type="button" class="chip" onclick="copyInstructionPrompt()">📋 Salin Prompt</button>
+            </div>
+            <textarea id="instructionPromptOutput" class="code-area" readonly></textarea>
+          </div>
+
+          <!-- Langkah 2: Tempel JSON & Render Gambar -->
+          <div class="step-panel">
+            <div class="step-head">
+              <strong style="font-size:13px; color:#047857;">2. Tempel Kode JSON dari Gemini / ChatGPT</strong>
+              <button type="button" class="chip" onclick="pasteJsonFromClipboard()">📥 Tempel</button>
+            </div>
+            <textarea id="jsonInputArea" class="code-area light-paste" placeholder='Tempel kode JSON balasan dari Gemini atau ChatGPT di sini... Lalu klik tombol di bawah!'></textarea>
+            <button type="button" class="btn-render-json" onclick="renderFromJsonInput()">
+              🎨 Tadaa! Jadikan Gambar di Kanvas (1 Kredit)
+            </button>
           </div>
         </div>
-        <p style="margin:6px 0 0; font-size:12px; color:#334155; font-weight:700;">
-          Salin JSON di bawah ke ChatGPT atau Gemini untuk membuat gambar sketsa mewarnai, lalu muat gambarnya ke kanvas.
-        </p>
-        <textarea id="jsonPromptOutput" class="json-textarea" readonly></textarea>
       </div>
 
       <div id="statusBanner" class="status-banner">
@@ -693,12 +750,20 @@
 
     function updateCooldownUI() {
       if (cooldownTimer) clearInterval(cooldownTimer);
+      const mode = document.getElementById("aiEngineSelect").value;
       const btn = document.getElementById("btnGenerate");
       const banner = document.getElementById("statusBanner");
       const bannerText = document.getElementById("statusBannerText");
 
+      if (mode === "json_bridge") {
+        btn.disabled = false;
+        btn.innerHTML = "📋 Salin Prompt ke AI";
+        banner.classList.remove("show");
+        return;
+      }
+
       const tick = () => {
-        if (hasGeminiApiKey()) {
+        if (hasGeminiApiKey() && mode === "gemini_api") {
           btn.disabled = false;
           btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
           banner.classList.remove("show");
@@ -711,7 +776,7 @@
           btn.disabled = true;
           btn.innerHTML = `⏳ Siap dalam ${rem} dtk...`;
           banner.classList.add("show");
-          bannerText.textContent = `⏳ Jeda server AI gratis (${rem} detik) agar tidak terkena antrean penuh.`;
+          bannerText.textContent = `⏳ Jeda server AI gratis (${rem} detik). Atau pakai mode Bantuan ChatGPT/Gemini JSON di atas!`;
         } else {
           btn.disabled = false;
           btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
@@ -725,8 +790,10 @@
     }
 
     setCredits(getCredits());
-    updateCooldownUI();
 
+    /* ==========================================================
+       QRIS M. RIADI, KALKULATOR NOMINAL & VOUCHER
+       ========================================================== */
     function formatRupiah(num) {
       return new Intl.NumberFormat("id-ID").format(Math.max(0, Math.floor(num)));
     }
@@ -804,6 +871,9 @@
       launchConfetti();
     }
 
+    /* ==========================================================
+       PANEL ADMIN
+       ========================================================== */
     function openAdminGate() {
       document.getElementById("adminPinView").style.display = "block";
       document.getElementById("adminPanelView").style.display = "none";
@@ -922,72 +992,179 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function buildJsonPromptSpec(assistantName) {
-      const topic = document.getElementById("promptInput").value.trim() || "Kucing lucu naik roket ke bulan";
-      const level = complexityLevel === "easy" ? "PAUD / TK (garis sangat tebal, bentuk besar & sederhana)" : "Anak SD (garis tegas, detail ramah anak)";
-      return JSON.stringify({
-        target_assistant: assistantName,
-        task: "generate_kids_coloring_book_page",
-        subject_id: topic,
-        age_level: level,
-        aspect_ratio: "4:3",
-        style: {
-          line_art_only: true,
-          colors: "pure black outlines on pure white background",
-          shading: "none",
-          gray_tones: false,
-          closed_shapes_for_bucket_fill: true
-        },
-        image_prompt: `kids coloring book page, ${topic}, ${complexityLevel === "easy" ? "very thick bold black outlines, large simple closed shapes for toddlers" : "clean bold black line art for elementary kids, clear closed shapes"}, pure black and white line art only, no shading, no gray, no color, white background`
-      }, null, 2);
+    /* ==========================================================
+       ALUR PROMPT -> GEMINI / CHATGPT -> TEMPEL JSON -> GAMBAR JADI
+       ========================================================== */
+    function buildInstructionPromptForAI() {
+      const topic = document.getElementById("promptInput").value.trim() || "Kucing lucu naik roket ke bulan dikelilingi bintang";
+      const levelDesc = complexityLevel === "easy"
+        ? "PAUD / TK (bentuk besar, lucu, garis sangat tebal, sedikit bagian agar mudah diwarnai)"
+        : "Anak SD (lebih detail dan ekspresif, tapi setiap bidang tetap tertutup rapat)";
+
+      return `Buatkan ilustrasi sketsa halaman mewarnai anak dalam format JSON murni (HANYA JSON valid tanpa penjelasan tambahan) untuk topik: "${topic}" (tingkat: ${levelDesc}).
+
+Aturan wajib koordinat gambar:
+- Ukuran kanvas: width 800, height 600 (area gambar aman di x: 80..720, y: 60..540).
+- Gunakan elemen SVG path ("d") dengan bentuk TERTUTUP ("Z") yang rapi, proporsional, lucu, dan tidak bertumpuk berantakan agar bisa diwarnai dengan alat ember cat (flood fill).
+- Buat minimal 8 sampai 18 bagian terpisah (misal: kepala, telinga, mata, badan, aksesoris, awan/bintang/latar).
+
+Balas HANYA dengan struktur JSON persis seperti ini:
+{
+  "title": "${topic}",
+  "width": 800,
+  "height": 600,
+  "strokeWidth": ${complexityLevel === "easy" ? 7 : 5},
+  "shapes": [
+    { "name": "badan", "d": "M 320 260 C 320 200, 480 200, 480 260 L 480 420 L 320 420 Z", "fill": false }
+  ]
+}`;
     }
 
     function refreshJsonPrompt() {
-      const mode = document.getElementById("aiEngineSelect").value;
-      if (mode === "json_chatgpt") {
-        document.getElementById("jsonHelperTitle").textContent = "📋 Prompt JSON untuk ChatGPT";
-        document.getElementById("jsonPromptOutput").value = buildJsonPromptSpec("ChatGPT");
-      } else if (mode === "json_gemini") {
-        document.getElementById("jsonHelperTitle").textContent = "📋 Prompt JSON untuk Gemini";
-        document.getElementById("jsonPromptOutput").value = buildJsonPromptSpec("Gemini");
-      }
+      document.getElementById("instructionPromptOutput").value = buildInstructionPromptForAI();
     }
 
     function handleEngineChange() {
       const mode = document.getElementById("aiEngineSelect").value;
-      const helperBox = document.getElementById("jsonHelperBox");
-      if (mode === "json_chatgpt" || mode === "json_gemini") {
-        helperBox.classList.add("show");
+      const wfBox = document.getElementById("jsonWorkflowBox");
+      if (mode === "json_bridge") {
+        wfBox.classList.add("show");
         refreshJsonPrompt();
       } else {
-        helperBox.classList.remove("show");
+        wfBox.classList.remove("show");
       }
       updateCooldownUI();
     }
 
-    function copyJsonPrompt() {
-      const ta = document.getElementById("jsonPromptOutput");
+    function copyInstructionPrompt() {
+      const ta = document.getElementById("instructionPromptOutput");
       ta.select();
       navigator.clipboard?.writeText(ta.value).catch(() => {});
-      alert("Prompt JSON disalin! Tempelkan ke ChatGPT atau Gemini.");
+      alert("Prompt instruksi disalin! Sekarang tempel ke Gemini atau ChatGPT, lalu salin kode JSON balasannya ke kotak sebelah kanan.");
     }
 
-    async function loadUploadedSketch(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        try {
-          await loadLineArtToCanvas(e.target.result, true);
-          document.getElementById("artTitle").textContent = "🎨 " + (document.getElementById("promptInput").value.trim() || "Sketsa AI");
-          launchConfetti();
-        } catch (_) {
-          alert("Gagal memuat gambar ke kanvas.");
+    async function pasteJsonFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById("jsonInputArea").value = text;
         }
-      };
-      reader.readAsDataURL(file);
+      } catch (_) {
+        document.getElementById("jsonInputArea").focus();
+        alert("Silakan tekan Ctrl+V (atau Tempel) di kotak teks tersebut.");
+      }
     }
 
+    function extractJsonPayload(rawText) {
+      let cleaned = rawText.trim();
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch) cleaned = fenceMatch[1].trim();
+      const firstBrace = cleaned.indexOf("{");
+      const lastBrace = cleaned.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      }
+      return JSON.parse(cleaned);
+    }
+
+    function renderFromJsonInput() {
+      const credits = getCredits();
+      if (credits <= 0) {
+        openTopupModal();
+        return;
+      }
+
+      const raw = document.getElementById("jsonInputArea").value.trim();
+      if (!raw) {
+        alert("Tempelkan kode JSON dari Gemini atau ChatGPT terlebih dahulu di kotak sebelah kanan!");
+        return;
+      }
+
+      let spec;
+      try {
+        spec = extractJsonPayload(raw);
+      } catch (err) {
+        alert("Format JSON belum valid. Pastikan menyalin seluruh blok { ... } dari Gemini atau ChatGPT.");
+        return;
+      }
+
+      const shapes = Array.isArray(spec.shapes) ? spec.shapes : (Array.isArray(spec.paths) ? spec.paths : []);
+      if (!shapes.length) {
+        alert("JSON tidak berisi data gambar ('shapes'). Coba minta Gemini/ChatGPT membuat ulang JSON dengan daftar 'shapes'.");
+        return;
+      }
+
+      const srcW = Number(spec.width) || 800;
+      const srcH = Number(spec.height) || 600;
+      const scaleX = lineCanvas.width / srcW;
+      const scaleY = lineCanvas.height / srcH;
+      const strokeW = Math.max(3, Math.min(12, Number(spec.strokeWidth) || (complexityLevel === "easy" ? 7 : 5)));
+
+      cCtx.fillStyle = "#FFFFFF";
+      cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+
+      lCtx.save();
+      lCtx.fillStyle = "#FFFFFF";
+      lCtx.fillRect(0, 0, lineCanvas.width, lineCanvas.height);
+      lCtx.scale(scaleX, scaleY);
+      lCtx.strokeStyle = "#000000";
+      lCtx.fillStyle = "#000000";
+      lCtx.lineWidth = strokeW;
+      lCtx.lineCap = "round";
+      lCtx.lineJoin = "round";
+
+      let drawnCount = 0;
+      shapes.forEach(item => {
+        if (typeof item === "string") {
+          const p = new Path2D(item);
+          lCtx.stroke(p);
+          drawnCount++;
+          return;
+        }
+        if (item.d) {
+          const p = new Path2D(item.d);
+          if (item.fill === true || item.fill === "#000000" || item.fill === "black") {
+            lCtx.fill(p);
+          }
+          lCtx.stroke(p);
+          drawnCount++;
+        } else if (item.type === "circle" && item.cx != null && item.cy != null && item.r != null) {
+          lCtx.beginPath();
+          lCtx.arc(Number(item.cx), Number(item.cy), Number(item.r), 0, Math.PI * 2);
+          if (item.fill === true) lCtx.fill();
+          lCtx.stroke();
+          drawnCount++;
+        } else if (item.type === "ellipse" && item.cx != null && item.cy != null) {
+          lCtx.beginPath();
+          lCtx.ellipse(Number(item.cx), Number(item.cy), Number(item.rx || 40), Number(item.ry || 25), Number(item.rotation || 0), 0, Math.PI * 2);
+          if (item.fill === true) lCtx.fill();
+          lCtx.stroke();
+          drawnCount++;
+        } else if (item.type === "rect" && item.x != null && item.y != null) {
+          if (item.fill === true) lCtx.fillRect(Number(item.x), Number(item.y), Number(item.width || 50), Number(item.height || 50));
+          lCtx.strokeRect(Number(item.x), Number(item.y), Number(item.width || 50), Number(item.height || 50));
+          drawnCount++;
+        }
+      });
+
+      lCtx.restore();
+
+      if (!drawnCount) {
+        alert("Tidak ada garis yang bisa digambar dari JSON tersebut.");
+        return;
+      }
+
+      undoStack = [];
+      document.getElementById("undoCount").textContent = "0";
+      setCredits(credits - 1);
+      const titleText = spec.title || document.getElementById("promptInput").value.trim() || "Gambar AI JSON";
+      document.getElementById("artTitle").textContent = "🎨 " + titleText;
+      launchConfetti();
+    }
+
+    /* ==========================================================
+       KANVAS MEWARNAI 2 LAPIS
+       ========================================================== */
     const colorCanvas = document.getElementById("colorLayer");
     const lineCanvas = document.getElementById("lineLayer");
     const cCtx = colorCanvas.getContext("2d", { willReadFrequently: true });
@@ -1177,8 +1354,6 @@
     window.addEventListener("touchend", handleEnd);
 
     function looksLikeBusyBanner(imgData, width, height) {
-      // Banner "Busy right now / pollinations.ai" memiliki kepadatan transisi horizontal tinggi (teks & pixel-art)
-      // dan area gelap terpusat/kotak-kotak.
       const d = imgData.data;
       let transitions = 0;
       let darkCount = 0;
@@ -1194,18 +1369,15 @@
           prevDark = isDark;
         }
       }
-
-      const darkRatio = darkCount / total;
-      const transitionRate = transitions / (total / 2);
-      return darkRatio > 0.24 && transitionRate > 0.085;
+      return (darkCount / total) > 0.24 && (transitions / (total / 2)) > 0.085;
     }
 
     async function generateAIImage() {
       const mode = document.getElementById("aiEngineSelect").value;
-      if (mode === "json_chatgpt" || mode === "json_gemini") {
-        document.getElementById("jsonHelperBox").classList.add("show");
+      if (mode === "json_bridge") {
+        document.getElementById("jsonWorkflowBox").classList.add("show");
         refreshJsonPrompt();
-        copyJsonPrompt();
+        copyInstructionPrompt();
         return;
       }
 
@@ -1223,13 +1395,8 @@
 
       const btn = document.getElementById("btnGenerate");
       const loader = document.getElementById("aiLoader");
-      const loaderMain = document.getElementById("loaderMainText");
-      const loaderSub = document.getElementById("loaderSubText");
-
       btn.disabled = true;
       loader.classList.add("show");
-      loaderMain.textContent = "AI Sedang Menggambar Sketsa...";
-      loaderSub.textContent = "Menyiapkan garis hitam-putih bersih agar mudah diwarnai";
 
       const styleNote = complexityLevel === "easy"
         ? "very simple thick black outlines for toddlers, large empty white spaces, cute kawaii cartoon"
@@ -1258,26 +1425,9 @@
           const imgSrc = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
           await loadLineArtToCanvas(imgSrc, true);
         } else {
-          const maxAttempts = 3;
-          let success = false;
-          for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-            loaderMain.textContent = attempt === 1
-              ? "AI Sedang Menggambar Sketsa..."
-              : `Server Penuh, Mencoba Ulang (${attempt}/${maxAttempts})...`;
-            const seed = Math.floor(Math.random() * 999999) + attempt * 17;
-            const imgSrc = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&seed=${seed}&nologo=true`;
-            try {
-              await loadLineArtToCanvas(imgSrc, false);
-              success = true;
-              break;
-            } catch (retryErr) {
-              if (retryErr?.message !== "RATE_LIMIT_IMAGE" || attempt === maxAttempts) {
-                throw retryErr;
-              }
-              await new Promise(r => setTimeout(r, 1500));
-            }
-          }
-          if (!success) throw new Error("RATE_LIMIT_IMAGE");
+          const seed = Math.floor(Math.random() * 999999);
+          const imgSrc = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&seed=${seed}&nologo=true`;
+          await loadLineArtToCanvas(imgSrc, false);
         }
 
         setCredits(credits - 1);
@@ -1287,9 +1437,9 @@
       } catch (err) {
         if (err && err.message === "RATE_LIMIT_IMAGE") {
           startCooldown(FREE_COOLDOWN_SECONDS);
-          alert("Server AI gratis sedang penuh ('Busy right now'). Kredit Anda TIDAK terpotong. Coba lagi setelah jeda atau pilih Bantuan ChatGPT/Gemini JSON.");
+          alert("Server AI gratis sedang penuh. Kredit Anda TIDAK terpotong. Gunakan mode 1 (Bantuan ChatGPT / Gemini JSON) agar langsung jadi!");
         } else {
-          alert(`Gagal membuat gambar AI: ${err?.message || "Koneksi AI sedang sibuk"}. Kredit Anda tidak terpotong.`);
+          alert(`Gagal membuat gambar AI: ${err?.message || "Koneksi AI sibuk"}. Kredit Anda tidak terpotong.`);
         }
       } finally {
         loader.classList.remove("show");
@@ -1317,9 +1467,7 @@
           const scale = Math.min(tempCanvas.width / img.naturalWidth, tempCanvas.height / img.naturalHeight);
           const drawW = img.naturalWidth * scale;
           const drawH = img.naturalHeight * scale;
-          const offsetX = (tempCanvas.width - drawW) / 2;
-          const offsetY = (tempCanvas.height - drawH) / 2;
-          tCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+          tCtx.drawImage(img, (tempCanvas.width - drawW) / 2, (tempCanvas.height - drawH) / 2, drawW, drawH);
 
           const imgData = tCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
           const d = imgData.data;
@@ -1466,6 +1614,7 @@
     initPalette();
     loadBuiltInTemplate("rocket");
     updateBuyerCalculation();
+    handleEngineChange();
   </script>
 </body>
 </html>
