@@ -459,7 +459,6 @@
         </div>
 
         <div class="json-grid">
-          <!-- Langkah 1: Ambil Prompt -->
           <div class="step-panel">
             <div class="step-head">
               <strong style="font-size:13px; color:#1D4ED8;">1. Ambil Prompt untuk Gemini / ChatGPT</strong>
@@ -468,7 +467,6 @@
             <textarea id="instructionPromptOutput" class="code-area" readonly></textarea>
           </div>
 
-          <!-- Langkah 2: Tempel JSON & Render Gambar -->
           <div class="step-panel">
             <div class="step-head">
               <strong style="font-size:13px; color:#047857;">2. Tempel Kode JSON dari Gemini / ChatGPT</strong>
@@ -1055,16 +1053,38 @@ Balas HANYA dengan struktur JSON persis seperti ini:
       }
     }
 
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = str;
+      return txt.value;
+    }
+
     function extractJsonPayload(rawText) {
-      let cleaned = rawText.trim();
+      let cleaned = decodeHtmlEntities(rawText || "").trim();
+
       const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
       if (fenceMatch) cleaned = fenceMatch[1].trim();
+
       const firstBrace = cleaned.indexOf("{");
       const lastBrace = cleaned.lastIndexOf("}");
       if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
         cleaned = cleaned.slice(firstBrace, lastBrace + 1);
       }
-      return JSON.parse(cleaned);
+
+      // Normalisasi kutipan melengkung, backslash baris putus, dan koma berlebih
+      cleaned = cleaned
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        .replace(/\\\s*\r?\n/g, "\n")
+        .replace(/,(\s*[}\]])/g, "$1");
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        // Fallback jika ada backslash escape berlebih di sekitar tanda baca JSON
+        const unescaped = cleaned.replace(/\\([\\{}\[\]:,"])/g, "$1").replace(/,(\s*[}\]])/g, "$1");
+        return JSON.parse(unescaped);
+      }
     }
 
     function renderFromJsonInput() {
