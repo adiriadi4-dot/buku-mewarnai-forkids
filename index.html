@@ -1,1678 +1,1473 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KrayonAjaib AI Pro - Buku Mewarnai & Kanvas Anak</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka & Nunito -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- jsPDF untuk Ekspor PDF A4 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KrayonAjaib AI - Buku Mewarnai Anak & Cetak PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #FF5E7E;
+      --primary-dark: #E03E5E;
+      --secondary: #3B82F6;
+      --secondary-dark: #2563EB;
+      --accent: #FACC15;
+      --success: #10B981;
+      --bg: #F0F7FF;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        kid: ['Fredoka', 'sans-serif'],
-                        body: ['Nunito', 'sans-serif'],
-                    },
-                    colors: {
-                        skykid: '#0EA5E9',
-                        sun: '#FACC15',
-                        coral: '#F43F5E',
-                        mint: '#10B981',
-                        grape: '#8B5CF6'
-                    }
-                }
-            }
-        }
-    </script>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    <style>
-        :root {
-            --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #E0F2FE, #FEF9C3 50%, #FCE7F3);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-        body {
-            font-family: 'Nunito', sans-serif;
-            background-color: #E0F2FE;
-            background-image: 
-                radial-gradient(#7DD3FC 2px, transparent 2px),
-                radial-gradient(#BAE6FD 2px, #E0F2FE 2px);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
-            overscroll-behavior: none;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-        }
+    h1, h2, h3, .brand-font { font-family: 'Fredoka', sans-serif; }
 
-        h1, h2, h3, .font-kid {
-            font-family: 'Fredoka', sans-serif;
-        }
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
 
-        /* Tombol Taktil 3D Membal (Bouncy Physics) */
-        .btn-bouncy {
-            transition: transform 0.25s var(--bounce), box-shadow 0.2s ease, background-color 0.2s ease;
-        }
-        .btn-bouncy:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.02);
-        }
-        .btn-bouncy:active:not(:disabled) {
-            transform: translateY(2px) scale(0.96);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        /* Animasi Latar Melayang */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(4deg); }
-        }
-        @keyframes floatReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(10px) rotate(-5deg); }
-        }
-        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
-        .animate-float-rev { animation: floatReverse 7s ease-in-out infinite; }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--accent);
+      color: #1E293B;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 4px 0 #CA8A04;
+      animation: bounceSlow 2.5s infinite ease-in-out;
+    }
 
-        /* Shimmer Loading Effect */
-        @keyframes shimmerMove {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-        .shimmer-bar {
-            background: linear-gradient(90deg, #38BDF8 0%, #F43F5E 33%, #FACC15 66%, #38BDF8 100%);
-            background-size: 200% 100%;
-            animation: shimmerMove 2s linear infinite;
-        }
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-4deg); }
+    }
 
-        /* Kanvas 2 Lapis (Color Layer di bawah, Outline Layer di atas) */
-        #canvasStage {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            cursor: crosshair;
-        }
+    .brand h1 { margin: 0; font-size: 22px; letter-spacing: 0.3px; }
+    .brand small { display: block; font-size: 12px; opacity: 0.9; font-weight: 700; }
 
-        .tool-btn-active {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 5px 0 0 #0284C7 !important;
-            border-color: #0284C7 !important;
-            background-color: #E0F2FE !important;
-            color: #0369A1 !important;
-        }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        .swatch-active {
-            transform: scale(1.25);
-            box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #0284C7;
-            z-index: 10;
-        }
+    .credit-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
 
-        /* Partikel Percikan Bintang saat Mewarnai */
-        .sparkle-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            animation: sparklePop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes sparklePop {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
-            60% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(120deg); }
-            100% { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1.4), calc(-50% + var(--dy) * 1.4)) scale(0.2) rotate(200deg); }
-        }
+    .btn-topup {
+      background: var(--accent);
+      color: #1E293B;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CA8A04;
+      transition: transform 0.1s;
+    }
+    .btn-topup:active { transform: translateY(2px); box-shadow: none; }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-thumb { background: #7DD3FC; border-radius: 999px; }
-        ::-webkit-scrollbar-track { background: #F0F9FF; }
-    </style>
+    .btn-nav {
+      border: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s;
+    }
+    .btn-nav:active { transform: scale(0.95); }
+    .btn-png { background: #10B981; color: #fff; box-shadow: 0 3px 0 #059669; }
+    .btn-pdf { background: #FACC15; color: #1E293B; box-shadow: 0 3px 0 #CA8A04; }
+    .btn-icon { background: rgba(255,255,255,0.2); color: #fff; }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Prompt Box */
+    .prompt-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px;
+      border: 3px solid #BFDBFE;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .input-wrap {
+      flex: 1 1 320px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap span {
+      position: absolute;
+      left: 16px;
+      font-size: 20px;
+    }
+
+    .prompt-input {
+      width: 100%;
+      padding: 15px 16px 15px 46px;
+      border: 3px solid #93C5FD;
+      border-radius: 16px;
+      font-size: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .prompt-input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .level-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .level-btn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .level-btn.active {
+      border-color: var(--secondary);
+      background: #EFF6FF;
+      color: var(--secondary-dark);
+    }
+
+    .btn-generate {
+      background: linear-gradient(135deg, #FF5E7E, #F43F5E);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #BE123C;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s;
+    }
+    .btn-generate:active { transform: translateY(3px); box-shadow: 0 2px 0 #BE123C; }
+    .btn-generate:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .chips-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chip {
+      border: 2px solid #E2E8F0;
+      background: #FFF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .chip:hover { transform: translateY(-2px); border-color: var(--secondary); }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .canvas-card, .tools-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 18px;
+      border: 3px solid #E2E8F0;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    }
+
+    .canvas-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .canvas-title {
+      font-size: 18px;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .mode-tag {
+      background: #EFF6FF;
+      color: var(--secondary-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #FFFFFF;
+      border: 3px dashed #CBD5E1;
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .canvas-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #lineLayer {
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    /* AI Loading Overlay */
+    .ai-loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 15;
+    }
+    .ai-loader.show { display: flex; }
+
+    .magic-wand {
+      font-size: 54px;
+      animation: wandSpin 1.2s infinite ease-in-out;
+    }
+    @keyframes wandSpin {
+      0%, 100% { transform: rotate(-15deg) scale(1); }
+      50% { transform: rotate(20deg) scale(1.18); }
+    }
+
+    /* Tools Panel */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tool-btn {
+      padding: 12px 6px;
+      border-radius: 16px;
+      border: 2.5px solid #E2E8F0;
+      background: #F8FAFC;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .tool-btn span { font-size: 22px; }
+    .tool-btn.active {
+      border-color: var(--secondary);
+      background: #EFF6FF;
+      color: var(--secondary-dark);
+      transform: translateY(-2px);
+    }
+
+    .size-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFC;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .size-dots { display: flex; gap: 10px; align-items: center; }
+    .size-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .size-dot.active { border-color: var(--secondary); background: #EFF6FF; }
+    .size-dot i { display: block; background: #1E293B; border-radius: 50%; }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .swatch {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch.active {
+      transform: scale(1.16);
+      outline: 3px solid var(--secondary);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-sub {
+      padding: 11px;
+      border-radius: 14px;
+      border: 2px solid #E2E8F0;
+      background: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-sub.danger { color: #E11D48; border-color: #FECDD3; background: #FFF1F2; }
+
+    .btn-celebrate {
+      margin-top: 10px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      animation: popIn 0.22s ease-out;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 0; font-size: 20px; }
+    .close-x {
+      background: #F1F5F9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* QRIS Box */
+    .qris-card {
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+      border: 3px solid #3B82F6;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .qris-badge {
+      display: inline-block;
+      background: #1D4ED8;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .qris-frame {
+      width: 220px;
+      height: 220px;
+      margin: 8px auto;
+      background: #fff;
+      padding: 10px;
+      border-radius: 16px;
+      border: 2px solid #CBD5E1;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+
+    .qris-frame img, .qris-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .price-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      color: #1E293B;
+      margin: 6px 0 2px;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      background: #16A34A;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    .redeem-box {
+      background: #F8FAFC;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px dashed #CBD5E1;
+    }
+
+    .redeem-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .redeem-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .btn-redeem {
+      background: #2563EB;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'Fredoka', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Floating Sparkle & Confetti */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      animation: floatUp 0.7s ease-out forwards;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(1.3); opacity: 0; }
+    }
+  </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col relative">
+<body>
 
-    <!-- Dekorasi Awan & Bintang Melayang di Latar -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
-        <i class="fa-solid fa-cloud text-white text-7xl absolute top-16 left-6 animate-float-slow"></i>
-        <i class="fa-solid fa-star text-yellow-300 text-4xl absolute top-32 right-12 animate-float-rev"></i>
-        <i class="fa-solid fa-cloud text-white text-8xl absolute bottom-20 right-8 animate-float-slow"></i>
-        <i class="fa-solid fa-palette text-sky-300 text-5xl absolute bottom-28 left-10 animate-float-rev"></i>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🎨</div>
+      <div>
+        <h1>KrayonAjaib AI</h1>
+        <small>Buat Gambar AI, Warnai di Layar & Cetak PDF A4!</small>
+      </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- GERBANG AKTIVASI LISENSI PEMBELI (1 AKUN = 1 PERANGKAT)              -->
-    <!-- ===================================================================== -->
-    <div id="activationGate" class="fixed inset-0 z-50 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-4 border-yellow-300 p-6 sm:p-8 relative my-auto">
-            
-            <!-- Tombol Tersembunyi Panel Admin Penjual -->
-            <button onclick="openAdminPinModal()" title="Panel Admin Penjual" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-400 hover:text-amber-600 flex items-center justify-center transition-all">
-                <i class="fa-solid fa-key text-sm"></i>
-            </button>
+    <div class="header-actions">
+      <div class="credit-pill">
+        <span>🪙 Kredit: <strong id="creditCount">10</strong></span>
+        <button class="btn-topup" onclick="openTopupModal()">+ Beli Kredit</button>
+      </div>
+      <button class="btn-nav btn-png" onclick="downloadPNG()">🖼️ Simpan PNG</button>
+      <button class="btn-nav btn-pdf" onclick="downloadPDF()">📄 Unduh PDF A4</button>
+      <button class="btn-nav btn-icon" title="Pengaturan AI & Admin" onclick="openAdminGate()">⚙️</button>
+    </div>
+  </header>
 
-            <!-- Logo & Judul -->
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-gradient-to-tr from-yellow-300 to-amber-400 text-amber-950 rounded-3xl flex items-center justify-center mx-auto mb-3 shadow-lg rotate-3 border-4 border-white">
-                    <i class="fa-solid fa-wand-magic-sparkles text-3xl"></i>
-                </div>
-                <span class="inline-block bg-sky-100 text-sky-700 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5 tracking-wide">
-                    LISENSI RESMI • 1 AKUN = 1 PERANGKAT
-                </span>
-                <h1 class="text-2xl sm:text-3xl font-bold text-slate-800">KrayonAjaib AI Pro</h1>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan <strong>Email Pembelian</strong> dan <strong>Kode Aktivasi</strong> Anda untuk membuka akses penuh.</p>
-            </div>
-
-            <!-- Peringatan Jika Dibuka di Perangkat/Browser Berbeda -->
-            <div id="deviceMismatchAlert" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-800 text-xs leading-relaxed">
-                <div class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-shield-halved text-rose-500 text-base mt-0.5"></i>
-                    <div>
-                        <p class="font-extrabold">Perangkat Baru Terdeteksi!</p>
-                        <p class="mt-0.5">Aplikasi ini dibatasi untuk <strong>1 perangkat per akun</strong>. Silakan verifikasi ulang menggunakan email saat pembelian yang terdaftar.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Form Aktivasi -->
-            <div class="space-y-4">
-                <div>
-                    <label for="buyerEmailInput" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Email Saat Pembelian
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sky-500">
-                            <i class="fa-solid fa-envelope"></i>
-                        </span>
-                        <input type="email" id="buyerEmailInput" placeholder="nama@email.com"
-                            class="w-full pl-10 pr-4 py-3 bg-sky-50/70 border-2 border-sky-200 focus:border-sky-500 focus:bg-white rounded-2xl text-sm font-bold text-slate-800 focus:outline-none transition-all">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="buyerCodeInput" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Kode Aktivasi Pembeli
-                    </label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-500">
-                            <i class="fa-solid fa-ticket"></i>
-                        </span>
-                        <input type="text" id="buyerCodeInput" placeholder="Contoh: KA-XXXX-XXXX"
-                            class="w-full pl-10 pr-4 py-3 bg-amber-50/60 border-2 border-amber-200 focus:border-amber-500 focus:bg-white rounded-2xl text-sm font-mono font-bold uppercase text-slate-800 focus:outline-none transition-all"
-                            onkeypress="if(event.key === 'Enter') activateLicense()">
-                    </div>
-                </div>
-
-                <!-- Pesan Error Aktivasi -->
-                <div id="gateErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                    <span id="gateErrorText">Email atau kode aktivasi tidak valid.</span>
-                </div>
-
-                <button onclick="activateLicense()" class="btn-bouncy w-full py-3.5 px-5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-kid font-bold text-lg rounded-2xl shadow-lg border-b-4 border-emerald-700 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-unlock-keyhole"></i>
-                    <span>Aktifkan & Mulai Mewarnai!</span>
-                </button>
-            </div>
-
-            <!-- Info ID Perangkat & Bantuan Pembelian -->
-            <div class="mt-6 pt-4 border-t border-slate-100 text-center space-y-2">
-                <p class="text-[11px] text-slate-400">
-                    ID Perangkat Anda: <span id="gateDeviceIdLabel" class="font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">DEV-LOADING</span>
-                </p>
-                <p class="text-xs text-slate-500">
-                    Belum punya lisensi? Dapatkan akses resmi di 
-                    <a href="https://winme.id/jayaraya1" target="_blank" rel="noopener" class="text-sky-600 font-extrabold underline hover:text-sky-800">winme.id/jayaraya1</a>
-                </p>
-            </div>
+  <!-- Main Workspace -->
+  <main class="container">
+    <section class="prompt-card">
+      <div class="prompt-row">
+        <div class="input-wrap">
+          <span>🪄</span>
+          <input id="promptInput" class="prompt-input" type="text" value="Kucing lucu naik roket ke bulan dikelilingi bintang" placeholder="Ketik ide gambar anak di sini..." />
         </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- APLIKASI UTAMA (MUNCUL SETELAH LISENSI AKTIF)                         -->
-    <!-- ===================================================================== -->
-    <div id="mainAppContainer" class="hidden flex-col min-h-screen relative z-10">
-        
-        <!-- HEADER CERIA -->
-        <header class="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600 text-white shadow-lg sticky top-0 z-30 border-b-4 border-sky-700/30">
-            <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
-                <!-- Brand & Badge Akun Aktif -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-11 h-11 bg-yellow-300 text-amber-950 rounded-2xl flex items-center justify-center shadow-md rotate-3 border-2 border-white shrink-0">
-                        <i class="fa-solid fa-palette text-2xl"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h1 class="text-lg sm:text-2xl font-bold tracking-wide leading-none truncate">
-                                KrayonAjaib <span class="bg-yellow-300 text-amber-950 text-[11px] px-2 py-0.5 rounded-full font-extrabold align-middle">PRO</span>
-                            </h1>
-                        </div>
-                        <p id="activeLicenseBadge" class="text-[11px] text-sky-100 mt-1 truncate flex items-center gap-1">
-                            <i class="fa-solid fa-circle-check text-emerald-300"></i> Terlisensi: user@email.com
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Tombol Aksi Header -->
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <!-- Pengaturan Mesin AI (Gratis vs Gemini Pro) -->
-                    <button onclick="openAiSettingsModal()" id="aiModeBtn" class="btn-bouncy bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-2 rounded-2xl text-xs border border-white/25 flex items-center gap-1.5" title="Atur Mode AI">
-                        <i class="fa-solid fa-robot text-yellow-300"></i>
-                        <span id="aiModeLabel" class="hidden md:inline">AI Gratis</span>
-                    </button>
-
-                    <!-- Simpan PNG -->
-                    <button onclick="downloadPNG()" class="btn-bouncy bg-emerald-400 hover:bg-emerald-500 text-emerald-950 font-extrabold px-3 py-2 rounded-2xl text-xs sm:text-sm shadow-md border-b-4 border-emerald-600 flex items-center gap-1.5">
-                        <i class="fa-solid fa-image"></i>
-                        <span class="hidden sm:inline">PNG</span>
-                    </button>
-
-                    <!-- Unduh PDF A4 -->
-                    <button onclick="openPdfModal()" class="btn-bouncy bg-amber-300 hover:bg-amber-400 text-amber-950 font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm shadow-md border-b-4 border-amber-500 flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        <span>PDF A4</span>
-                    </button>
-
-                    <!-- Menu Info Lisensi / Admin -->
-                    <button onclick="openLicenseInfoModal()" title="Info Lisensi & Admin" class="btn-bouncy bg-white/15 hover:bg-white/25 text-white p-2.5 rounded-2xl text-xs border border-white/20">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <!-- KONTEN UTAMA -->
-        <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col gap-5">
-
-            <!-- BAGIAN 1: GENERATOR GAMBAR MEWARNAI AI -->
-            <section class="bg-white rounded-[1.75rem] p-4 sm:p-5 shadow-lg border-4 border-sky-100">
-                <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
-                    <!-- Input Ide Gambar -->
-                    <div class="flex-1 relative">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-sky-500">
-                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-                        </div>
-                        <input type="text" id="promptInput" 
-                            placeholder="Ketik ide gambar... contoh: Kucing lucu naik roket ke bulan" 
-                            class="w-full pl-11 pr-4 py-3.5 bg-sky-50/80 border-2 border-sky-200 focus:border-sky-500 focus:bg-white rounded-2xl text-base font-bold text-slate-800 placeholder-slate-400 focus:outline-none transition-all"
-                            onkeypress="if(event.key === 'Enter') generateAIColoringPage()">
-                    </div>
-
-                    <!-- Pilihan Tingkat Kerumitan Garis -->
-                    <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl shrink-0 border border-slate-200">
-                        <button type="button" id="levelEasyBtn" onclick="setDifficulty('easy')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-sky-600 shadow-sm transition-all flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-shapes"></i> PAUD / TK
-                        </button>
-                        <button type="button" id="levelMediumBtn" onclick="setDifficulty('medium')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-star"></i> Anak SD
-                        </button>
-                    </div>
-
-                    <!-- Tombol Buat Gambar AI -->
-                    <button id="generateBtn" onclick="generateAIColoringPage()" class="btn-bouncy bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 hover:from-rose-600 hover:to-pink-600 text-white font-kid font-bold px-6 py-3.5 rounded-2xl shadow-md border-b-4 border-rose-700 flex items-center justify-center gap-2 text-base sm:text-lg shrink-0">
-                        <i class="fa-solid fa-sparkles"></i>
-                        <span>Buat Gambar AI!</span>
-                    </button>
-                </div>
-
-                <!-- Chip Inspirasi Ide Cepat & Template Instan -->
-                <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-extrabold text-slate-500 mr-1"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>Ide Cepat:</span>
-                    
-                    <button onclick="useIdeaChip('Kucing lucu naik roket ke bulan dikelilingi bintang')" class="btn-bouncy text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-200 px-3 py-1.5 rounded-full">
-                        🚀 Kucing Naik Roket
-                    </button>
-                    <button onclick="useIdeaChip('Dinosaurus T-Rex tersenyum makan es krim cone besar')" class="btn-bouncy text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-200 px-3 py-1.5 rounded-full">
-                        🦖 Dino Es Krim
-                    </button>
-                    <button onclick="useIdeaChip('Putri duyung ceria bermain dengan ikan kecil dan kerang di laut')" class="btn-bouncy text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-800 border-2 border-purple-200 px-3 py-1.5 rounded-full">
-                        🧜‍♀️ Putri Duyung
-                    </button>
-                    <button onclick="useIdeaChip('Mobil pemadam kebakaran tersenyum dengan tangga dan selang air')" class="btn-bouncy text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border-2 border-rose-200 px-3 py-1.5 rounded-full">
-                        🚒 Pemadam Kebakaran
-                    </button>
-                    <button onclick="useIdeaChip('Unicorn imut melompat di atas pelangi dan awan lembut')" class="btn-bouncy text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border-2 border-sky-200 px-3 py-1.5 rounded-full">
-                        🦄 Unicorn Pelangi
-                    </button>
-                    <button onclick="useIdeaChip('Masjid indah dengan kubah besar, bulan sabit, dan bintang di malam hari')" class="btn-bouncy text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border-2 border-teal-200 px-3 py-1.5 rounded-full">
-                        🕌 Masjid & Bulan
-                    </button>
-
-                    <!-- Template Bawaan Instan (Offline Ready) -->
-                    <div class="ml-auto flex items-center gap-1.5 pt-1 sm:pt-0">
-                        <span class="text-[11px] font-bold text-slate-400 hidden xl:inline">Template Instan:</span>
-                        <button onclick="loadBuiltInTemplate('rocket')" class="btn-bouncy text-xs font-extrabold bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-700 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                            🚀 Roket
-                        </button>
-                        <button onclick="loadBuiltInTemplate('dino')" class="btn-bouncy text-xs font-extrabold bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                            🦕 Dino
-                        </button>
-                        <button onclick="loadBuiltInTemplate('butterfly')" class="btn-bouncy text-xs font-extrabold bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-700 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                            🦋 Kupu-kupu
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Banner Status / Notifikasi -->
-                <div id="statusBanner" class="hidden mt-3 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <i id="statusBannerIcon" class="fa-solid fa-circle-info"></i>
-                        <span id="statusBannerText">Pesan status</span>
-                    </div>
-                    <button onclick="hideStatusBanner()" class="opacity-70 hover:opacity-100 p-1"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-            </section>
-
-            <!-- BAGIAN 2: AREA KANVAS MEWARNAI & PALET -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start flex-1">
-                
-                <!-- KOLOM KIRI/TENGAH: KANVAS GAMBAR 2 LAPIS -->
-                <div class="lg:col-span-8 flex flex-col items-center">
-                    <div class="w-full bg-white p-3 sm:p-5 rounded-[1.75rem] shadow-lg border-4 border-sky-100 relative flex flex-col items-center">
-                        
-                        <!-- Header Kanvas -->
-                        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-                            <span id="currentArtworkTitle" class="text-sm sm:text-base font-kid font-bold text-slate-700 truncate max-w-[65%]">
-                                🎨 Roket Luar Angkasa Ceria
-                            </span>
-                            <div class="flex items-center gap-2">
-                                <span id="activeToolBadge" class="text-xs font-extrabold bg-sky-100 text-sky-700 px-3 py-1 rounded-full flex items-center gap-1.5">
-                                    <i class="fa-solid fa-fill-drip"></i> Ember Cat
-                                </span>
-                                <button onclick="celebrateFinish()" class="btn-bouncy text-xs font-extrabold bg-yellow-300 hover:bg-yellow-400 text-amber-950 px-3 py-1 rounded-full shadow-sm flex items-center gap-1" title="Rayakan hasil karyamu!">
-                                    <i class="fa-solid fa-trophy text-amber-600"></i> Selesai!
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Stage Kanvas 2 Lapis (Rasio 4:3 Ramah Cetak A4) -->
-                        <div id="canvasStage" class="relative w-full max-w-[780px] aspect-[4/3] bg-white rounded-2xl border-2 border-dashed border-slate-300 overflow-hidden shadow-inner">
-                            <!-- Lapisan 1 (Bawah): Lapisan Warna (Ember Cat, Kuas, Penghapus) -->
-                            <canvas id="colorCanvas" width="800" height="600" class="absolute inset-0 w-full h-full block"></canvas>
-                            <!-- Lapisan 2 (Atas): Garis Hitam Sketsa (Transparan di bagian putih, tidak pernah terhapus saat mewarnai) -->
-                            <canvas id="outlineCanvas" width="800" height="600" class="absolute inset-0 w-full h-full block pointer-events-none"></canvas>
-
-                            <!-- Overlay Loading Animasi Bertahap -->
-                            <div id="loadingOverlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
-                                <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-sky-400 to-indigo-500 text-white flex items-center justify-center mb-4 animate-bounce shadow-xl border-4 border-yellow-300">
-                                    <i class="fa-solid fa-paintbrush text-3xl"></i>
-                                </div>
-                                <h3 class="text-xl sm:text-2xl font-kid font-bold text-slate-800">Robot Pelukis AI Bekerja...</h3>
-                                <p id="loadingStepText" class="text-xs sm:text-sm font-bold text-sky-600 mt-1.5">1. Membaca imajinasimu...</p>
-                                <div class="w-56 h-3 bg-slate-200 rounded-full overflow-hidden mt-4 p-0.5 border border-slate-300">
-                                    <div class="h-full shimmer-bar rounded-full w-full"></div>
-                                </div>
-                                <p class="text-[11px] text-slate-400 mt-3 max-w-xs">Garis hitam akan otomatis dibersihkan agar mudah diwarnai dengan sekali sentuh.</p>
-                            </div>
-                        </div>
-
-                        <!-- Petunjuk Sentuhan -->
-                        <p class="text-[11px] sm:text-xs font-semibold text-slate-400 mt-3 text-center">
-                            <i class="fa-solid fa-shield-cat text-sky-400 mr-1"></i>
-                            Garis hitam terlindungi otomatis! Warnai bebas dengan <strong>Ember Cat</strong> atau <strong>Kuas Spidol</strong> tanpa takut garis terhapus.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- KOLOM KANAN: ALAT MEWARNAI & PALET 28 WARNA -->
-                <div class="lg:col-span-4 flex flex-col gap-4">
-                    
-                    <!-- Panel Alat Mewarnai -->
-                    <div class="bg-white rounded-[1.75rem] p-4 shadow-lg border-4 border-sky-100">
-                        <h2 class="text-base font-kid font-bold text-slate-700 mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-toolbox text-sky-500"></i> Alat Mewarnai
-                        </h2>
-
-                        <!-- Tombol Alat Utama -->
-                        <div class="grid grid-cols-3 gap-2.5 mb-3.5">
-                            <button id="toolBucket" onclick="selectTool('bucket')" class="tool-btn tool-btn-active btn-bouncy flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-extrabold text-xs">
-                                <i class="fa-solid fa-fill-drip text-2xl mb-1 text-sky-500"></i>
-                                <span>Ember Cat</span>
-                            </button>
-                            <button id="toolBrush" onclick="selectTool('brush')" class="tool-btn btn-bouncy flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-extrabold text-xs">
-                                <i class="fa-solid fa-paintbrush text-2xl mb-1 text-rose-500"></i>
-                                <span>Kuas Spidol</span>
-                            </button>
-                            <button id="toolEraser" onclick="selectTool('eraser')" class="tool-btn btn-bouncy flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-extrabold text-xs">
-                                <i class="fa-solid fa-eraser text-2xl mb-1 text-amber-500"></i>
-                                <span>Penghapus</span>
-                            </button>
-                        </div>
-
-                        <!-- Pilihan Ukuran Kuas -->
-                        <div class="mb-3.5 p-2.5 bg-sky-50/70 rounded-2xl border border-sky-100 flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-slate-600">Ukuran Kuas:</span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="setBrushSize(8, this)" class="size-btn w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:border-sky-400" title="Kecil">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-800 block"></span>
-                                </button>
-                                <button onclick="setBrushSize(18, this)" class="size-btn w-9 h-9 rounded-xl bg-sky-100 border-2 border-sky-500 flex items-center justify-center" title="Sedang">
-                                    <span class="w-4 h-4 rounded-full bg-sky-600 block"></span>
-                                </button>
-                                <button onclick="setBrushSize(32, this)" class="size-btn w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:border-sky-400" title="Besar">
-                                    <span class="w-6 h-6 rounded-full bg-slate-800 block"></span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Tombol Undo & Hapus Semua Warna -->
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button id="undoBtn" onclick="undoAction()" disabled class="btn-bouncy py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 disabled:opacity-40 disabled:pointer-events-none text-amber-800 border-2 border-amber-200 font-extrabold text-xs flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-rotate-left"></i>
-                                <span>Urungkan (<span id="undoCount">0</span>)</span>
-                            </button>
-                            <button onclick="openResetConfirm()" class="btn-bouncy py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 font-extrabold text-xs flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-trash-can"></i>
-                                <span>Ulangi Warna</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Panel Palet 28 Warna Ceria -->
-                    <div class="bg-white rounded-[1.75rem] p-4 shadow-lg border-4 border-sky-100">
-                        <div class="flex items-center justify-between mb-3">
-                            <h2 class="text-base font-kid font-bold text-slate-700 flex items-center gap-2">
-                                <i class="fa-solid fa-swatchbook text-rose-500"></i> Palet Krayon
-                            </h2>
-                            <label class="btn-bouncy flex items-center gap-2 cursor-pointer bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full border border-slate-200" title="Pilih warna bebas lainnya">
-                                <span id="currentColorDot" class="w-4 h-4 rounded-full border border-white shadow-sm" style="background-color: #EF4444;"></span>
-                                <span class="text-[11px] font-extrabold text-slate-700">+ Kustom</span>
-                                <input type="color" id="customColorInput" value="#EF4444" class="sr-only" oninput="selectCustomColor(this.value)">
-                            </label>
-                        </div>
-
-                        <div id="paletteGrid" class="grid grid-cols-7 gap-2.5 p-1">
-                            <!-- Diisi otomatis via JS -->
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL PENGATURAN MODE AI (GRATIS VS GEMINI PRO API KEY)               -->
-    <!-- ===================================================================== -->
-    <div id="aiSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-sky-200">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
-                        <i class="fa-solid fa-robot text-xl"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-kid font-bold text-slate-800">Pengaturan Mesin AI</h3>
-                        <p class="text-xs text-slate-500">Pilih mesin pelukis yang digunakan</p>
-                    </div>
-                </div>
-                <button onclick="closeAiSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-
-            <div class="space-y-3 mb-5">
-                <!-- Pilihan 1: Mode Gratis Otomatis -->
-                <label class="block p-3.5 rounded-2xl border-2 border-sky-200 bg-sky-50/50 cursor-pointer hover:border-sky-400 transition-all">
-                    <div class="flex items-center gap-3">
-                        <input type="radio" name="aiEngineRadio" value="free" id="radioAiFree" checked class="w-4 h-4 text-sky-600">
-                        <div>
-                            <p class="text-sm font-extrabold text-slate-800">Mode Gratis Otomatis (Tanpa API Key)</p>
-                            <p class="text-xs text-slate-500 mt-0.5">Langsung siap pakai tanpa pengaturan. Menggunakan generator sketsa publik beresolusi tinggi.</p>
-                        </div>
-                    </div>
-                </label>
-
-                <!-- Pilihan 2: Mode Gemini Pro API Key -->
-                <label class="block p-3.5 rounded-2xl border-2 border-slate-200 bg-white cursor-pointer hover:border-amber-400 transition-all">
-                    <div class="flex items-center gap-3 mb-2">
-                        <input type="radio" name="aiEngineRadio" value="gemini" id="radioAiGemini" class="w-4 h-4 text-amber-500">
-                        <div>
-                            <p class="text-sm font-extrabold text-slate-800">Mode Pro - Google Gemini / Imagen API</p>
-                            <p class="text-xs text-slate-500 mt-0.5">Gunakan API Key gratis dari Google AI Studio untuk hasil lebih cepat & detail.</p>
-                        </div>
-                    </div>
-                    <input type="password" id="geminiApiKeyInput" placeholder="Tempel API Key AIzaSy... di sini"
-                        class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-800 focus:outline-none focus:border-amber-500">
-                </label>
-            </div>
-
-            <div class="flex justify-end gap-2">
-                <button onclick="closeAiSettingsModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Batal</button>
-                <button onclick="saveAiSettings()" class="btn-bouncy px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs shadow-md">Simpan Pengaturan</button>
-            </div>
+        <div class="level-group">
+          <button id="lvlEasy" class="level-btn active" onclick="setLevel('easy')">🧸 PAUD / TK</button>
+          <button id="lvlDetail" class="level-btn" onclick="setLevel('detail')">🚀 Anak SD</button>
         </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL INFO LISENSI PEMBELI                                            -->
-    <!-- ===================================================================== -->
-    <div id="licenseInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-emerald-200 text-center">
-            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
-                <i class="fa-solid fa-shield-check text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-kid font-bold text-slate-800">Status Lisensi Aktif</h3>
-            <p class="text-xs text-slate-500 mt-1 mb-4">Aplikasi ini terkunci secara eksklusif pada perangkat/browser ini.</p>
-            
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-left text-xs space-y-2 mb-5">
-                <div>
-                    <span class="text-slate-400 block">Email Terdaftar:</span>
-                    <span id="infoModalEmail" class="font-extrabold text-slate-800 break-all">-</span>
-                </div>
-                <div>
-                    <span class="text-slate-400 block">ID Perangkat Terkunci:</span>
-                    <span id="infoModalDevice" class="font-mono font-bold text-sky-600">-</span>
-                </div>
-            </div>
+        <button id="btnGenerate" class="btn-generate" onclick="generateAIImage()">
+          ✨ Buat Gambar AI (1 Kredit)
+        </button>
+      </div>
 
-            <div class="flex flex-col gap-2">
-                <button onclick="closeLicenseInfoModal()" class="btn-bouncy w-full py-2.5 rounded-2xl bg-sky-500 text-white font-bold text-sm">Tutup</button>
-                <button onclick="openAdminPinModal()" class="text-[11px] font-bold text-slate-400 hover:text-amber-600 py-1">
-                    <i class="fa-solid fa-key mr-1"></i> Akses Panel Admin Penjual
-                </button>
-            </div>
+      <div class="chips-row">
+        <span>💡 Ide Cepat:</span>
+        <button class="chip" onclick="useIdea('Kucing lucu naik roket ke bulan dikelilingi bintang')">🐱 Kucing Roket</button>
+        <button class="chip" onclick="useIdea('Dinosaurus ramah makan es krim raksasa')">🦖 Dino Es Krim</button>
+        <button class="chip" onclick="useIdea('Putri duyung tersenyum bersama kura-kura laut')">🧜‍♀️ Putri Duyung</button>
+        <button class="chip" onclick="useIdea('Mobil pemadam kebakaran lucu dengan senyum ceria')">🚒 Pemadam</button>
+        <button class="chip" onclick="useIdea('Unicorn terbang di atas pelangi dan awan lembut')">🦄 Unicorn</button>
+        <span style="margin-left:auto;">Template Gratis:</span>
+        <button class="chip" onclick="loadBuiltInTemplate('rocket')">🚀 Roket</button>
+        <button class="chip" onclick="loadBuiltInTemplate('dino')">🦕 Dino</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Left Canvas -->
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <h2 class="canvas-title" id="artTitle">🚀 Roket Luar Angkasa Ceria</h2>
+          <span class="mode-tag" id="toolStatus">🪣 Mode: Ember Cat</span>
         </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL PIN ADMIN & PANEL GENERATOR LISENSI PENJUAL (OFFLINE)           -->
-    <!-- ===================================================================== -->
-    <div id="adminModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-amber-300 my-auto">
-            <!-- Step 1: Input PIN Admin -->
-            <div id="adminPinStep">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-kid font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-lock text-amber-500"></i> Verifikasi Admin Penjual
-                    </h3>
-                    <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-                </div>
-                <p class="text-xs text-slate-500 mb-3">Masukkan PIN Admin untuk membuat kode aktivasi pembeli baru atau mereset kunci perangkat.</p>
-                <input type="password" id="adminPinInput" placeholder="Masukkan PIN Admin..."
-                    class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-bold mb-3 focus:outline-none focus:border-amber-500"
-                    onkeypress="if(event.key === 'Enter') verifyAdminPin()">
-                <p id="adminPinError" class="hidden text-xs font-bold text-rose-600 mb-3">PIN Admin salah!</p>
-                <button onclick="verifyAdminPin()" class="btn-bouncy w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-sm">
-                    Buka Panel Admin
-                </button>
-            </div>
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="colorLayer" width="800" height="600"></canvas>
+          <canvas id="lineLayer" width="800" height="600"></canvas>
 
-            <!-- Step 2: Dashboard Generator Kode Aktivasi Pembeli -->
-            <div id="adminDashboardStep" class="hidden">
-                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                    <div>
-                        <h3 class="text-lg font-kid font-bold text-slate-800">Panel Lisensi Penjual</h3>
-                        <p class="text-xs text-slate-500">Buat kode aktivasi unik untuk setiap email pembeli</p>
-                    </div>
-                    <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
-                </div>
-
-                <!-- Generator Kode Pembeli -->
-                <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 mb-4 space-y-3">
-                    <label class="block text-xs font-extrabold text-amber-950">1. Masukkan Email Pembeli (dari Lynk.id / Winme):</label>
-                    <div class="flex gap-2">
-                        <input type="email" id="adminNewBuyerEmail" placeholder="pembeli@gmail.com"
-                            class="flex-1 px-3.5 py-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none">
-                        <button onclick="adminGenerateBuyerCode()" class="btn-bouncy px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold rounded-xl text-xs shrink-0">
-                            Buat Kode
-                        </button>
-                    </div>
-
-                    <!-- Hasil Kode & Pesan Siap Kirim ke Pembeli -->
-                    <div id="adminGeneratedResult" class="hidden pt-2 space-y-2">
-                        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-amber-300">
-                            <span class="text-xs text-slate-500">Kode Aktivasi:</span>
-                            <span id="adminOutputCode" class="font-mono font-extrabold text-sm text-emerald-700 select-all">KA-XXXX-XXXX</span>
-                        </div>
-                        <button onclick="copyBuyerWelcomeMessage()" class="btn-bouncy w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-copy"></i> <span id="copyMsgBtnText">Salin Pesan & Kode untuk Pembeli</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Aksi Reset Uji Coba Perangkat Ini -->
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span class="text-[11px] text-slate-400">Untuk pengujian perangkat ini:</span>
-                    <button onclick="adminResetCurrentDevice()" class="text-xs font-bold text-rose-600 hover:underline">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Kunci Perangkat Ini
-                    </button>
-                </div>
-            </div>
+          <div class="ai-loader" id="aiLoader">
+            <div class="magic-wand">🪄</div>
+            <h3 id="loaderText" style="margin:12px 0 4px; font-size:20px;">AI Sedang Menggambar Sketsa...</h3>
+            <p style="margin:0; color:var(--muted); font-size:14px;">Menyiapkan garis hitam-putih bersih agar mudah diwarnai</p>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL KONFIRMASI ULANGI WARNA                                         -->
-    <!-- ===================================================================== -->
-    <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl border-4 border-rose-100">
-            <div class="w-14 h-14 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                <i class="fa-solid fa-eraser text-2xl"></i>
-            </div>
-            <h3 class="text-lg font-kid font-bold text-slate-800">Ulangi Mewarnai?</h3>
-            <p class="text-xs text-slate-500 mt-1 mb-5">Semua warna akan dihapus bersih, sedangkan garis gambar hitam-putih tetap aman.</p>
-            <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="closeResetConfirm()" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
-                <button onclick="resetColors()" class="btn-bouncy py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md">Ya, Hapus</button>
-            </div>
+      <!-- Right Tools -->
+      <aside class="tools-card">
+        <h3 style="margin:0 0 12px; font-size:17px;">🖌️ Alat Mewarnai</h3>
+
+        <div class="tool-grid">
+          <button id="toolFill" class="tool-btn active" onclick="selectTool('fill')">
+            <span>🪣</span>Ember Cat
+          </button>
+          <button id="toolBrush" class="tool-btn" onclick="selectTool('brush')">
+            <span>🖍️</span>Kuas Spidol
+          </button>
+          <button id="toolEraser" class="tool-btn" onclick="selectTool('eraser')">
+            <span>🧽</span>Penghapus
+          </button>
         </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL EKSPOR PDF A4 SIAP CETAK                                        -->
-    <!-- ===================================================================== -->
-    <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-amber-200">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                    <i class="fa-solid fa-file-pdf text-2xl"></i>
-                </div>
-                <div>
-                    <h3 class="text-lg font-kid font-bold text-slate-800 leading-tight">Cetak Lembar PDF A4</h3>
-                    <p class="text-xs text-slate-500">Format kertas A4 siap cetak untuk anak</p>
-                </div>
-            </div>
-
-            <div class="space-y-3 mb-5">
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-600 mb-1">Judul Gambar</label>
-                    <input type="text" id="pdfTitleInput" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-500" value="Lembar Mewarnai Kreatif">
-                </div>
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-600 mb-1">Nama Anak (Opsional)</label>
-                    <input type="text" id="pdfStudentName" placeholder="Kosongkan agar bisa ditulis tangan" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:border-sky-500">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="closePdfModal()" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
-                <button onclick="generateAndDownloadPDF()" class="btn-bouncy py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-sm shadow-md flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-download"></i> Unduh PDF
-                </button>
-            </div>
+        <div class="size-row">
+          <span>Ukuran Kuas:</span>
+          <div class="size-dots">
+            <button class="size-dot" onclick="setBrushSize(6, this)"><i style="width:6px;height:6px;"></i></button>
+            <button class="size-dot active" onclick="setBrushSize(14, this)"><i style="width:12px;height:12px;"></i></button>
+            <button class="size-dot" onclick="setBrushSize(26, this)"><i style="width:18px;height:18px;"></i></button>
+          </div>
         </div>
+
+        <div class="palette-grid" id="paletteGrid"></div>
+
+        <div class="action-row">
+          <button class="btn-sub" onclick="undoColor()">↩️ Urungkan (<span id="undoCount">0</span>)</button>
+          <button class="btn-sub danger" onclick="clearColors()">🗑️ Hapus Warna</button>
+        </div>
+
+        <button class="btn-celebrate" onclick="celebrateArtwork()">🎉 Selesai Mewarnai!</button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- MODAL TOP-UP QRIS (TANPA NOMOR REKENING) -->
+  <div class="modal-backdrop" id="topupModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>🪙 Isi Ulang Kredit AI</h2>
+        <button class="close-x" onclick="closeModal('topupModal')">✕</button>
+      </div>
+
+      <div class="qris-card">
+        <span class="qris-badge">SCAN QRIS • DANA / GOPAY / OVO / SHOPEEPAY / BANK</span>
+        <div class="price-tag">Rp 10.000 = +5 Kredit</div>
+        <p style="margin:0 0 8px; font-size:13px; color:var(--muted);">
+          Pindai kode QRIS di bawah ini menggunakan aplikasi e-wallet atau mobile banking Anda:
+        </p>
+
+        <div class="qris-frame" id="qrisDisplayBox">
+          <!-- QRIS Image dari Admin akan tampil otomatis di sini; jika belum diunggah, tampil SVG QRIS siap scan -->
+        </div>
+
+        <div style="font-size:12px; color:#475569; margin-top:6px;">
+          ID Perangkat Anda: <strong id="deviceIdLabel">DEV-0000</strong>
+        </div>
+      </div>
+
+      <a id="waConfirmLink" class="wa-btn" href="#" target="_blank" rel="noopener">
+        💬 Kirim Bukti Pembayaran via WhatsApp
+      </a>
+
+      <div class="redeem-box">
+        <div style="font-size:13px; font-weight:800;">Sudah dapat Kode Voucher Kredit?</div>
+        <div class="redeem-row">
+          <input id="voucherInput" class="redeem-input" type="text" placeholder="Contoh: KRD5-XXXX-XXXX" />
+          <button class="btn-redeem" onclick="redeemVoucher()">Klaim</button>
+        </div>
+        <div id="redeemMsg" style="font-size:12px; margin-top:6px; font-weight:700;"></div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // =====================================================================
-        // 1. SISTEM LISENSI PEMBELI & PENGUNCIAN 1 AKUN = 1 PERANGKAT
-        // =====================================================================
-        const LICENSE_STORAGE_KEY = 'krayonajaib_license_v3';
-        const DEVICE_ID_KEY = 'krayonajaib_device_fp_v3';
-        const SELLER_SALT = 'JAYARAYA1_KRAYON_2026_SECRET';
-        const ADMIN_PIN = 'ADMIN2026';
+  <!-- MODAL ADMIN & PENGATURAN QRIS -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>⚙️ Panel Admin & Pengaturan</h2>
+        <button class="close-x" onclick="closeModal('adminModal')">✕</button>
+      </div>
 
-        // Menghasilkan / mengambil ID sidik jari unik perangkat/browser
-        function getDeviceFingerprint() {
-            let fp = localStorage.getItem(DEVICE_ID_KEY);
-            if (!fp) {
-                const rawSignals = [
-                    navigator.userAgent,
-                    navigator.language,
-                    screen.width + 'x' + screen.height,
-                    Intl.DateTimeFormat().resolvedOptions().timeZone || 'WITA',
-                    Math.random().toString(36).substring(2, 10)
-                ].join('|');
-                fp = 'DEV-' + computeHash(rawSignals).substring(0, 8).toUpperCase();
-                localStorage.setItem(DEVICE_ID_KEY, fp);
+      <!-- Pin Gate -->
+      <div id="adminPinView">
+        <p style="font-size:14px; color:var(--muted); margin-top:0;">
+          Masukkan PIN Admin untuk mengelola gambar QRIS dan membuat kode voucher kredit pembeli.
+        </p>
+        <input id="adminPinInput" type="password" class="prompt-input" style="padding-left:14px; margin-bottom:12px;" placeholder="Masukkan PIN Admin..." />
+        <button class="btn-generate" style="width:100%; justify-content:center;" onclick="verifyAdminPin()">Buka Panel Admin</button>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminPanelView" style="display:none;">
+        <div style="background:#F8FAFC; padding:12px; border-radius:14px; border:2px solid #E2E8F0; margin-bottom:14px;">
+          <strong style="font-size:14px;">1. Unggah Gambar QRIS DANA Anda</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 8px;">
+            Pilih foto/screenshot QRIS DANA Anda agar langsung tampil di layar pembelian pengguna.
+          </p>
+          <input type="file" accept="image/*" onchange="uploadQrisImage(event)" style="font-size:13px; width:100%;" />
+          <button class="btn-sub" style="width:100%; margin-top:8px; font-size:12px;" onclick="exportHtmlWithQris()">
+            💾 Unduh File HTML Permanen (Sudah Tertanam QRIS Anda)
+          </button>
+        </div>
+
+        <div style="background:#EFF6FF; padding:12px; border-radius:14px; border:2px solid #BFDBFE; margin-bottom:14px;">
+          <strong style="font-size:14px;">2. Buat Kode Voucher (+5 Kredit / Rp 10.000)</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 8px;">
+            Masukkan <strong>ID Perangkat</strong> pembeli yang dikirim lewat WhatsApp:
+          </p>
+          <div style="display:flex; gap:6px;">
+            <input id="targetDeviceInput" class="redeem-input" placeholder="DEV-XXXX" />
+            <button class="btn-redeem" onclick="generateTopupCode()">Buat Kode</button>
+          </div>
+          <div id="generatedCodeBox" style="margin-top:8px; font-size:13px; font-weight:800; color:#1D4ED8;"></div>
+        </div>
+
+        <div style="background:#F8FAFC; padding:12px; border-radius:14px; border:2px solid #E2E8F0;">
+          <strong style="font-size:14px;">3. Opsional: Gemini API Key (Mode Pro)</strong>
+          <input id="geminiKeyInput" type="password" class="redeem-input" style="width:100%; margin-top:6px; text-transform:none;" placeholder="AIzaSy... (Kosongkan untuk Mode Gratis)" />
+          <button class="btn-sub" style="width:100%; margin-top:8px;" onclick="saveGeminiKey()">Simpan API Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       KONFIGURASI PENJUAL (ADMIN)
+       ========================================================== */
+    const ADMIN_PIN = "ADMIN2026";
+    const WA_ADMIN_NUMBER = "6281937143398"; // Untuk tombol konfirmasi WA
+    const SECRET_SALT = "KRAYON-AJAIB-2026-SALT";
+
+    // Variabel ini otomatis terisi permanen jika Anda menekan tombol "Unduh File HTML Permanen" di Panel Admin
+    const EMBEDDED_QRIS_DATA_URL = "";
+
+    /* ==========================================================
+       MANAJEMEN KREDIT & PERANGKAT
+       ========================================================== */
+    function getDeviceId() {
+      let id = localStorage.getItem("ka_device_id");
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+        localStorage.setItem("ka_device_id", id);
+      }
+      return id;
+    }
+
+    function getCredits() {
+      const saved = localStorage.getItem("ka_credits");
+      if (saved === null) {
+        localStorage.setItem("ka_credits", "10"); // 10 kredit awal saat pembelian
+        return 10;
+      }
+      return parseInt(saved, 10) || 0;
+    }
+
+    function setCredits(val) {
+      const clean = Math.max(0, val);
+      localStorage.setItem("ka_credits", String(clean));
+      document.getElementById("creditCount").textContent = clean;
+    }
+
+    const DEVICE_ID = getDeviceId();
+    document.getElementById("deviceIdLabel").textContent = DEVICE_ID;
+    setCredits(getCredits());
+
+    /* ==========================================================
+       TAMPILAN QRIS & VOUCHER TOP-UP (+5 KREDIT = Rp 10.000)
+       ========================================================== */
+    function renderQrisDisplay() {
+      const box = document.getElementById("qrisDisplayBox");
+      const customQris = localStorage.getItem("ka_custom_qris") || EMBEDDED_QRIS_DATA_URL;
+
+      if (customQris) {
+        box.innerHTML = `<img src="${customQris}" alt="QRIS Pembayaran" />`;
+      } else {
+        // Placeholder QRIS visual siap scan sebelum gambar QRIS asli diunggah Admin
+        box.innerHTML = `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#ffffff"/>
+            <rect x="14" y="14" width="52" height="52" fill="none" stroke="#0f172a" stroke-width="8"/>
+            <rect x="28" y="28" width="24" height="24" fill="#0f172a"/>
+            <rect x="134" y="14" width="52" height="52" fill="none" stroke="#0f172a" stroke-width="8"/>
+            <rect x="148" y="28" width="24" height="24" fill="#0f172a"/>
+            <rect x="14" y="134" width="52" height="52" fill="none" stroke="#0f172a" stroke-width="8"/>
+            <rect x="28" y="148" width="24" height="24" fill="#0f172a"/>
+            <path d="M82 18h12v12H82zm24 0h12v24h-12zM82 42h12v24H82zm-64 40h24v12H18zm36 0h12v24H54zm24 12h24v12H78zm36-12h12v36h-12zm24 12h36v12h-36zM82 118h12v24H82zm24 12h24v12h-24zm36-12h12v24h-12zm24 12h12v36h-12zM82 154h36v12H82zm48 12h24v12h-24z" fill="#0f172a"/>
+            <rect x="74" y="84" width="52" height="24" rx="6" fill="#2563EB"/>
+            <text x="100" y="100" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="13">QRIS</text>
+          </svg>
+        `;
+      }
+
+      const waText = encodeURIComponent(
+        `Halo Admin KrayonAjaib AI, saya sudah membayar Rp 10.000 via QRIS untuk pembelian 5 Kredit.\nID Perangkat saya: ${DEVICE_ID}\nMohon kirimkan kode voucher kreditnya.`
+      );
+      document.getElementById("waConfirmLink").href = `https://wa.me/${WA_ADMIN_NUMBER}?text=${waText}`;
+    }
+
+    function openTopupModal() {
+      renderQrisDisplay();
+      document.getElementById("redeemMsg").textContent = "";
+      document.getElementById("topupModal").classList.add("show");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    // Hash sederhana berbasis ID Perangkat + Nomor Urut Voucher
+    function computeVoucherCode(deviceId, batchNum) {
+      const raw = `${deviceId.trim().toUpperCase()}|${batchNum}|${SECRET_SALT}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x1b873593;
+      for (let i = 0; i < raw.length; i++) {
+        h1 ^= raw.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= raw.charCodeAt(i) + i;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const part1 = (h1 >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(0, 4);
+      const part2 = (h2 >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(0, 4);
+      return `KRD5-${part1}-${part2}`;
+    }
+
+    function redeemVoucher() {
+      const code = document.getElementById("voucherInput").value.trim().toUpperCase();
+      const msg = document.getElementById("redeemMsg");
+      if (!code) {
+        msg.style.color = "#E11D48";
+        msg.textContent = "Masukkan kode voucher terlebih dahulu.";
+        return;
+      }
+
+      const used = JSON.parse(localStorage.getItem("ka_used_vouchers") || "[]");
+      if (used.includes(code)) {
+        msg.style.color = "#E11D48";
+        msg.textContent = "Kode voucher ini sudah pernah digunakan.";
+        return;
+      }
+
+      // Cek kecocokan untuk batch 1 s/d 200
+      let valid = false;
+      for (let b = 1; b <= 200; b++) {
+        if (computeVoucherCode(DEVICE_ID, b) === code) {
+          valid = true;
+          break;
+        }
+      }
+
+      if (!valid) {
+        msg.style.color = "#E11D48";
+        msg.textContent = "Kode tidak valid untuk ID Perangkat ini.";
+        return;
+      }
+
+      used.push(code);
+      localStorage.setItem("ka_used_vouchers", JSON.stringify(used));
+      setCredits(getCredits() + 5);
+      document.getElementById("voucherInput").value = "";
+      msg.style.color = "#059669";
+      msg.textContent = "Berhasil! +5 Kredit telah ditambahkan ke akun Anda.";
+      launchConfetti();
+    }
+
+    /* ==========================================================
+       PANEL ADMIN
+       ========================================================== */
+    function openAdminGate() {
+      document.getElementById("adminPinView").style.display = "block";
+      document.getElementById("adminPanelView").style.display = "none";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminModal").classList.add("show");
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        alert("PIN Admin salah!");
+        return;
+      }
+      document.getElementById("adminPinView").style.display = "none";
+      document.getElementById("adminPanelView").style.display = "block";
+      document.getElementById("geminiKeyInput").value = localStorage.getItem("ka_gemini_key") || "";
+    }
+
+    function uploadQrisImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        localStorage.setItem("ka_custom_qris", e.target.result);
+        renderQrisDisplay();
+        alert("Gambar QRIS berhasil diperbarui! Anda juga dapat menekan tombol 'Unduh File HTML Permanen' agar QRIS tersimpan permanen saat di-upload ke GitHub.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportHtmlWithQris() {
+      const qrisData = localStorage.getItem("ka_custom_qris") || EMBEDDED_QRIS_DATA_URL;
+      if (!qrisData) {
+        alert("Silakan unggah gambar QRIS terlebih dahulu!");
+        return;
+      }
+      let htmlSource = document.documentElement.outerHTML;
+      htmlSource = htmlSource.replace(
+        /const EMBEDDED_QRIS_DATA_URL = ".*?";/,
+        `const EMBEDDED_QRIS_DATA_URL = "${qrisData}";`
+      );
+      const blob = new Blob(["<!DOCTYPE html>\n" + htmlSource], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    function generateTopupCode() {
+      const devId = document.getElementById("targetDeviceInput").value.trim().toUpperCase();
+      if (!devId) {
+        alert("Masukkan ID Perangkat pembeli (contoh: DEV-8A2F)");
+        return;
+      }
+      const counterKey = "ka_batch_" + devId;
+      const nextBatch = (parseInt(localStorage.getItem(counterKey) || "0", 10)) + 1;
+      localStorage.setItem(counterKey, String(nextBatch));
+
+      const code = computeVoucherCode(devId, nextBatch);
+      document.getElementById("generatedCodeBox").innerHTML =
+        `Kode +5 Kredit untuk <u>${devId}</u>:<br><span style="font-size:17px; user-select:all;">${code}</span>`;
+    }
+
+    function saveGeminiKey() {
+      const key = document.getElementById("geminiKeyInput").value.trim();
+      localStorage.setItem("ka_gemini_key", key);
+      alert("Pengaturan API Key berhasil disimpan.");
+    }
+
+    /* ==========================================================
+       KANVAS MEWARNAI 2 LAPIS (SUPPORT SENTUHAN HP/TABLET)
+       ========================================================== */
+    const colorCanvas = document.getElementById("colorLayer");
+    const lineCanvas = document.getElementById("lineLayer");
+    const cCtx = colorCanvas.getContext("2d", { willReadFrequently: true });
+    const lCtx = lineCanvas.getContext("2d", { willReadFrequently: true });
+
+    let currentTool = "fill";
+    let currentColor = "#FF4D6D";
+    let brushSize = 14;
+    let isDrawing = false;
+    let lastPos = null;
+    let undoStack = [];
+    let complexityLevel = "easy";
+
+    const PALETTE = [
+      "#FF4D6D", "#FF758F", "#FF9E00", "#FFD60A", "#80ED99", "#38B000", "#00BBF9",
+      "#3A86FF", "#8338EC", "#FF006E", "#FB5607", "#F72585", "#4CC9F0", "#06D6A0",
+      "#FFD166", "#EF476F", "#118AB2", "#8D5B4C", "#C68B59", "#F4A261", "#E9C46A",
+      "#A8DADC", "#CDB4DB", "#FFC8DD", "#BDE0FE", "#94A3B8", "#334155", "#FFFFFF"
+    ];
+
+    function initPalette() {
+      const grid = document.getElementById("paletteGrid");
+      PALETTE.forEach((hex, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "swatch" + (idx === 0 ? " active" : "");
+        btn.style.background = hex;
+        btn.onclick = () => {
+          document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+          btn.classList.add("active");
+          currentColor = hex;
+          if (currentTool === "eraser") selectTool("fill");
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectTool(tool) {
+      currentTool = tool;
+      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+      const map = { fill: ["toolFill", "🪣 Mode: Ember Cat"], brush: ["toolBrush", "🖍️ Mode: Kuas Spidol"], eraser: ["toolEraser", "🧽 Mode: Penghapus"] };
+      document.getElementById(map[tool][0]).classList.add("active");
+      document.getElementById("toolStatus").textContent = map[tool][1];
+    }
+
+    function setBrushSize(size, el) {
+      brushSize = size;
+      document.querySelectorAll(".size-dot").forEach(d => d.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function setLevel(lvl) {
+      complexityLevel = lvl;
+      document.getElementById("lvlEasy").classList.toggle("active", lvl === "easy");
+      document.getElementById("lvlDetail").classList.toggle("active", lvl === "detail");
+    }
+
+    function useIdea(text) {
+      document.getElementById("promptInput").value = text;
+    }
+
+    function saveUndoState() {
+      if (undoStack.length >= 15) undoStack.shift();
+      undoStack.push(cCtx.getImageData(0, 0, colorCanvas.width, colorCanvas.height));
+      document.getElementById("undoCount").textContent = undoStack.length;
+    }
+
+    function undoColor() {
+      if (!undoStack.length) return;
+      const prev = undoStack.pop();
+      cCtx.putImageData(prev, 0, 0);
+      document.getElementById("undoCount").textContent = undoStack.length;
+    }
+
+    function clearColors() {
+      saveUndoState();
+      cCtx.fillStyle = "#FFFFFF";
+      cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+    }
+
+    function getCanvasCoords(e) {
+      const rect = colorCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.floor((clientX - rect.left) * (colorCanvas.width / rect.width)),
+        y: Math.floor((clientY - rect.top) * (colorCanvas.height / rect.height)),
+        screenX: clientX,
+        screenY: clientY
+      };
+    }
+
+    function spawnSparkle(x, y) {
+      const icons = ["✨", "⭐", "🎨", "💖"];
+      const el = document.createElement("div");
+      el.className = "sparkle";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    // Flood Fill yang menghormati garis hitam di lineLayer
+    function floodFill(startX, startY, hexColor) {
+      const w = colorCanvas.width;
+      const h = colorCanvas.height;
+      if (startX < 0 || startY < 0 || startX >= w || startY >= h) return;
+
+      const lineData = lCtx.getImageData(0, 0, w, h).data;
+      const colorImg = cCtx.getImageData(0, 0, w, h);
+      const data = colorImg.data;
+
+      const startIdx = (startY * w + startX) * 4;
+      // Jangan isi jika mengenai garis hitam tebal
+      if (lineData[startIdx] < 90 && lineData[startIdx + 1] < 90 && lineData[startIdx + 2] < 90) return;
+
+      const rTarget = data[startIdx], gTarget = data[startIdx + 1], bTarget = data[startIdx + 2];
+      const rFill = parseInt(hexColor.slice(1, 3), 16);
+      const gFill = parseInt(hexColor.slice(3, 5), 16);
+      const bFill = parseInt(hexColor.slice(5, 7), 16);
+
+      if (rTarget === rFill && gTarget === gFill && bTarget === bFill) return;
+
+      saveUndoState();
+
+      const visited = new Uint8Array(w * h);
+      const stack = [startX, startY];
+
+      while (stack.length > 0) {
+        const y = stack.pop();
+        const x = stack.pop();
+        const pos = y * w + x;
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+
+        const idx = pos * 4;
+        // Batas garis hitam
+        if (lineData[idx] < 110 && lineData[idx + 1] < 110 && lineData[idx + 2] < 110) continue;
+
+        if (
+          Math.abs(data[idx] - rTarget) <= 35 &&
+          Math.abs(data[idx + 1] - gTarget) <= 35 &&
+          Math.abs(data[idx + 2] - bTarget) <= 35
+        ) {
+          data[idx] = rFill;
+          data[idx + 1] = gFill;
+          data[idx + 2] = bFill;
+          data[idx + 3] = 255;
+
+          if (x > 0) stack.push(x - 1, y);
+          if (x < w - 1) stack.push(x + 1, y);
+          if (y > 0) stack.push(x, y - 1);
+          if (y < h - 1) stack.push(x, y + 1);
+        }
+      }
+
+      cCtx.putImageData(colorImg, 0, 0);
+    }
+
+    function handleStart(e) {
+      e.preventDefault();
+      const pos = getCanvasCoords(e);
+      if (currentTool === "fill") {
+        floodFill(pos.x, pos.y, currentColor);
+        spawnSparkle(pos.screenX, pos.screenY);
+        return;
+      }
+      saveUndoState();
+      isDrawing = true;
+      lastPos = pos;
+      drawStroke(pos, pos);
+    }
+
+    function handleMove(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasCoords(e);
+      drawStroke(lastPos, pos);
+      lastPos = pos;
+    }
+
+    function handleEnd() {
+      isDrawing = false;
+      lastPos = null;
+    }
+
+    function drawStroke(p1, p2) {
+      cCtx.save();
+      cCtx.lineCap = "round";
+      cCtx.lineJoin = "round";
+      cCtx.lineWidth = brushSize;
+      cCtx.strokeStyle = currentTool === "eraser" ? "#FFFFFF" : currentColor;
+      cCtx.beginPath();
+      cCtx.moveTo(p1.x, p1.y);
+      cCtx.lineTo(p2.x, p2.y);
+      cCtx.stroke();
+      cCtx.restore();
+    }
+
+    colorCanvas.addEventListener("mousedown", handleStart);
+    colorCanvas.addEventListener("mousemove", handleMove);
+    window.addEventListener("mouseup", handleEnd);
+    colorCanvas.addEventListener("touchstart", handleStart, { passive: false });
+    colorCanvas.addEventListener("touchmove", handleMove, { passive: false });
+    window.addEventListener("touchend", handleEnd);
+
+    /* ==========================================================
+       GENERATOR GAMBAR AI (POTONG 1 KREDIT PER GENERATE)
+       ========================================================== */
+    async function generateAIImage() {
+      const credits = getCredits();
+      if (credits <= 0) {
+        openTopupModal();
+        return;
+      }
+
+      const promptText = document.getElementById("promptInput").value.trim();
+      if (!promptText) {
+        alert("Ketik ide gambar terlebih dahulu ya!");
+        return;
+      }
+
+      const btn = document.getElementById("btnGenerate");
+      const loader = document.getElementById("aiLoader");
+      btn.disabled = true;
+      loader.classList.add("show");
+
+      const styleNote = complexityLevel === "easy"
+        ? "very simple thick black outlines for toddlers, large empty white spaces, cute kawaii cartoon"
+        : "clean bold black line art coloring book page for kids, clear closed shapes, white background";
+
+      const fullPrompt = `kids coloring book page, ${promptText}, ${styleNote}, pure black and white line art only, no shading, no gray, no color, white background`;
+
+      try {
+        const geminiKey = localStorage.getItem("ka_gemini_key");
+        let imgSrc = "";
+
+        if (geminiKey) {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${geminiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: fullPrompt }] }]
+              })
             }
-            return fp;
+          );
+          const data = await res.json();
+          const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (part) {
+            imgSrc = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+          }
         }
 
-        // Fungsi hash deterministik sederhana untuk validasi offline email + kode aktivasi
-        function computeHash(str) {
-            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-            for (let i = 0, ch; i < str.length; i++) {
-                ch = str.charCodeAt(i);
-                h1 = Math.imul(h1 ^ ch, 2654435761);
-                h2 = Math.imul(h2 ^ ch, 1597334677);
-            }
-            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36).toUpperCase();
+        if (!imgSrc) {
+          const seed = Math.floor(Math.random() * 999999);
+          imgSrc = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&seed=${seed}&nologo=true`;
         }
 
-        // Membuat kode aktivasi resmi dari email pembeli (Format: KA-XXXX-XXXX)
-        function generateExpectedCodeForEmail(email) {
-            const cleanEmail = email.trim().toLowerCase();
-            const digest = computeHash(cleanEmail + '|' + SELLER_SALT).padEnd(8, '9');
-            return `KA-${digest.substring(0, 4)}-${digest.substring(4, 8)}`;
-        }
-
-        // Memeriksa status lisensi saat aplikasi dibuka
-        function checkLicenseStatus() {
-            const currentDeviceId = getDeviceFingerprint();
-            document.getElementById('gateDeviceIdLabel').textContent = currentDeviceId;
-
-            // Cek jika ada parameter ?email=... di URL dari link pembelian
-            const urlParams = new URLSearchParams(window.location.search);
-            const prefillEmail = urlParams.get('email');
-            if (prefillEmail) {
-                document.getElementById('buyerEmailInput').value = prefillEmail;
-            }
-
-            const savedRaw = localStorage.getItem(LICENSE_STORAGE_KEY);
-            if (!savedRaw) {
-                showActivationGate(false);
-                return;
-            }
-
-            try {
-                const lic = JSON.parse(savedRaw);
-                const expectedCode = generateExpectedCodeForEmail(lic.email || '');
-
-                // Validasi 1: Kecocokan kode email
-                // Validasi 2: Kecocokan ID perangkat (1 Akun = 1 Perangkat)
-                if (lic.code === expectedCode && lic.deviceId === currentDeviceId) {
-                    unlockMainApp(lic.email, currentDeviceId);
-                } else {
-                    // Terdeteksi dibuka di perangkat/browser lain atau data lisensi tidak cocok
-                    localStorage.removeItem(LICENSE_STORAGE_KEY);
-                    showActivationGate(true);
-                }
-            } catch (e) {
-                localStorage.removeItem(LICENSE_STORAGE_KEY);
-                showActivationGate(false);
-            }
-        }
-
-        function showActivationGate(isMismatch) {
-            document.getElementById('activationGate').classList.remove('hidden');
-            document.getElementById('activationGate').classList.add('flex');
-            document.getElementById('mainAppContainer').classList.add('hidden');
-            document.getElementById('mainAppContainer').classList.remove('flex');
-
-            if (isMismatch) {
-                document.getElementById('deviceMismatchAlert').classList.remove('hidden');
-            }
-        }
-
-        function activateLicense() {
-            const emailInput = document.getElementById('buyerEmailInput').value.trim().toLowerCase();
-            const codeInput = document.getElementById('buyerCodeInput').value.trim().toUpperCase();
-            const errorBox = document.getElementById('gateErrorBox');
-            const errorText = document.getElementById('gateErrorText');
-
-            errorBox.classList.add('hidden');
-
-            if (!emailInput || !emailInput.includes('@') || !emailInput.includes('.')) {
-                errorText.textContent = 'Masukkan alamat email pembelian yang valid.';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            const expectedCode = generateExpectedCodeForEmail(emailInput);
-            if (codeInput !== expectedCode) {
-                errorText.textContent = 'Kode aktivasi tidak cocok dengan email pembelian tersebut.';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            // Simpan & kunci lisensi eksklusif ke perangkat ini
-            const currentDeviceId = getDeviceFingerprint();
-            const licensePayload = {
-                email: emailInput,
-                code: expectedCode,
-                deviceId: currentDeviceId,
-                activatedAt: new Date().toISOString()
-            };
-            localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(licensePayload));
-
-            unlockMainApp(emailInput, currentDeviceId);
-            launchConfetti();
-        }
-
-        function unlockMainApp(email, deviceId) {
-            document.getElementById('activationGate').classList.add('hidden');
-            document.getElementById('activationGate').classList.remove('flex');
-            document.getElementById('mainAppContainer').classList.remove('hidden');
-            document.getElementById('mainAppContainer').classList.add('flex');
-
-            document.getElementById('activeLicenseBadge').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-300"></i> ${email}`;
-            document.getElementById('infoModalEmail').textContent = email;
-            document.getElementById('infoModalDevice').textContent = deviceId;
-        }
-
-        // =====================================================================
-        // 2. PANEL ADMIN PENJUAL (MEMBUAT KODE AKTIVASI PEMBELI)
-        // =====================================================================
-        function openAdminPinModal() {
-            closeLicenseInfoModal();
-            document.getElementById('adminPinStep').classList.remove('hidden');
-            document.getElementById('adminDashboardStep').classList.add('hidden');
-            document.getElementById('adminPinInput').value = '';
-            document.getElementById('adminPinError').classList.add('hidden');
-            document.getElementById('adminModal').classList.remove('hidden');
-            document.getElementById('adminModal').classList.add('flex');
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-            document.getElementById('adminModal').classList.remove('flex');
-        }
-
-        function verifyAdminPin() {
-            const pin = document.getElementById('adminPinInput').value.trim();
-            if (pin === ADMIN_PIN) {
-                document.getElementById('adminPinStep').classList.add('hidden');
-                document.getElementById('adminDashboardStep').classList.remove('hidden');
-            } else {
-                document.getElementById('adminPinError').classList.remove('hidden');
-            }
-        }
-
-        let lastGeneratedBuyerEmail = '';
-        let lastGeneratedBuyerCode = '';
-
-        function adminGenerateBuyerCode() {
-            const email = document.getElementById('adminNewBuyerEmail').value.trim().toLowerCase();
-            if (!email || !email.includes('@')) return;
-
-            const code = generateExpectedCodeForEmail(email);
-            lastGeneratedBuyerEmail = email;
-            lastGeneratedBuyerCode = code;
-
-            document.getElementById('adminOutputCode').textContent = code;
-            document.getElementById('adminGeneratedResult').classList.remove('hidden');
-        }
-
-        function copyBuyerWelcomeMessage() {
-            const appUrl = window.location.origin + window.location.pathname;
-            const msg = `Terima kasih telah membeli *KrayonAjaib AI Pro*!\n\nSilakan buka aplikasi di link berikut:\n${appUrl}?email=${encodeURIComponent(lastGeneratedBuyerEmail)}\n\n*Detail Aktivasi (1 Akun = 1 Perangkat):*\n• Email Pembelian: ${lastGeneratedBuyerEmail}\n• Kode Aktivasi: *${lastGeneratedBuyerCode}*\n\nSelamat berkarya & mewarnai bersama si kecil! 🎨✨`;
-
-            const tempArea = document.createElement('textarea');
-            tempArea.value = msg;
-            document.body.appendChild(tempArea);
-            tempArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempArea);
-
-            const btnText = document.getElementById('copyMsgBtnText');
-            btnText.textContent = 'Pesan Berhasil Disalin!';
-            setTimeout(() => {
-                btnText.textContent = 'Salin Pesan & Kode untuk Pembeli';
-            }, 2500);
-        }
-
-        function adminResetCurrentDevice() {
-            localStorage.removeItem(LICENSE_STORAGE_KEY);
-            closeAdminModal();
-            showActivationGate(false);
-        }
-
-        function openLicenseInfoModal() {
-            document.getElementById('licenseInfoModal').classList.remove('hidden');
-            document.getElementById('licenseInfoModal').classList.add('flex');
-        }
-
-        function closeLicenseInfoModal() {
-            document.getElementById('licenseInfoModal').classList.add('hidden');
-            document.getElementById('licenseInfoModal').classList.remove('flex');
-        }
-
-        // =====================================================================
-        // 3. ARSITEKTUR KANVAS 2 LAPIS & ALAT MEWARNAI SENTUH
-        // =====================================================================
-        const canvasStage = document.getElementById('canvasStage');
-        const colorCanvas = document.getElementById('colorCanvas');
-        const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
-        const outlineCanvas = document.getElementById('outlineCanvas');
-        const outlineCtx = outlineCanvas.getContext('2d', { willReadFrequently: true });
-
-        let currentTool = 'bucket';       // 'bucket' | 'brush' | 'eraser'
-        let currentColor = '#EF4444';
-        let brushSize = 18;
-        let difficulty = 'easy';
-        let isDrawing = false;
-        let lastX = 0;
-        let lastY = 0;
-
-        // Matriks biner pembatas garis hitam (1 = garis hitam sketsa, 0 = area putih)
-        let boundaryMask = new Uint8Array(colorCanvas.width * colorCanvas.height);
-
-        const MAX_UNDO = 15;
-        let undoStack = [];
-
-        const KID_COLORS = [
-            '#EF4444', '#F97316', '#F59E0B', '#FACC15', '#84CC16', '#22C55E', '#10B981',
-            '#14B8A6', '#06B6D4', '#0EA5E9', '#3B82F6', '#6366F1', '#8B5CF6', '#A855F7',
-            '#D946EF', '#EC4899', '#F43F5E', '#FDA4AF', '#FDE047', '#BEF264', '#67E8F9',
-            '#93C5FD', '#C4B5FD', '#FDBA74', '#D97706', '#92400E', '#64748B', '#1E293B'
-        ];
-
-        function initPalette() {
-            const grid = document.getElementById('paletteGrid');
-            grid.innerHTML = KID_COLORS.map((hex, idx) => `
-                <button type="button" 
-                    onclick="selectColor('${hex}', this)" 
-                    class="color-swatch btn-bouncy w-full aspect-square rounded-full border-2 border-white shadow-sm ${idx === 0 ? 'swatch-active' : ''}" 
-                    style="background-color: ${hex};"
-                    aria-label="Warna ${hex}">
-                </button>
-            `).join('');
-        }
-
-        function selectColor(hex, btnEl) {
-            currentColor = hex;
-            document.getElementById('currentColorDot').style.backgroundColor = hex;
-            document.getElementById('customColorInput').value = hex;
-
-            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('swatch-active'));
-            if (btnEl) btnEl.classList.add('swatch-active');
-
-            if (currentTool === 'eraser') selectTool('bucket');
-        }
-
-        function selectCustomColor(hex) {
-            currentColor = hex;
-            document.getElementById('currentColorDot').style.backgroundColor = hex;
-            document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('swatch-active'));
-            if (currentTool === 'eraser') selectTool('bucket');
-        }
-
-        function selectTool(tool) {
-            currentTool = tool;
-            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('tool-btn-active'));
-            
-            const badge = document.getElementById('activeToolBadge');
-            if (tool === 'bucket') {
-                document.getElementById('toolBucket').classList.add('tool-btn-active');
-                badge.innerHTML = '<i class="fa-solid fa-fill-drip"></i> Ember Cat';
-            } else if (tool === 'brush') {
-                document.getElementById('toolBrush').classList.add('tool-btn-active');
-                badge.innerHTML = '<i class="fa-solid fa-paintbrush"></i> Kuas Spidol';
-            } else if (tool === 'eraser') {
-                document.getElementById('toolEraser').classList.add('tool-btn-active');
-                badge.innerHTML = '<i class="fa-solid fa-eraser"></i> Penghapus';
-            }
-        }
-
-        function setBrushSize(size, btnEl) {
-            brushSize = size;
-            document.querySelectorAll('.size-btn').forEach(b => {
-                b.className = 'size-btn w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:border-sky-400';
-                b.querySelector('span').classList.remove('bg-sky-600');
-                b.querySelector('span').classList.add('bg-slate-800');
-            });
-            btnEl.className = 'size-btn w-9 h-9 rounded-xl bg-sky-100 border-2 border-sky-500 flex items-center justify-center';
-            btnEl.querySelector('span').classList.remove('bg-slate-800');
-            btnEl.querySelector('span').classList.add('bg-sky-600');
-        }
-
-        function setDifficulty(level) {
-            difficulty = level;
-            const easyBtn = document.getElementById('levelEasyBtn');
-            const medBtn = document.getElementById('levelMediumBtn');
-            if (level === 'easy') {
-                easyBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-sky-600 shadow-sm transition-all flex items-center justify-center gap-1.5';
-                medBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5';
-            } else {
-                medBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-sky-600 shadow-sm transition-all flex items-center justify-center gap-1.5';
-                easyBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5';
-            }
-        }
-
-        function useIdeaChip(text) {
-            document.getElementById('promptInput').value = text;
-            generateAIColoringPage();
-        }
-
-        // Undo & Reset Warna (Hanya memodifikasi colorCanvas, outlineCanvas tetap utuh!)
-        function saveUndoState() {
-            if (undoStack.length >= MAX_UNDO) undoStack.shift();
-            undoStack.push(colorCtx.getImageData(0, 0, colorCanvas.width, colorCanvas.height));
-            updateUndoUI();
-        }
-
-        function undoAction() {
-            if (undoStack.length === 0) return;
-            const prev = undoStack.pop();
-            colorCtx.putImageData(prev, 0, 0);
-            updateUndoUI();
-        }
-
-        function updateUndoUI() {
-            const btn = document.getElementById('undoBtn');
-            document.getElementById('undoCount').textContent = undoStack.length;
-            btn.disabled = undoStack.length === 0;
-        }
-
-        function openResetConfirm() {
-            document.getElementById('resetConfirmModal').classList.remove('hidden');
-            document.getElementById('resetConfirmModal').classList.add('flex');
-        }
-
-        function closeResetConfirm() {
-            document.getElementById('resetConfirmModal').classList.add('hidden');
-            document.getElementById('resetConfirmModal').classList.remove('flex');
-        }
-
-        function resetColors() {
-            saveUndoState();
-            colorCtx.fillStyle = '#FFFFFF';
-            colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
-            closeResetConfirm();
-        }
-
-        // Event Pointer/Sentuhan pada Stage Kanvas
-        function getCanvasCoords(e) {
-            const rect = canvasStage.getBoundingClientRect();
-            const scaleX = colorCanvas.width / rect.width;
-            const scaleY = colorCanvas.height / rect.height;
-
-            const clientX = e.clientX !== undefined ? e.clientX : (e.touches?.[0]?.clientX || 0);
-            const clientY = e.clientY !== undefined ? e.clientY : (e.touches?.[0]?.clientY || 0);
-
-            return {
-                x: Math.floor((clientX - rect.left) * scaleX),
-                y: Math.floor((clientY - rect.top) * scaleY),
-                rawX: clientX,
-                rawY: clientY
-            };
-        }
-
-        canvasStage.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            const { x, y, rawX, rawY } = getCanvasCoords(e);
-
-            if (currentTool === 'bucket') {
-                saveUndoState();
-                const filled = scanlineFloodFill(x, y, currentColor);
-                if (filled) spawnSparkles(rawX, rawY, currentColor);
-            } else {
-                saveUndoState();
-                isDrawing = true;
-                lastX = x;
-                lastY = y;
-                drawStroke(x, y, x, y);
-                if (currentTool === 'brush') spawnSparkles(rawX, rawY, currentColor, 3);
-            }
-        });
-
-        canvasStage.addEventListener('pointermove', (e) => {
-            if (!isDrawing || currentTool === 'bucket') return;
-            e.preventDefault();
-            const { x, y } = getCanvasCoords(e);
-            drawStroke(lastX, lastY, x, y);
-            lastX = x;
-            lastY = y;
-        });
-
-        window.addEventListener('pointerup', () => {
-            isDrawing = false;
-        });
-
-        function drawStroke(x1, y1, x2, y2) {
-            colorCtx.save();
-            colorCtx.beginPath();
-            colorCtx.moveTo(x1, y1);
-            colorCtx.lineTo(x2, y2);
-            colorCtx.lineCap = 'round';
-            colorCtx.lineJoin = 'round';
-            colorCtx.lineWidth = brushSize;
-            colorCtx.strokeStyle = currentTool === 'eraser' ? '#FFFFFF' : currentColor;
-            colorCtx.stroke();
-            colorCtx.restore();
-        }
-
-        // Scanline Flood Fill Super Cepat & Anti-Bocor pada boundaryMask
-        function hexToRgb(hex) {
-            const clean = hex.replace('#', '');
-            const num = parseInt(clean, 16);
-            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-        }
-
-        function scanlineFloodFill(startX, startY, fillHex) {
-            const width = colorCanvas.width;
-            const height = colorCanvas.height;
-            if (startX < 0 || startX >= width || startY < 0 || startY >= height) return false;
-
-            const startPos = startY * width + startX;
-            // Jika pengguna mengetuk tepat di atas garis hitam sketsa, abaikan
-            if (boundaryMask[startPos] === 1) return false;
-
-            const imgData = colorCtx.getImageData(0, 0, width, height);
-            const data = imgData.data;
-            const startIdx = startPos * 4;
-            const targetR = data[startIdx];
-            const targetG = data[startIdx + 1];
-            const targetB = data[startIdx + 2];
-
-            const fillRgb = hexToRgb(fillHex);
-            if (Math.abs(targetR - fillRgb.r) < 4 && Math.abs(targetG - fillRgb.g) < 4 && Math.abs(targetB - fillRgb.b) < 4) {
-                return false;
-            }
-
-            const visited = new Uint8Array(width * height);
-            const stack = [[startX, startY]];
-            const tolerance = 35;
-
-            function canFill(pos) {
-                if (visited[pos] || boundaryMask[pos] === 1) return false;
-                const i = pos * 4;
-                return (
-                    Math.abs(data[i] - targetR) <= tolerance &&
-                    Math.abs(data[i + 1] - targetG) <= tolerance &&
-                    Math.abs(data[i + 2] - targetB) <= tolerance
-                );
-            }
-
-            while (stack.length > 0) {
-                const [cx, cy] = stack.pop();
-                let x = cx;
-                let pos = cy * width + x;
-
-                while (x >= 0 && canFill(pos)) {
-                    x--;
-                    pos--;
-                }
-                x++;
-                pos++;
-
-                let spanUp = false;
-                let spanDown = false;
-
-                while (x < width && canFill(pos)) {
-                    visited[pos] = 1;
-                    const idx = pos * 4;
-                    data[idx] = fillRgb.r;
-                    data[idx + 1] = fillRgb.g;
-                    data[idx + 2] = fillRgb.b;
-                    data[idx + 3] = 255;
-
-                    if (cy > 0) {
-                        const upPos = pos - width;
-                        if (!spanUp && canFill(upPos)) {
-                            stack.push([x, cy - 1]);
-                            spanUp = true;
-                        } else if (spanUp && !canFill(upPos)) {
-                            spanUp = false;
-                        }
-                    }
-
-                    if (cy < height - 1) {
-                        const downPos = pos + width;
-                        if (!spanDown && canFill(downPos)) {
-                            stack.push([x, cy + 1]);
-                            spanDown = true;
-                        } else if (spanDown && !canFill(downPos)) {
-                            spanDown = false;
-                        }
-                    }
-
-                    x++;
-                    pos++;
-                }
-            }
-
-            colorCtx.putImageData(imgData, 0, 0);
-            return true;
-        }
-
-        // Animasi Percikan Bintang saat Mewarnai
-        function spawnSparkles(clientX, clientY, color, count = 6) {
-            const icons = ['fa-star', 'fa-sparkles', 'fa-heart'];
-            for (let i = 0; i < count; i++) {
-                const el = document.createElement('i');
-                const iconClass = icons[i % icons.length];
-                el.className = `fa-solid ${iconClass} sparkle-particle text-sm`;
-                el.style.left = clientX + 'px';
-                el.style.top = clientY + 'px';
-                el.style.color = color;
-
-                const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5);
-                const dist = 25 + Math.random() * 35;
-                el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-                el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 680);
-            }
-        }
-
-        // =====================================================================
-        // 4. GENERATOR GAMBAR AI GANDA (MODE GRATIS & GEMINI PRO API)
-        // =====================================================================
-        const AI_SETTINGS_KEY = 'krayonajaib_ai_cfg_v3';
-
-        function getAiConfig() {
-            try {
-                return JSON.parse(localStorage.getItem(AI_SETTINGS_KEY)) || { mode: 'free', apiKey: '' };
-            } catch {
-                return { mode: 'free', apiKey: '' };
-            }
-        }
-
-        function updateAiModeBadge() {
-            const cfg = getAiConfig();
-            const label = document.getElementById('aiModeLabel');
-            if (cfg.mode === 'gemini' && cfg.apiKey) {
-                label.textContent = 'Gemini Pro';
-            } else {
-                label.textContent = 'AI Gratis';
-            }
-        }
-
-        function openAiSettingsModal() {
-            const cfg = getAiConfig();
-            document.getElementById('radioAiFree').checked = cfg.mode !== 'gemini';
-            document.getElementById('radioAiGemini').checked = cfg.mode === 'gemini';
-            document.getElementById('geminiApiKeyInput').value = cfg.apiKey || '';
-            document.getElementById('aiSettingsModal').classList.remove('hidden');
-            document.getElementById('aiSettingsModal').classList.add('flex');
-        }
-
-        function closeAiSettingsModal() {
-            document.getElementById('aiSettingsModal').classList.add('hidden');
-            document.getElementById('aiSettingsModal').classList.remove('flex');
-        }
-
-        function saveAiSettings() {
-            const mode = document.getElementById('radioAiGemini').checked ? 'gemini' : 'free';
-            const apiKey = document.getElementById('geminiApiKeyInput').value.trim();
-            localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify({ mode, apiKey }));
-            updateAiModeBadge();
-            closeAiSettingsModal();
-            showStatusBanner(`Pengaturan disimpan: menggunakan ${mode === 'gemini' && apiKey ? 'Mode Pro Gemini API' : 'Mode Gratis Otomatis'}.`, 'success');
-        }
-
-        async function generateAIColoringPage() {
-            const rawIdea = document.getElementById('promptInput').value.trim();
-            if (!rawIdea) {
-                showStatusBanner('Ketik dulu ide gambar yang ingin dibuat di kotak atas ya!', 'warning');
-                document.getElementById('promptInput').focus();
-                return;
-            }
-
-            hideStatusBanner();
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            const loadingStepText = document.getElementById('loadingStepText');
-            const generateBtn = document.getElementById('generateBtn');
-
-            loadingOverlay.classList.remove('hidden');
-            generateBtn.disabled = true;
-
-            // Animasi tahapan progres agar anak/pengguna tidak bosan menunggu
-            const stepTimers = [
-                setTimeout(() => { loadingStepText.textContent = '1. Membaca imajinasimu...'; }, 100),
-                setTimeout(() => { loadingStepText.textContent = '2. Menggambar sketsa garis hitam...'; }, 2200),
-                setTimeout(() => { loadingStepText.textContent = '3. Membersihkan kanvas agar siap diwarnai...'; }, 4800)
-            ];
-
-            const stylePrompt = difficulty === 'easy'
-                ? 'children coloring book page for toddlers, very simple cute shapes, extra thick bold black outlines, large open white spaces, minimalist vector line art, pure white background, no shading, no gray, no color, no text'
-                : 'children coloring book page for kids, clean bold black ink outlines, cute detailed vector line art, pure solid white background, closed regions, no shading, no gradients, no color, no text';
-
-            const fullPrompt = `${rawIdea}, ${stylePrompt}`;
-            const cfg = getAiConfig();
-
-            try {
-                let imageSrc = '';
-
-                if (cfg.mode === 'gemini' && cfg.apiKey) {
-                    // MODE PRO: Panggil Google Gemini / Imagen API menggunakan kunci pengguna
-                    imageSrc = await fetchGeminiImage(fullPrompt, cfg.apiKey);
-                } else {
-                    // MODE GRATIS OTOMATIS: Menggunakan Pollinations AI (berfungsi langsung di GitHub Pages)
-                    const seed = Math.floor(Math.random() * 999999);
-                    const encodedPrompt = encodeURIComponent(fullPrompt);
-                    imageSrc = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=800&height=600&seed=${seed}&nologo=true&model=flux`;
-                }
-
-                await processAndLoadSketch(imageSrc);
-
-                document.getElementById('currentArtworkTitle').textContent = `🎨 ${rawIdea}`;
-                document.getElementById('pdfTitleInput').value = rawIdea;
-                showStatusBanner('Hore! Gambar berhasil dibuat. Silakan warnai di layar atau unduh PDF A4!', 'success');
-
-            } catch (err) {
-                console.error(err);
-                showStatusBanner('Server gambar sedang padat. Silakan klik "Buat Gambar AI!" sekali lagi atau coba Template Instan.', 'error');
-            } finally {
-                stepTimers.forEach(clearTimeout);
-                loadingOverlay.classList.add('hidden');
-                generateBtn.disabled = false;
-            }
-        }
-
-        async function fetchGeminiImage(promptText, apiKey) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: promptText }] }],
-                    generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
-                })
-            });
-
-            if (!response.ok) throw new Error('Gemini API Error');
-            const data = await response.json();
-            const b64 = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-            if (!b64) throw new Error('No image returned from Gemini');
-            return `data:image/png;base64,${b64}`;
-        }
-
-        // Memuat gambar, menajamkan menjadi garis hitam murni di atas lapisan transparan, & mengisi colorCanvas putih
-        function processAndLoadSketch(src) {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                
-                const timeoutId = setTimeout(() => reject(new Error('Timeout memuat gambar')), 22000);
-
-                img.onload = () => {
-                    clearTimeout(timeoutId);
-                    const w = outlineCanvas.width;
-                    const h = outlineCanvas.height;
-
-                    // 1. Bersihkan kanvas warna menjadi putih murni
-                    colorCtx.fillStyle = '#FFFFFF';
-                    colorCtx.fillRect(0, 0, w, h);
-
-                    // 2. Gambar sketsa ke outlineCanvas sementara
-                    outlineCtx.fillStyle = '#FFFFFF';
-                    outlineCtx.fillRect(0, 0, w, h);
-
-                    const scale = Math.min((w - 32) / img.width, (h - 32) / img.height);
-                    const drawW = img.width * scale;
-                    const drawH = img.height * scale;
-                    const offsetX = (w - drawW) / 2;
-                    const offsetY = (h - drawH) / 2;
-
-                    outlineCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
-
-                    // 3. Adaptive Binarization: Piksel gelap menjadi hitam pekat (#000000, alpha 255),
-                    //    piksel terang menjadi transparan penuh (alpha 0) sehingga colorCanvas di bawahnya terlihat!
-                    const imgData = outlineCtx.getImageData(0, 0, w, h);
-                    const d = imgData.data;
-                    const newMask = new Uint8Array(w * h);
-
-                    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-                        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-                        if (lum < 175) {
-                            // Garis hitam outline
-                            d[i] = 15;
-                            d[i + 1] = 23;
-                            d[i + 2] = 42;
-                            d[i + 3] = 255;
-                            newMask[p] = 1;
-                        } else {
-                            // Transparan agar lapisan warna di bawah terlihat
-                            d[i + 3] = 0;
-                            newMask[p] = 0;
-                        }
-                    }
-
-                    outlineCtx.putImageData(imgData, 0, 0);
-                    boundaryMask = newMask;
-                    undoStack = [];
-                    updateUndoUI();
-                    resolve();
-                };
-
-                img.onerror = () => {
-                    clearTimeout(timeoutId);
-                    reject(new Error('Gagal memuat gambar dari server'));
-                };
-
-                img.src = src;
-            });
-        }
-
-        // =====================================================================
-        // 5. TEMPLATE VEKTOR BAWAAN INSTAN (OFFLINE READY)
-        // =====================================================================
-        function loadBuiltInTemplate(type) {
-            hideStatusBanner();
-            let svgString = '';
-            let title = '';
-
-            if (type === 'rocket') {
-                title = 'Roket Luar Angkasa Ceria';
-                svgString = `
-                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-                    <rect width="800" height="600" fill="#FFFFFF"/>
-                    <circle cx="150" cy="130" r="45" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
-                    <ellipse cx="150" cy="130" rx="78" ry="18" fill="none" stroke="#000000" stroke-width="6" transform="rotate(-20 150 130)"/>
-                    <polygon points="650,90 665,125 702,125 672,147 683,182 650,160 617,182 628,147 598,125 635,125" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <polygon points="140,420 150,445 176,445 155,460 163,485 140,470 117,485 125,460 104,445 130,445" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <path d="M355 430 Q400 540 445 430 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
-                    <path d="M375 430 Q400 495 425 430 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <path d="M325 320 L255 410 L335 400 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
-                    <path d="M475 320 L545 410 L465 400 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
-                    <path d="M400 85 C320 165 320 310 340 430 L460 430 C480 310 480 165 400 85 Z" fill="#FFFFFF" stroke="#000000" stroke-width="9" stroke-linejoin="round"/>
-                    <path d="M352 155 Q400 175 448 155" fill="none" stroke="#000000" stroke-width="7"/>
-                    <circle cx="400" cy="255" r="46" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
-                    <circle cx="400" cy="255" r="32" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
-                    <circle cx="390" cy="248" r="4" fill="#000000"/>
-                    <circle cx="410" cy="248" r="4" fill="#000000"/>
-                    <path d="M390 263 Q400 273 410 263" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M220 530 Q220 495 260 495 Q280 470 320 485 Q350 470 375 495 Q410 495 410 530 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <path d="M430 535 Q430 500 470 500 Q495 475 530 490 Q565 480 585 505 Q615 505 615 535 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                </svg>`;
-            } else if (type === 'dino') {
-                title = 'Dinosaurus Kecil Ceria';
-                svgString = `
-                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-                    <rect width="800" height="600" fill="#FFFFFF"/>
-                    <circle cx="130" cy="110" r="40" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
-                    <path d="M560 120 Q560 85 600 85 Q625 60 665 80 Q705 75 715 110 Q735 120 715 140 L565 140 Q550 135 560 120 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <polygon points="335,215 305,190 325,245" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
-                    <polygon points="320,265 285,250 312,300" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
-                    <polygon points="305,320 270,315 298,355" fill="#FFFFFF" stroke="#000000" stroke-width="7"/>
-                    <path d="M420 140 C490 140 535 180 535 225 C535 260 500 275 465 275 C475 320 485 385 455 435 L455 495 L410 495 L410 445 L365 445 L365 495 L320 495 L320 430 C265 430 205 405 180 365 C225 375 265 365 295 335 C315 275 340 140 420 140 Z" fill="#FFFFFF" stroke="#000000" stroke-width="9" stroke-linejoin="round"/>
-                    <path d="M445 285 C460 330 460 390 435 425 L385 425 C405 385 405 330 400 285 Z" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <path d="M475 300 L515 310 L505 328 L470 320" fill="#FFFFFF" stroke="#000000" stroke-width="7" stroke-linejoin="round"/>
-                    <circle cx="465" cy="188" r="14" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <circle cx="469" cy="188" r="6" fill="#000000"/>
-                    <path d="M450 228 Q485 245 518 222" fill="none" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
-                    <circle cx="365" cy="270" r="13" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <circle cx="350" cy="325" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <line x1="100" y1="495" x2="700" y2="495" stroke="#000000" stroke-width="8" stroke-linecap="round"/>
-                </svg>`;
-            } else {
-                title = 'Kupu-Kupu Taman Bunga';
-                svgString = `
-                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-                    <rect width="800" height="600" fill="#FFFFFF"/>
-                    <!-- Sayap Kiri Atas & Bawah -->
-                    <path d="M380 260 C270 130 140 180 180 290 C200 340 310 330 380 300 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
-                    <path d="M380 310 C280 320 200 380 240 455 C275 515 365 440 385 350 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
-                    <!-- Sayap Kanan Atas & Bawah -->
-                    <path d="M420 260 C530 130 660 180 620 290 C600 340 490 330 420 300 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
-                    <path d="M420 310 C520 320 600 380 560 455 C525 515 435 440 415 350 Z" fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
-                    <!-- Hiasan Bulat di Sayap -->
-                    <circle cx="260" cy="245" r="32" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <circle cx="540" cy="245" r="32" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <circle cx="295" cy="400" r="24" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <circle cx="505" cy="400" r="24" fill="#FFFFFF" stroke="#000000" stroke-width="6"/>
-                    <!-- Badan & Kepala Kupu-Kupu -->
-                    <rect x="382" y="215" width="36" height="215" rx="18" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
-                    <circle cx="400" cy="190" r="28" fill="#FFFFFF" stroke="#000000" stroke-width="8"/>
-                    <path d="M388 164 Q365 115 340 120" fill="none" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M412 164 Q435 115 460 120" fill="none" stroke="#000000" stroke-width="6" stroke-linecap="round"/>
-                    <circle cx="340" cy="120" r="8" fill="#000000"/>
-                    <circle cx="460" cy="120" r="8" fill="#000000"/>
-                    <circle cx="391" cy="185" r="4" fill="#000000"/>
-                    <circle cx="409" cy="185" r="4" fill="#000000"/>
-                    <path d="M391 198 Q400 207 409 198" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
-                </svg>`;
-            }
-
-            const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(svgBlob);
-            processAndLoadSketch(url).then(() => {
-                URL.revokeObjectURL(url);
-                document.getElementById('currentArtworkTitle').textContent = `🎨 ${title}`;
-                document.getElementById('pdfTitleInput').value = title;
-            });
-        }
-
-        // =====================================================================
-        // 6. PENGGABUNGAN 2 LAPIS KANVAS, UNDUH PNG & EKSPOR PDF A4
-        // =====================================================================
-        function getMergedCanvasDataURL() {
-            const tempCanvas = document.createElement('canvas');
-            tempCanvas.width = colorCanvas.width;
-            tempCanvas.height = colorCanvas.height;
-            const tCtx = tempCanvas.getContext('2d');
-
-            // Gabungkan lapisan warna + lapisan garis hitam
-            tCtx.drawImage(colorCanvas, 0, 0);
-            tCtx.drawImage(outlineCanvas, 0, 0);
-            return tempCanvas.toDataURL('image/png');
-        }
-
-        function downloadPNG() {
-            const link = document.createElement('a');
-            const title = document.getElementById('pdfTitleInput').value.trim() || 'karya-krayonajaib';
-            link.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
-            link.href = getMergedCanvasDataURL();
-            link.click();
-            launchConfetti();
-        }
-
-        function openPdfModal() {
-            document.getElementById('pdfModal').classList.remove('hidden');
-            document.getElementById('pdfModal').classList.add('flex');
-        }
-
-        function closePdfModal() {
-            document.getElementById('pdfModal').classList.add('hidden');
-            document.getElementById('pdfModal').classList.remove('flex');
-        }
-
-        function generateAndDownloadPDF() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4'
-            });
-
-            const pageWidth = 210;
-            const pageHeight = 297;
-            const margin = 15;
-
-            const titleText = document.getElementById('pdfTitleInput').value.trim() || 'Lembar Mewarnai Anak';
-            const studentName = document.getElementById('pdfStudentName').value.trim();
-
-            // Bingkai luar A4
-            doc.setDrawColor(15, 23, 42);
-            doc.setLineWidth(0.9);
-            doc.roundedRect(margin, margin, pageWidth - margin * 2, pageHeight - margin * 2, 5, 5);
-
-            // Judul Lembar Kerja
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(18);
-            doc.setTextColor(15, 23, 42);
-            doc.text(titleText.toUpperCase(), pageWidth / 2, margin + 15, { align: 'center' });
-
-            // Kolom Nama & Tanggal
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(11);
-            const nameLine = studentName ? `Nama: ${studentName}` : 'Nama: ____________________________________';
-            doc.text(nameLine, margin + 8, margin + 27);
-            doc.text('Tanggal / Kelas: ________________________', pageWidth - margin - 8, margin + 27, { align: 'right' });
-
-            doc.setLineWidth(0.4);
-            doc.line(margin + 6, margin + 32, pageWidth - margin - 6, margin + 32);
-
-            // Gambar gabungan 2 lapis kanvas
-            const mergedImg = getMergedCanvasDataURL();
-            const imgMaxWidth = pageWidth - (margin + 8) * 2;
-            const imgHeight = imgMaxWidth * 0.75;
-            const imgX = (pageWidth - imgMaxWidth) / 2;
-            const imgY = margin + 45;
-
-            doc.setDrawColor(148, 163, 184);
-            doc.setLineWidth(0.3);
-            doc.rect(imgX - 2, imgY - 2, imgMaxWidth + 4, imgHeight + 4);
-            doc.addImage(mergedImg, 'PNG', imgX, imgY, imgMaxWidth, imgHeight);
-
-            // Footer
-            doc.setFont('helvetica', 'italic');
-            doc.setFontSize(10);
-            doc.setTextColor(100, 116, 139);
-            doc.text('KrayonAjaib AI Pro • Selamat Berkarya & Mewarnai!', pageWidth / 2, pageHeight - margin - 8, { align: 'center' });
-
-            const safeName = titleText.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            doc.save(`${safeName}-a4.pdf`);
-
-            closePdfModal();
-            launchConfetti();
-            showStatusBanner('File PDF A4 berhasil diunduh dan siap dicetak!', 'success');
-        }
-
-        // =====================================================================
-        // 7. ANIMASI PERAYAAN KONFETI & BANNER STATUS
-        // =====================================================================
-        function celebrateFinish() {
-            launchConfetti();
-            showStatusBanner('Wah, hasil mewarnaimu keren sekali! Kamu bisa mengunduhnya dalam format PNG atau PDF A4.', 'success');
-        }
-
-        function launchConfetti() {
-            const colors = ['#EF4444', '#FACC15', '#22C55E', '#0EA5E9', '#A855F7', '#EC4899'];
-            for (let i = 0; i < 45; i++) {
-                const conf = document.createElement('div');
-                conf.style.position = 'fixed';
-                conf.style.zIndex = '9999';
-                conf.style.width = (8 + Math.random() * 8) + 'px';
-                conf.style.height = (8 + Math.random() * 8) + 'px';
-                conf.style.backgroundColor = colors[i % colors.length];
-                conf.style.borderRadius = i % 2 === 0 ? '50%' : '3px';
-                conf.style.left = (Math.random() * 100) + 'vw';
-                conf.style.top = '-20px';
-                conf.style.pointerEvents = 'none';
-
-                const duration = 1500 + Math.random() * 1500;
-                const drift = (Math.random() - 0.5) * 180;
-
-                conf.animate([
-                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
-                    { transform: `translate(${drift}px, 105vh) rotate(${360 + Math.random() * 360}deg)`, opacity: 0.2 }
-                ], {
-                    duration: duration,
-                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                    fill: 'forwards'
-                });
-
-                document.body.appendChild(conf);
-                setTimeout(() => conf.remove(), duration + 50);
-            }
-        }
-
-        function showStatusBanner(msg, type = 'info') {
-            const banner = document.getElementById('statusBanner');
-            const text = document.getElementById('statusBannerText');
-            const icon = document.getElementById('statusBannerIcon');
-
-            banner.className = 'mt-3 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between';
-            if (type === 'success') {
-                banner.classList.add('bg-emerald-50', 'text-emerald-800', 'border-2', 'border-emerald-200');
-                icon.className = 'fa-solid fa-circle-check text-emerald-500';
-            } else if (type === 'error' || type === 'warning') {
-                banner.classList.add('bg-amber-50', 'text-amber-800', 'border-2', 'border-amber-200');
-                icon.className = 'fa-solid fa-triangle-exclamation text-amber-500';
-            } else {
-                banner.classList.add('bg-sky-50', 'text-sky-800', 'border-2', 'border-sky-200');
-                icon.className = 'fa-solid fa-circle-info text-sky-500';
-            }
-            text.textContent = msg;
-        }
-
-        function hideStatusBanner() {
-            document.getElementById('statusBanner').classList.add('hidden');
-        }
-
-        // Inisialisasi saat halaman dimuat
-        window.addEventListener('DOMContentLoaded', () => {
-            initPalette();
-            updateAiModeBadge();
-            loadBuiltInTemplate('rocket');
-            checkLicenseStatus();
-        });
-    </script>
+        await loadLineArtToCanvas(imgSrc);
+
+        // Potong 1 kredit setelah gambar berhasil dimuat
+        setCredits(credits - 1);
+        document.getElementById("artTitle").textContent = "🎨 " + promptText;
+        launchConfetti();
+      } catch (err) {
+        alert("Koneksi AI sedang sibuk. Kredit Anda tidak terpotong, silakan coba klik lagi.");
+      } finally {
+        btn.disabled = false;
+        loader.classList.remove("show");
+      }
+    }
+
+    function loadLineArtToCanvas(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          cCtx.fillStyle = "#FFFFFF";
+          cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+          lCtx.fillStyle = "#FFFFFF";
+          lCtx.fillRect(0, 0, lineCanvas.width, lineCanvas.height);
+
+          lCtx.drawImage(img, 0, 0, lineCanvas.width, lineCanvas.height);
+
+          // Bersihkan piksel abu-abu menjadi hitam/putih murni agar Flood Fill rapi
+          const imgData = lCtx.getImageData(0, 0, lineCanvas.width, lineCanvas.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const avg = (d[i] + d[i + 1] + d[i + 2]) / 3;
+            const v = avg < 175 ? 0 : 255;
+            d[i] = d[i + 1] = d[i + 2] = v;
+            d[i + 3] = 255;
+          }
+          lCtx.putImageData(imgData, 0, 0);
+          undoStack = [];
+          document.getElementById("undoCount").textContent = "0";
+          resolve();
+        };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    /* ==========================================================
+       TEMPLATE INSTAN BAWAAN (GRATIS TANPA KREDIT)
+       ========================================================== */
+    function loadBuiltInTemplate(type) {
+      cCtx.fillStyle = "#FFFFFF";
+      cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+      lCtx.fillStyle = "#FFFFFF";
+      lCtx.fillRect(0, 0, lineCanvas.width, lineCanvas.height);
+
+      lCtx.strokeStyle = "#000000";
+      lCtx.lineWidth = 7;
+      lCtx.lineCap = "round";
+      lCtx.lineJoin = "round";
+
+      if (type === "rocket") {
+        document.getElementById("artTitle").textContent = "🚀 Roket Luar Angkasa Ceria";
+        // Badan Roket
+        lCtx.beginPath();
+        lCtx.moveTo(400, 90);
+        lCtx.quadraticCurveTo(490, 220, 460, 410);
+        lCtx.lineTo(340, 410);
+        lCtx.quadraticCurveTo(310, 220, 400, 90);
+        lCtx.stroke();
+        // Jendela
+        lCtx.beginPath();
+        lCtx.arc(400, 250, 42, 0, Math.PI * 2);
+        lCtx.stroke();
+        // Sayap Kiri & Kanan
+        lCtx.beginPath();
+        lCtx.moveTo(342, 330); lCtx.lineTo(280, 420); lCtx.lineTo(340, 400);
+        lCtx.moveTo(458, 330); lCtx.lineTo(520, 420); lCtx.lineTo(460, 400);
+        lCtx.stroke();
+        // Api Roket
+        lCtx.beginPath();
+        lCtx.moveTo(360, 410); lCtx.quadraticCurveTo(400, 520, 440, 410);
+        lCtx.stroke();
+        // Planet & Bintang
+        lCtx.beginPath();
+        lCtx.arc(170, 170, 45, 0, Math.PI * 2);
+        lCtx.stroke();
+        lCtx.beginPath();
+        lCtx.ellipse(170, 170, 80, 20, -0.3, 0, Math.PI * 2);
+        lCtx.stroke();
+        drawStar(lCtx, 630, 170, 5, 42, 18);
+        drawStar(lCtx, 660, 360, 5, 30, 13);
+      } else {
+        document.getElementById("artTitle").textContent = "🦕 Dinosaurus Lucu Ceria";
+        lCtx.beginPath();
+        lCtx.arc(440, 190, 65, 0, Math.PI * 2);
+        lCtx.stroke();
+        lCtx.beginPath();
+        lCtx.arc(460, 175, 10, 0, Math.PI * 2);
+        lCtx.fill();
+        lCtx.beginPath();
+        lCtx.ellipse(350, 360, 120, 85, 0, 0, Math.PI * 2);
+        lCtx.stroke();
+        lCtx.strokeRect(275, 425, 42, 75);
+        lCtx.strokeRect(385, 425, 42, 75);
+      }
+      undoStack = [];
+      document.getElementById("undoCount").textContent = "0";
+    }
+
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+      let rot = Math.PI / 2 * 3;
+      let step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    /* ==========================================================
+       UNDUH PNG & PDF A4 SIAP CETAK
+       ========================================================== */
+    function getMergedCanvas() {
+      const temp = document.createElement("canvas");
+      temp.width = colorCanvas.width;
+      temp.height = colorCanvas.height;
+      const tCtx = temp.getContext("2d");
+      tCtx.fillStyle = "#FFFFFF";
+      tCtx.fillRect(0, 0, temp.width, temp.height);
+      tCtx.drawImage(colorCanvas, 0, 0);
+      tCtx.globalCompositeOperation = "multiply";
+      tCtx.drawImage(lineCanvas, 0, 0);
+      return temp;
+    }
+
+    function downloadPNG() {
+      const merged = getMergedCanvas();
+      const link = document.createElement("a");
+      link.download = "KrayonAjaib-Gambar.png";
+      link.href = merged.toDataURL("image/png");
+      link.click();
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const merged = getMergedCanvas();
+      const imgData = merged.toDataURL("image/jpeg", 0.95);
+
+      doc.setDrawColor(37, 99, 235);
+      doc.setLineWidth(1);
+      doc.rect(10, 10, 277, 190);
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("Buku Mewarnai KrayonAjaib AI", 16, 20);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.text("Nama: ___________________________    Kelas / Tanggal: ___________________", 16, 28);
+
+      doc.addImage(imgData, "JPEG", 24, 33, 248, 160);
+      doc.save("Buku-Mewarnai-A4.pdf");
+      launchConfetti();
+    }
+
+    function celebrateArtwork() {
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const emojis = ["🎉", "🌟", "🎨", "✨", "🎈"];
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          spawnSparkle(Math.random() * window.innerWidth, Math.random() * (window.innerHeight * 0.7));
+        }, i * 35);
+      }
+    }
+
+    // Inisialisasi Awal
+    initPalette();
+    loadBuiltInTemplate("rocket");
+  </script>
 </body>
 </html>
