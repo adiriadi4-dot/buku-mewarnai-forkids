@@ -644,8 +644,11 @@
 
         <div class="box-section">
           <strong style="font-size:14px;">4. Ganti QRIS / Ganti PIN & Ekspor HTML</strong>
-          <p style="font-size:12px; color:var(--muted); margin:4px 0 6px;">QRIS M. RIADI sudah tertanam otomatis. Ganti hanya jika perlu:</p>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 6px;">QRIS terbaru sudah tertanam otomatis. Ganti hanya jika perlu:</p>
           <input type="file" accept="image/*" onchange="uploadQrisImage(event)" style="font-size:12px; width:100%;" />
+          <div class="row-gap">
+            <button type="button" class="btn-sub" style="font-size:12px;" onclick="resetQrisToDefault()">🔄 Reset QRIS ke Default</button>
+          </div>
           <div class="row-gap">
             <input id="newPinInput" type="text" class="simple-input" placeholder="PIN Baru..." />
             <button class="btn-primary-sm" onclick="changeAdminPin()">Ubah PIN</button>
@@ -723,7 +726,8 @@
         return {
           ...EMBEDDED_CONFIG,
           ...parsed,
-          qris: parsed.qris || EMBEDDED_CONFIG.qris,
+          // Utamakan QRIS tertanam dari EMBEDDED_CONFIG kecuali admin mengunggah override khusus
+          qris: parsed.customQrisOverride ? parsed.qris : EMBEDDED_CONFIG.qris,
           pricePerCredit: Math.max(1, parseInt(parsed.pricePerCredit || EMBEDDED_CONFIG.pricePerCredit, 10)),
           vouchers: { ...(parsed.vouchers || EMBEDDED_CONFIG.vouchers) }
         };
@@ -734,6 +738,15 @@
 
     function saveAppConfig(cfg) {
       setStore("ka_simple_config", JSON.stringify(cfg));
+    }
+
+    function resetQrisToDefault() {
+      const cfg = getAppConfig();
+      cfg.qris = EMBEDDED_CONFIG.qris;
+      cfg.customQrisOverride = false;
+      saveAppConfig(cfg);
+      renderQrisDisplay();
+      alert("QRIS berhasil direset ke QRIS default terbaru!");
     }
 
     const FREE_COOLDOWN_SECONDS = 25;
@@ -808,9 +821,6 @@
 
     setCredits(getCredits());
 
-    /* ==========================================================
-       QRIS M. RIADI, KALKULATOR NOMINAL & VOUCHER
-       ========================================================== */
     function formatRupiah(num) {
       return new Intl.NumberFormat("id-ID").format(Math.max(0, Math.floor(num)));
     }
@@ -888,9 +898,6 @@
       launchConfetti();
     }
 
-    /* ==========================================================
-       PANEL ADMIN
-       ========================================================== */
     function openAdminGate() {
       document.getElementById("adminPinView").style.display = "block";
       document.getElementById("adminPanelView").style.display = "none";
@@ -986,6 +993,7 @@
       reader.onload = function(e) {
         const cfg = getAppConfig();
         cfg.qris = e.target.result;
+        cfg.customQrisOverride = true;
         saveAppConfig(cfg);
         renderQrisDisplay();
         alert("Gambar QRIS diperbarui! Klik 'Unduh File HTML Permanen' jika ingin menyimpan ke index.html.");
@@ -1009,9 +1017,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    /* ==========================================================
-       ALUR PROMPT -> GEMINI / CHATGPT -> TEMPEL JSON -> GAMBAR JADI
-       ========================================================== */
     function buildInstructionPromptForAI() {
       const topic = document.getElementById("promptInput").value.trim() || "Kucing lucu naik roket ke bulan dikelilingi bintang";
       const levelDesc = complexityLevel === "easy"
@@ -1199,9 +1204,6 @@ Balas HANYA dengan struktur JSON persis seperti ini:
       launchConfetti();
     }
 
-    /* ==========================================================
-       KANVAS MEWARNAI 2 LAPIS
-       ========================================================== */
     const colorCanvas = document.getElementById("colorLayer");
     const lineCanvas = document.getElementById("lineLayer");
     const cCtx = colorCanvas.getContext("2d", { willReadFrequently: true });
