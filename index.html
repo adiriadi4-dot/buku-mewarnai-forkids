@@ -420,7 +420,7 @@
           </div>
         </div>
         <p style="margin:6px 0 0; font-size:12px; color:#334155; font-weight:700;">
-          Salin JSON di bawah ke ChatGPT atau Gemini untuk membuat gambar sketsa mewarnai, lalu muat gambarnya ke kanvas (atau langsung klik <b>Buat Gambar AI</b> jika memakai API Key/Mode Gratis).
+          Salin JSON di bawah ke ChatGPT atau Gemini untuk membuat gambar sketsa mewarnai, lalu muat gambarnya ke kanvas.
         </p>
         <textarea id="jsonPromptOutput" class="json-textarea" readonly></textarea>
       </div>
@@ -455,8 +455,8 @@
 
           <div class="ai-loader" id="aiLoader">
             <div style="font-size:48px;">🪄</div>
-            <h3 style="margin:10px 0 4px; font-size:20px;">AI Sedang Menggambar Sketsa...</h3>
-            <p style="margin:0; color:var(--muted); font-size:14px;">Menyiapkan garis hitam-putih bersih agar mudah diwarnai</p>
+            <h3 id="loaderMainText" style="margin:10px 0 4px; font-size:20px;">AI Sedang Menggambar Sketsa...</h3>
+            <p id="loaderSubText" style="margin:0; color:var(--muted); font-size:14px;">Menyiapkan garis hitam-putih bersih agar mudah diwarnai</p>
           </div>
         </div>
       </div>
@@ -606,13 +606,10 @@
   </div>
 
   <script>
-    /* ==========================================================
-       KONFIGURASI DEFAULT (QRIS M. RIADI SUDAH TERTANAM)
-       ========================================================== */
     const WA_ADMIN_NUMBER = "6281937143398";
     const EMBEDDED_CONFIG = {
       pin: "1234",
-      pricePerCredit: 100, // Rp 100 per kredit -> Rp 10.000 = 100 kredit
+      pricePerCredit: 100,
       qris: "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
           <rect width="520" height="520" rx="28" fill="#ffffff"/>
@@ -665,10 +662,7 @@
       setStore("ka_simple_config", JSON.stringify(cfg));
     }
 
-    /* ==========================================================
-       MANAJEMEN KREDIT & COOLDOWN SERVER GRATIS
-       ========================================================== */
-    const FREE_COOLDOWN_SECONDS = 46;
+    const FREE_COOLDOWN_SECONDS = 25;
     let cooldownTimer = null;
 
     function getCredits() {
@@ -717,7 +711,7 @@
           btn.disabled = true;
           btn.innerHTML = `⏳ Siap dalam ${rem} dtk...`;
           banner.classList.add("show");
-          bannerText.textContent = `⏳ Jeda server AI gratis (${rem} detik) agar gambar tidak gagal.`;
+          bannerText.textContent = `⏳ Jeda server AI gratis (${rem} detik) agar tidak terkena antrean penuh.`;
         } else {
           btn.disabled = false;
           btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
@@ -733,9 +727,6 @@
     setCredits(getCredits());
     updateCooldownUI();
 
-    /* ==========================================================
-       QRIS M. RIADI, KALKULATOR NOMINAL & VOUCHER
-       ========================================================== */
     function formatRupiah(num) {
       return new Intl.NumberFormat("id-ID").format(Math.max(0, Math.floor(num)));
     }
@@ -762,8 +753,7 @@
 
     function renderQrisDisplay() {
       const cfg = getAppConfig();
-      const box = document.getElementById("qrisDisplayBox");
-      box.innerHTML = `<img src="${cfg.qris}" alt="QRIS M. Riadi" />`;
+      document.getElementById("qrisDisplayBox").innerHTML = `<img src="${cfg.qris}" alt="QRIS M. Riadi" />`;
       updateBuyerCalculation();
     }
 
@@ -814,9 +804,6 @@
       launchConfetti();
     }
 
-    /* ==========================================================
-       PANEL ADMIN
-       ========================================================== */
     function openAdminGate() {
       document.getElementById("adminPinView").style.display = "block";
       document.getElementById("adminPanelView").style.display = "none";
@@ -935,9 +922,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    /* ==========================================================
-       PILIHAN BANTUAN CHATGPT / GEMINI PROMPT JSON & API KEY
-       ========================================================== */
     function buildJsonPromptSpec(assistantName) {
       const topic = document.getElementById("promptInput").value.trim() || "Kucing lucu naik roket ke bulan";
       const level = complexityLevel === "easy" ? "PAUD / TK (garis sangat tebal, bentuk besar & sederhana)" : "Anak SD (garis tegas, detail ramah anak)";
@@ -1004,9 +988,6 @@
       reader.readAsDataURL(file);
     }
 
-    /* ==========================================================
-       KANVAS MEWARNAI 2 LAPIS
-       ========================================================== */
     const colorCanvas = document.getElementById("colorLayer");
     const lineCanvas = document.getElementById("lineLayer");
     const cCtx = colorCanvas.getContext("2d", { willReadFrequently: true });
@@ -1195,9 +1176,30 @@
     colorCanvas.addEventListener("touchmove", handleMove, { passive: false });
     window.addEventListener("touchend", handleEnd);
 
-    /* ==========================================================
-       GENERATOR GAMBAR AI (MODE GRATIS / JSON / GEMINI API KEY)
-       ========================================================== */
+    function looksLikeBusyBanner(imgData, width, height) {
+      // Banner "Busy right now / pollinations.ai" memiliki kepadatan transisi horizontal tinggi (teks & pixel-art)
+      // dan area gelap terpusat/kotak-kotak.
+      const d = imgData.data;
+      let transitions = 0;
+      let darkCount = 0;
+      const total = width * height;
+
+      for (let y = 0; y < height; y += 2) {
+        let prevDark = false;
+        for (let x = 0; x < width; x++) {
+          const idx = (y * width + x) * 4;
+          const isDark = d[idx] < 140;
+          if (isDark) darkCount++;
+          if (x > 0 && isDark !== prevDark) transitions++;
+          prevDark = isDark;
+        }
+      }
+
+      const darkRatio = darkCount / total;
+      const transitionRate = transitions / (total / 2);
+      return darkRatio > 0.24 && transitionRate > 0.085;
+    }
+
     async function generateAIImage() {
       const mode = document.getElementById("aiEngineSelect").value;
       if (mode === "json_chatgpt" || mode === "json_gemini") {
@@ -1221,8 +1223,13 @@
 
       const btn = document.getElementById("btnGenerate");
       const loader = document.getElementById("aiLoader");
+      const loaderMain = document.getElementById("loaderMainText");
+      const loaderSub = document.getElementById("loaderSubText");
+
       btn.disabled = true;
       loader.classList.add("show");
+      loaderMain.textContent = "AI Sedang Menggambar Sketsa...";
+      loaderSub.textContent = "Menyiapkan garis hitam-putih bersih agar mudah diwarnai";
 
       const styleNote = complexityLevel === "easy"
         ? "very simple thick black outlines for toddlers, large empty white spaces, cute kawaii cartoon"
@@ -1232,7 +1239,6 @@
 
       try {
         const geminiKey = (getStore("ka_gemini_key") || "").trim();
-        let imgSrc = "";
 
         if (mode === "gemini_api" && geminiKey) {
           const res = await fetch(
@@ -1249,13 +1255,30 @@
           if (!res.ok) throw new Error(data?.error?.message || "Gemini API error");
           const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
           if (!part) throw new Error("Tidak ada gambar dari Gemini API");
-          imgSrc = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+          const imgSrc = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+          await loadLineArtToCanvas(imgSrc, true);
         } else {
-          const seed = Math.floor(Math.random() * 999999);
-          imgSrc = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&seed=${seed}&nologo=true`;
+          const maxAttempts = 3;
+          let success = false;
+          for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            loaderMain.textContent = attempt === 1
+              ? "AI Sedang Menggambar Sketsa..."
+              : `Server Penuh, Mencoba Ulang (${attempt}/${maxAttempts})...`;
+            const seed = Math.floor(Math.random() * 999999) + attempt * 17;
+            const imgSrc = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&seed=${seed}&nologo=true`;
+            try {
+              await loadLineArtToCanvas(imgSrc, false);
+              success = true;
+              break;
+            } catch (retryErr) {
+              if (retryErr?.message !== "RATE_LIMIT_IMAGE" || attempt === maxAttempts) {
+                throw retryErr;
+              }
+              await new Promise(r => setTimeout(r, 1500));
+            }
+          }
+          if (!success) throw new Error("RATE_LIMIT_IMAGE");
         }
-
-        await loadLineArtToCanvas(imgSrc, false);
 
         setCredits(credits - 1);
         document.getElementById("artTitle").textContent = "🎨 " + promptText;
@@ -1264,7 +1287,7 @@
       } catch (err) {
         if (err && err.message === "RATE_LIMIT_IMAGE") {
           startCooldown(FREE_COOLDOWN_SECONDS);
-          alert("Server AI gratis sedang dalam masa jeda 45 detik. Kredit Anda TIDAK terpotong.");
+          alert("Server AI gratis sedang penuh ('Busy right now'). Kredit Anda TIDAK terpotong. Coba lagi setelah jeda atau pilih Bantuan ChatGPT/Gemini JSON.");
         } else {
           alert(`Gagal membuat gambar AI: ${err?.message || "Koneksi AI sedang sibuk"}. Kredit Anda tidak terpotong.`);
         }
@@ -1310,9 +1333,12 @@
             d[i + 3] = 255;
           }
 
-          if (!allowAnyAspect && (blackPixels / (tempCanvas.width * tempCanvas.height)) > 0.38) {
-            reject(new Error("RATE_LIMIT_IMAGE"));
-            return;
+          if (!allowAnyAspect) {
+            const blackRatio = blackPixels / (tempCanvas.width * tempCanvas.height);
+            if (blackRatio > 0.38 || looksLikeBusyBanner(imgData, tempCanvas.width, tempCanvas.height)) {
+              reject(new Error("RATE_LIMIT_IMAGE"));
+              return;
+            }
           }
 
           cCtx.fillStyle = "#FFFFFF";
@@ -1327,9 +1353,6 @@
       });
     }
 
-    /* ==========================================================
-       TEMPLATE GRATIS & EKSPOR PNG/PDF
-       ========================================================== */
     function loadBuiltInTemplate(type) {
       cCtx.fillStyle = "#FFFFFF";
       cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
