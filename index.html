@@ -2,72 +2,1658 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pembayaran Kredit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KrayonAjaib AI - Buku Mewarnai Anak & Cetak PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
+    :root {
+      --primary: #FF5E7E;
+      --secondary: #3B82F6;
+      --secondary-dark: #2563EB;
+      --accent: #FACC15;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
       margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #E0F2FE, #FEF9C3 50%, #FCE7F3);
+      color: var(--text);
+      min-height: 100vh;
     }
-    .payment-card {
-      background: #ffffff;
-      padding: 24px;
+
+    h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+    .topbar {
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 22px;
+      box-shadow: 0 4px 0 #CA8A04;
+    }
+    .brand h1 { margin: 0; font-size: 21px; }
+    .brand small { display: block; font-size: 12px; opacity: 0.9; font-weight: 700; }
+
+    .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .credit-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 14px;
+    }
+
+    .btn-topup {
+      background: var(--accent); color: #1E293B;
+      border: none; padding: 6px 12px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-size: 13px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 0 #CA8A04;
+    }
+
+    .btn-nav {
+      border: none; padding: 9px 14px; border-radius: 12px;
+      font-family: 'Fredoka', sans-serif; font-size: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-png { background: #10B981; color: #fff; box-shadow: 0 3px 0 #059669; }
+    .btn-pdf { background: #FACC15; color: #1E293B; box-shadow: 0 3px 0 #CA8A04; }
+    .btn-icon { background: rgba(255,255,255,0.2); color: #fff; }
+
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
+
+    .prompt-card {
+      background: var(--card); border-radius: 24px; padding: 20px;
+      border: 3px solid #BFDBFE; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+    .prompt-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .input-wrap { flex: 1 1 300px; position: relative; display: flex; align-items: center; }
+    .input-wrap span { position: absolute; left: 16px; font-size: 20px; }
+    .prompt-input {
+      width: 100%; padding: 14px 16px 14px 46px;
+      border: 3px solid #93C5FD; border-radius: 16px;
+      font-size: 16px; font-family: 'Nunito', sans-serif; font-weight: 700; outline: none;
+    }
+    .prompt-input:focus { border-color: var(--secondary); }
+
+    .level-group { display: flex; gap: 8px; }
+    .level-btn {
+      padding: 12px 14px; border-radius: 14px; border: 2px solid var(--border);
+      background: #F8FAFC; font-family: 'Fredoka', sans-serif; font-size: 14px;
+      cursor: pointer; color: var(--muted);
+    }
+    .level-btn.active { border-color: var(--secondary); background: #EFF6FF; color: var(--secondary-dark); }
+
+    .mode-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F8FAFC;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #E2E8F0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .mode-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #93C5FD;
+      background: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .json-workflow-box {
+      margin-top: 12px;
+      background: #EFF6FF;
+      border: 2px solid #93C5FD;
       border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      max-width: 360px;
+      padding: 14px;
+      display: none;
+    }
+    .json-workflow-box.show { display: block; }
+
+    .json-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 780px) {
+      .json-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-panel {
+      background: #FFFFFF;
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .code-area {
       width: 100%;
-      text-align: center;
-    }
-    .payment-card h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      color: #111827;
-    }
-    .payment-card p {
-      margin: 0 0 16px;
-      font-size: 14px;
-      color: #4b5563;
-    }
-    .qr-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .qr-box img {
-      width: 240px;
-      height: 240px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
-      border-radius: 8px;
-    }
-    .note {
+      min-height: 150px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #0F172A;
+      color: #E2E8F0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: #6b7280;
-      line-height: 1.5;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .code-area.light-paste {
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .btn-render-json {
+      margin-top: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1E40AF;
+    }
+
+    .btn-generate {
+      background: linear-gradient(135deg, #FF5E7E, #F43F5E); color: #fff;
+      border: none; padding: 14px 24px; border-radius: 16px;
+      font-family: 'Fredoka', sans-serif; font-size: 17px; cursor: pointer;
+      box-shadow: 0 5px 0 #BE123C; display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px; min-width: 240px;
+    }
+    .btn-generate:disabled {
+      background: #64748B; box-shadow: 0 4px 0 #334155; cursor: not-allowed;
+    }
+
+    .status-banner {
+      margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+      background: #FEF3C7; border: 2px solid #FCD34D; color: #92400E;
+      font-size: 13px; font-weight: 800; display: none;
+    }
+    .status-banner.show { display: block; }
+
+    .chips-row {
+      margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center;
+      gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted);
+    }
+    .chip {
+      border: 2px solid #E2E8F0; background: #FFF; padding: 6px 12px;
+      border-radius: 999px; font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: 13px; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--secondary); }
+
+    .workspace { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+    .canvas-card, .tools-card {
+      background: var(--card); border-radius: 24px; padding: 18px;
+      border: 3px solid #E2E8F0; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    }
+    .canvas-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .canvas-title { font-size: 18px; margin: 0; }
+    .mode-tag {
+      background: #EFF6FF; color: var(--secondary-dark);
+      padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    }
+
+    .canvas-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: #FFFFFF; border: 3px dashed #CBD5E1; border-radius: 18px;
+      overflow: hidden; touch-action: none; user-select: none;
+    }
+    .canvas-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #lineLayer { pointer-events: none; mix-blend-mode: multiply; }
+
+    .ai-loader {
+      position: absolute; inset: 0; background: rgba(255, 255, 255, 0.95);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; z-index: 15;
+    }
+    .ai-loader.show { display: flex; }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .tool-btn {
+      padding: 12px 6px; border-radius: 16px; border: 2.5px solid #E2E8F0;
+      background: #F8FAFC; font-family: 'Fredoka', sans-serif; font-size: 13px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .tool-btn span { font-size: 22px; }
+    .tool-btn.active { border-color: var(--secondary); background: #EFF6FF; color: var(--secondary-dark); }
+
+    .size-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #F8FAFC; padding: 10px 14px; border-radius: 14px;
+      margin-bottom: 14px; font-weight: 800; font-size: 13px;
+    }
+    .size-dots { display: flex; gap: 10px; }
+    .size-dot {
+      width: 32px; height: 32px; border-radius: 10px; border: 2px solid #CBD5E1;
+      background: #fff; display: grid; place-items: center; cursor: pointer;
+    }
+    .size-dot.active { border-color: var(--secondary); background: #EFF6FF; }
+    .size-dot i { display: block; background: #1E293B; border-radius: 50%; }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px; }
+    .swatch {
+      aspect-ratio: 1; border-radius: 12px; border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer;
+    }
+    .swatch.active { transform: scale(1.16); outline: 3px solid var(--secondary); }
+
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-sub {
+      padding: 11px; border-radius: 14px; border: 2px solid #E2E8F0;
+      background: #fff; font-family: 'Fredoka', sans-serif; font-size: 14px; cursor: pointer;
+    }
+    .btn-sub.danger { color: #E11D48; border-color: #FECDD3; background: #FFF1F2; }
+
+    .btn-celebrate {
+      margin-top: 10px; width: 100%; padding: 13px; border: none; border-radius: 16px;
+      background: linear-gradient(135deg, #10B981, #059669); color: #fff;
+      font-family: 'Fredoka', sans-serif; font-size: 16px; cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px); display: none; align-items: center;
+      justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 24px;
+      padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font-size: 20px; }
+    .close-x {
+      background: #F1F5F9; border: none; width: 34px; height: 34px;
+      border-radius: 50%; font-size: 18px; cursor: pointer;
+    }
+
+    .qris-card {
+      background: #EFF6FF; border: 2.5px solid #3B82F6; border-radius: 18px;
+      padding: 14px; text-align: center; margin-bottom: 14px;
+    }
+    .qris-frame {
+      width: 228px; height: 228px; margin: 8px auto; background: #fff;
+      padding: 6px; border-radius: 14px; border: 2px solid #CBD5E1;
+      display: grid; place-items: center;
+    }
+    .qris-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+
+    .calc-box {
+      background: #FFFFFF;
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .calc-result {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #ECFDF5;
+      color: #065F46;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px; border-radius: 14px; background: #16A34A;
+      color: #fff; text-decoration: none; font-family: 'Fredoka', sans-serif;
+      font-size: 15px; margin-bottom: 14px; box-shadow: 0 4px 0 #15803D;
+    }
+
+    .box-section {
+      background: #F8FAFC; padding: 12px; border-radius: 14px;
+      border: 2px solid #E2E8F0; margin-bottom: 12px;
+    }
+    .row-gap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .simple-input {
+      flex: 1; min-width: 120px; width: 100%; padding: 10px 12px; border: 2px solid #CBD5E1;
+      border-radius: 10px; font-weight: 700; font-size: 14px; font-family: 'Nunito', sans-serif;
+    }
+    .btn-primary-sm {
+      background: #2563EB; color: #fff; border: none; padding: 10px 16px;
+      border-radius: 10px; font-family: 'Fredoka', sans-serif; cursor: pointer;
+    }
+
+    .voucher-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #EFF6FF; border: 1.5px solid #93C5FD; color: #1E40AF;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      margin: 4px 4px 0 0;
+    }
+    .voucher-tag button {
+      background: none; border: none; color: #E11D48; font-weight: 900;
+      cursor: pointer; padding: 0 2px;
+    }
+
+    .sparkle {
+      position: fixed; pointer-events: none; font-size: 18px;
+      animation: floatUp 0.7s ease-out forwards; z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(1.3); opacity: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="payment-card">
-    <h2>Scan QR Pembayaran Kredit</h2>
-    <p>Arahkan kamera atau aplikasi pemindai QR Anda ke kode di bawah ini.</p>
 
-    <div class="qr-box">
-      <!-- Ganti nama file sesuai lokasi gambar QR Anda -->
-      <img src="qr-kredit.jpg" alt="QR Pembayaran Kredit" />
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🎨</div>
+      <div>
+        <h1>KrayonAjaib AI</h1>
+        <small>Buat Gambar AI, Warnai di Layar & Cetak PDF A4!</small>
+      </div>
     </div>
 
-    <div class="note">
-      Setelah melakukan pembayaran, simpan bukti transaksi dan lanjutkan konfirmasi sesuai alur aplikasi Anda.
+    <div class="header-actions">
+      <div class="credit-pill">
+        <span>🪙 Kredit: <strong id="creditCount">10</strong></span>
+        <button class="btn-topup" onclick="openTopupModal()">+ Beli Kredit</button>
+      </div>
+      <button class="btn-nav btn-png" onclick="downloadPNG()">🖼️ Simpan PNG</button>
+      <button class="btn-nav btn-pdf" onclick="downloadPDF()">📄 Unduh PDF A4</button>
+      <button class="btn-nav btn-icon" title="Pengaturan Admin" onclick="openAdminGate()">⚙️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="prompt-card">
+      <div class="prompt-row">
+        <div class="input-wrap">
+          <span>🪄</span>
+          <input id="promptInput" class="prompt-input" type="text" value="Kucing lucu naik roket ke bulan dikelilingi bintang" placeholder="Ketik ide gambar anak di sini..." oninput="refreshJsonPrompt()" />
+        </div>
+
+        <div class="level-group">
+          <button id="lvlEasy" class="level-btn active" onclick="setLevel('easy')">🧸 PAUD / TK</button>
+          <button id="lvlDetail" class="level-btn" onclick="setLevel('detail')">🚀 Anak SD</button>
+        </div>
+
+        <button id="btnGenerate" class="btn-generate" onclick="generateAIImage()">
+          ✨ Buat Gambar AI (1 Kredit)
+        </button>
+      </div>
+
+      <div class="mode-bar">
+        <span>🤖 Pilih Cara Buat Gambar:</span>
+        <select id="aiEngineSelect" class="mode-select" onchange="handleEngineChange()">
+          <option value="json_bridge" selected>1. Bantuan ChatGPT / Gemini (Salin Prompt &rarr; Tempel JSON)</option>
+          <option value="gemini_api">2. Langsung Otomatis via Gemini API Key</option>
+          <option value="free">3. Server Gratis Otomatis (Pollinations)</option>
+        </select>
+      </div>
+
+      <div id="jsonWorkflowBox" class="json-workflow-box show">
+        <div style="font-size:13px; font-weight:800; color:#1E3A8A;">
+          ✨ Langkah Mudah: (1) Salin Prompt di kiri &rarr; (2) Tempel di Gemini / ChatGPT &rarr; (3) Tempel JSON balasannya di kanan &rarr; Gambar langsung jadi di kanvas!
+        </div>
+
+        <div class="json-grid">
+          <div class="step-panel">
+            <div class="step-head">
+              <strong style="font-size:13px; color:#1D4ED8;">1. Ambil Prompt untuk Gemini / ChatGPT</strong>
+              <button type="button" class="chip" onclick="copyInstructionPrompt()">📋 Salin Prompt</button>
+            </div>
+            <textarea id="instructionPromptOutput" class="code-area" readonly></textarea>
+          </div>
+
+          <div class="step-panel">
+            <div class="step-head">
+              <strong style="font-size:13px; color:#047857;">2. Tempel Kode JSON dari Gemini / ChatGPT</strong>
+              <button type="button" class="chip" onclick="pasteJsonFromClipboard()">📥 Tempel</button>
+            </div>
+            <textarea id="jsonInputArea" class="code-area light-paste" placeholder='Tempel kode JSON balasan dari Gemini atau ChatGPT di sini... Lalu klik tombol di bawah!'></textarea>
+            <button type="button" class="btn-render-json" onclick="renderFromJsonInput()">
+              🎨 Tadaa! Jadikan Gambar di Kanvas (1 Kredit)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="status-banner">
+        <span id="statusBannerText">⏳ Server AI sedang menyiapkan kuota berikutnya...</span>
+      </div>
+
+      <div class="chips-row">
+        <span>💡 Ide Cepat:</span>
+        <button class="chip" onclick="useIdea('Kucing lucu naik roket ke bulan dikelilingi bintang')">🐱 Kucing Roket</button>
+        <button class="chip" onclick="useIdea('Dinosaurus ramah makan es krim raksasa')">🦖 Dino Es Krim</button>
+        <button class="chip" onclick="useIdea('Putri duyung tersenyum bersama kura-kura laut')">🧜‍♀️ Putri Duyung</button>
+        <button class="chip" onclick="useIdea('Gajah kecil mandi ceria di sungai dengan semprotan air')">🐘 Gajah Mandi</button>
+        <button class="chip" onclick="useIdea('Unicorn terbang di atas pelangi dan awan lembut')">🦄 Unicorn</button>
+        <span style="margin-left:auto;">Template Gratis:</span>
+        <button class="chip" onclick="loadBuiltInTemplate('rocket')">🚀 Roket</button>
+        <button class="chip" onclick="loadBuiltInTemplate('dino')">🦕 Dino</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <h2 class="canvas-title" id="artTitle">🚀 Roket Luar Angkasa Ceria</h2>
+          <span class="mode-tag" id="toolStatus">🪣 Mode: Ember Cat</span>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="colorLayer" width="800" height="600"></canvas>
+          <canvas id="lineLayer" width="800" height="600"></canvas>
+
+          <div class="ai-loader" id="aiLoader">
+            <div style="font-size:48px;">🪄</div>
+            <h3 id="loaderMainText" style="margin:10px 0 4px; font-size:20px;">AI Sedang Menggambar Sketsa...</h3>
+            <p id="loaderSubText" style="margin:0; color:var(--muted); font-size:14px;">Menyiapkan garis hitam-putih bersih agar mudah diwarnai</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tools-card">
+        <h3 style="margin:0 0 12px; font-size:17px;">🖌️ Alat Mewarnai</h3>
+
+        <div class="tool-grid">
+          <button id="toolFill" class="tool-btn active" onclick="selectTool('fill')">
+            <span>🪣</span>Ember Cat
+          </button>
+          <button id="toolBrush" class="tool-btn" onclick="selectTool('brush')">
+            <span>🖍️</span>Kuas Spidol
+          </button>
+          <button id="toolEraser" class="tool-btn" onclick="selectTool('eraser')">
+            <span>🧽</span>Penghapus
+          </button>
+        </div>
+
+        <div class="size-row">
+          <span>Ukuran Kuas:</span>
+          <div class="size-dots">
+            <button class="size-dot" onclick="setBrushSize(6, this)"><i style="width:6px;height:6px;"></i></button>
+            <button class="size-dot active" onclick="setBrushSize(14, this)"><i style="width:12px;height:12px;"></i></button>
+            <button class="size-dot" onclick="setBrushSize(26, this)"><i style="width:18px;height:18px;"></i></button>
+          </div>
+        </div>
+
+        <div class="palette-grid" id="paletteGrid"></div>
+
+        <div class="action-row">
+          <button class="btn-sub" onclick="undoColor()">↩️ Urungkan (<span id="undoCount">0</span>)</button>
+          <button class="btn-sub danger" onclick="clearColors()">🗑️ Hapus Warna</button>
+        </div>
+
+        <button class="btn-celebrate" onclick="celebrateArtwork()">🎉 Selesai Mewarnai!</button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- MODAL TOP-UP QRIS & ATUR NOMINAL -->
+  <div class="modal-backdrop" id="topupModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>🪙 Isi Ulang Kredit AI</h2>
+        <button class="close-x" onclick="closeModal('topupModal')">✕</button>
+      </div>
+
+      <div class="qris-card">
+        <div style="font-family:'Fredoka',sans-serif; font-size:19px; color:#1E293B;">
+          M. RIADI • Rp <span id="pricePerCreditLabel">100</span> / Kredit
+        </div>
+        <p style="margin:4px 0 8px; font-size:13px; color:var(--muted);">
+          Contoh: bayar Rp 10.000 = 100 kredit. Scan QRIS di bawah ini:
+        </p>
+        <div class="qris-frame" id="qrisDisplayBox"></div>
+
+        <div class="calc-box">
+          <label for="buyerAmountInput" style="font-size:13px; font-weight:800; display:block;">
+            Atur Nominal Transfer Anda (Rp):
+          </label>
+          <input id="buyerAmountInput" class="simple-input" style="margin-top:6px;" type="number" min="100" step="100" value="10000" oninput="updateBuyerCalculation()" />
+          <div class="row-gap" style="margin-top:8px;">
+            <button type="button" class="chip" onclick="setBuyerAmount(5000)">Rp 5.000</button>
+            <button type="button" class="chip" onclick="setBuyerAmount(10000)">Rp 10.000</button>
+            <button type="button" class="chip" onclick="setBuyerAmount(20000)">Rp 20.000</button>
+          </div>
+          <div class="calc-result">
+            <span>Estimasi Kredit Didapat:</span>
+            <strong id="calculatedCreditsText">100 Kredit</strong>
+          </div>
+        </div>
+      </div>
+
+      <a id="waConfirmLink" class="wa-btn" href="#" target="_blank" rel="noopener">
+        💬 Konfirmasi Pembayaran ke WhatsApp Admin
+      </a>
+
+      <div class="box-section" style="border-style:dashed;">
+        <div style="font-size:13px; font-weight:800;">Masukkan Kode Voucher dari Admin:</div>
+        <div class="row-gap">
+          <input id="voucherInput" class="simple-input" style="text-transform:uppercase;" type="text" placeholder="Contoh: CERIA100" />
+          <button class="btn-primary-sm" onclick="redeemVoucher()">Pakai</button>
+        </div>
+        <div id="redeemMsg" style="font-size:12px; margin-top:6px; font-weight:700;"></div>
+      </div>
     </div>
   </div>
+
+  <!-- MODAL ADMIN -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>⚙️ Pengaturan Admin</h2>
+        <button class="close-x" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div id="adminPinView">
+        <p style="font-size:14px; color:var(--muted); margin-top:0;">
+          Masukkan PIN Admin untuk mengatur tarif kredit, voucher, QRIS, atau Gemini API Key.
+        </p>
+        <input id="adminPinInput" type="password" class="simple-input" style="margin-bottom:12px;" placeholder="PIN Admin (default: 1234)" />
+        <button class="btn-generate" style="width:100%;" onclick="verifyAdminPin()">Masuk</button>
+      </div>
+
+      <div id="adminPanelView" style="display:none;">
+        <div class="box-section">
+          <strong style="font-size:14px;">1. Harga per Kredit (Rp)</strong>
+          <div class="row-gap">
+            <input id="adminPriceInput" type="number" min="1" class="simple-input" value="100" />
+            <button class="btn-primary-sm" onclick="savePricePerCredit()">Simpan</button>
+          </div>
+        </div>
+
+        <div class="box-section">
+          <strong style="font-size:14px;">2. Daftar Kode Voucher Aktif</strong>
+          <div class="row-gap">
+            <input id="newVoucherCode" class="simple-input" style="text-transform:uppercase;" placeholder="Kode (misal: KRAYON100)" />
+            <input id="newVoucherCredits" class="simple-input" type="number" value="100" min="1" style="max-width:85px;" title="Jumlah Kredit" />
+            <button class="btn-primary-sm" onclick="addVoucherCode()">Tambah</button>
+          </div>
+          <div id="voucherListBox" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="box-section">
+          <strong style="font-size:14px;">3. Gemini API Key (Opsional)</strong>
+          <div class="row-gap">
+            <input id="adminGeminiKeyInput" type="password" class="simple-input" placeholder="AIzaSy..." />
+            <button class="btn-primary-sm" onclick="saveAdminGeminiKey()">Simpan</button>
+          </div>
+        </div>
+
+        <div class="box-section">
+          <strong style="font-size:14px;">4. Ganti QRIS / Ganti PIN & Ekspor HTML</strong>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 6px;">QRIS terbaru sudah tertanam otomatis. Ganti hanya jika perlu:</p>
+          <input type="file" accept="image/*" onchange="uploadQrisImage(event)" style="font-size:12px; width:100%;" />
+          <div class="row-gap">
+            <button type="button" class="btn-sub" style="font-size:12px;" onclick="resetQrisToDefault()">🔄 Reset QRIS ke Default</button>
+          </div>
+          <div class="row-gap">
+            <input id="newPinInput" type="text" class="simple-input" placeholder="PIN Baru..." />
+            <button class="btn-primary-sm" onclick="changeAdminPin()">Ubah PIN</button>
+          </div>
+          <button class="btn-sub" style="width:100%; margin-top:10px; font-size:12px;" onclick="exportHtmlWithData()">
+            💾 Unduh File HTML Permanen (index.html)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_ADMIN_NUMBER = "6281937143398";
+    const EMBEDDED_CONFIG = {
+      pin: "1234",
+      pricePerCredit: 100,
+      qris: "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="50%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#fef9c3"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="560" rx="34" fill="url(#bgGrad)"/>
+          <rect x="24" y="24" width="512" height="512" rx="26" fill="#ffffff"/>
+          <rect x="52" y="52" width="112" height="112" rx="12" fill="none" stroke="#111827" stroke-width="16"/>
+          <rect x="80" y="80" width="56" height="56" rx="5" fill="#111827"/>
+          <rect x="396" y="52" width="112" height="112" rx="12" fill="none" stroke="#111827" stroke-width="16"/>
+          <rect x="424" y="80" width="56" height="56" rx="5" fill="#111827"/>
+          <rect x="52" y="396" width="112" height="112" rx="12" fill="none" stroke="#111827" stroke-width="16"/>
+          <rect x="80" y="424" width="56" height="56" rx="5" fill="#111827"/>
+          <g fill="#111827">
+            <rect x="184" y="56" width="18" height="18" rx="3"/><rect x="220" y="56" width="18" height="36" rx="3"/><rect x="256" y="74" width="18" height="18" rx="3"/><rect x="292" y="56" width="36" height="18" rx="3"/><rect x="346" y="74" width="18" height="36" rx="3"/>
+            <rect x="184" y="110" width="36" height="18" rx="3"/><rect x="238" y="110" width="18" height="36" rx="3"/><rect x="274" y="128" width="36" height="18" rx="3"/><rect x="328" y="128" width="18" height="36" rx="3"/><rect x="364" y="110" width="18" height="18" rx="3"/>
+            <rect x="56" y="184" width="18" height="36" rx="3"/><rect x="92" y="184" width="36" height="18" rx="3"/><rect x="146" y="202" width="18" height="36" rx="3"/><rect x="184" y="184" width="18" height="18" rx="3"/><rect x="220" y="184" width="36" height="18" rx="3"/>
+            <rect x="274" y="184" width="18" height="36" rx="3"/><rect x="310" y="202" width="36" height="18" rx="3"/><rect x="364" y="184" width="18" height="36" rx="3"/><rect x="400" y="184" width="36" height="18" rx="3"/><rect x="454" y="202" width="36" height="18" rx="3"/>
+            <rect x="56" y="238" width="36" height="18" rx="3"/><rect x="110" y="238" width="18" height="36" rx="3"/><rect x="146" y="256" width="18" height="18" rx="3"/><rect x="184" y="238" width="36" height="18" rx="3"/><rect x="346" y="238" width="36" height="18" rx="3"/>
+            <rect x="400" y="238" width="18" height="36" rx="3"/><rect x="436" y="256" width="36" height="18" rx="3"/><rect x="490" y="238" width="18" height="36" rx="3"/><rect x="56" y="292" width="18" height="36" rx="3"/><rect x="92" y="292" width="18" height="18" rx="3"/>
+            <rect x="128" y="310" width="36" height="18" rx="3"/><rect x="184" y="292" width="18" height="36" rx="3"/><rect x="364" y="292" width="18" height="36" rx="3"/><rect x="400" y="310" width="36" height="18" rx="3"/><rect x="454" y="292" width="18" height="18" rx="3"/><rect x="490" y="292" width="18" height="36" rx="3"/>
+            <rect x="56" y="346" width="36" height="18" rx="3"/><rect x="110" y="346" width="18" height="18" rx="3"/><rect x="146" y="346" width="36" height="18" rx="3"/><rect x="202" y="346" width="18" height="36" rx="3"/><rect x="238" y="364" width="36" height="18" rx="3"/>
+            <rect x="292" y="346" width="18" height="36" rx="3"/><rect x="328" y="364" width="36" height="18" rx="3"/><rect x="382" y="346" width="18" height="18" rx="3"/><rect x="418" y="346" width="36" height="18" rx="3"/><rect x="472" y="364" width="36" height="18" rx="3"/>
+            <rect x="184" y="400" width="36" height="18" rx="3"/><rect x="238" y="400" width="18" height="36" rx="3"/><rect x="274" y="418" width="36" height="18" rx="3"/><rect x="328" y="400" width="18" height="36" rx="3"/><rect x="364" y="418" width="18" height="18" rx="3"/>
+            <rect x="184" y="454" width="18" height="36" rx="3"/><rect x="220" y="454" width="36" height="18" rx="3"/><rect x="274" y="454" width="18" height="36" rx="3"/><rect x="310" y="472" width="36" height="18" rx="3"/><rect x="364" y="454" width="36" height="18" rx="3"/><rect x="418" y="454" width="18" height="36" rx="3"/><rect x="454" y="472" width="54" height="18" rx="3"/>
+          </g>
+          <circle cx="280" cy="280" r="46" fill="#ffffff"/>
+          <circle cx="280" cy="280" r="39" fill="#d1d5db"/>
+          <circle cx="280" cy="268" r="13" fill="#4b5563"/>
+          <path d="M254 303c0-13 11-21 26-21s26 8 26 21v5h-52v-5z" fill="#4b5563"/>
+        </svg>
+      `),
+      vouchers: {
+        "CERIA100": 100,
+        "KRAYON50": 50
+      }
+    };
+
+    const memoryStore = {};
+    function getStore(key) {
+      try { return localStorage.getItem(key); }
+      catch (_) { return key in memoryStore ? memoryStore[key] : null; }
+    }
+    function setStore(key, val) {
+      try { localStorage.setItem(key, val); }
+      catch (_) { memoryStore[key] = val; }
+    }
+
+    function getAppConfig() {
+      const saved = getStore("ka_simple_config");
+      if (!saved) return JSON.parse(JSON.stringify(EMBEDDED_CONFIG));
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          ...EMBEDDED_CONFIG,
+          ...parsed,
+          // Utamakan QRIS tertanam dari EMBEDDED_CONFIG kecuali admin mengunggah override khusus
+          qris: parsed.customQrisOverride ? parsed.qris : EMBEDDED_CONFIG.qris,
+          pricePerCredit: Math.max(1, parseInt(parsed.pricePerCredit || EMBEDDED_CONFIG.pricePerCredit, 10)),
+          vouchers: { ...(parsed.vouchers || EMBEDDED_CONFIG.vouchers) }
+        };
+      } catch (_) {
+        return JSON.parse(JSON.stringify(EMBEDDED_CONFIG));
+      }
+    }
+
+    function saveAppConfig(cfg) {
+      setStore("ka_simple_config", JSON.stringify(cfg));
+    }
+
+    function resetQrisToDefault() {
+      const cfg = getAppConfig();
+      cfg.qris = EMBEDDED_CONFIG.qris;
+      cfg.customQrisOverride = false;
+      saveAppConfig(cfg);
+      renderQrisDisplay();
+      alert("QRIS berhasil direset ke QRIS default terbaru!");
+    }
+
+    const FREE_COOLDOWN_SECONDS = 25;
+    let cooldownTimer = null;
+
+    function getCredits() {
+      const saved = getStore("ka_credits");
+      if (saved === null) {
+        setStore("ka_credits", "10");
+        return 10;
+      }
+      return Math.max(0, parseInt(saved, 10) || 0);
+    }
+
+    function setCredits(val) {
+      const clean = Math.max(0, val);
+      setStore("ka_credits", String(clean));
+      document.getElementById("creditCount").textContent = clean;
+    }
+
+    function hasGeminiApiKey() {
+      return Boolean((getStore("ka_gemini_key") || "").trim());
+    }
+
+    function startCooldown(seconds = FREE_COOLDOWN_SECONDS) {
+      if (hasGeminiApiKey()) return;
+      const until = Date.now() + seconds * 1000;
+      setStore("ka_cooldown_until", String(until));
+      updateCooldownUI();
+    }
+
+    function updateCooldownUI() {
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      const mode = document.getElementById("aiEngineSelect").value;
+      const btn = document.getElementById("btnGenerate");
+      const banner = document.getElementById("statusBanner");
+      const bannerText = document.getElementById("statusBannerText");
+
+      if (mode === "json_bridge") {
+        btn.disabled = false;
+        btn.innerHTML = "📋 Salin Prompt ke AI";
+        banner.classList.remove("show");
+        return;
+      }
+
+      const tick = () => {
+        if (hasGeminiApiKey() && mode === "gemini_api") {
+          btn.disabled = false;
+          btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
+          banner.classList.remove("show");
+          clearInterval(cooldownTimer);
+          return;
+        }
+        const until = parseInt(getStore("ka_cooldown_until") || "0", 10);
+        const rem = Math.ceil((until - Date.now()) / 1000);
+        if (rem > 0) {
+          btn.disabled = true;
+          btn.innerHTML = `⏳ Siap dalam ${rem} dtk...`;
+          banner.classList.add("show");
+          bannerText.textContent = `⏳ Jeda server AI gratis (${rem} detik). Atau pakai mode Bantuan ChatGPT/Gemini JSON di atas!`;
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = "✨ Buat Gambar AI (1 Kredit)";
+          banner.classList.remove("show");
+          clearInterval(cooldownTimer);
+        }
+      };
+
+      tick();
+      cooldownTimer = setInterval(tick, 500);
+    }
+
+    setCredits(getCredits());
+
+    function formatRupiah(num) {
+      return new Intl.NumberFormat("id-ID").format(Math.max(0, Math.floor(num)));
+    }
+
+    function setBuyerAmount(amount) {
+      document.getElementById("buyerAmountInput").value = amount;
+      updateBuyerCalculation();
+    }
+
+    function updateBuyerCalculation() {
+      const cfg = getAppConfig();
+      const rate = Math.max(1, cfg.pricePerCredit || 100);
+      const rawAmount = parseInt(document.getElementById("buyerAmountInput").value, 10) || 0;
+      const creditsEarned = Math.floor(rawAmount / rate);
+
+      document.getElementById("pricePerCreditLabel").textContent = formatRupiah(rate);
+      document.getElementById("calculatedCreditsText").textContent = `${formatRupiah(creditsEarned)} Kredit`;
+
+      const waText = encodeURIComponent(
+        `Halo M. Riadi (KrayonAjaib AI), saya sudah transfer Rp ${formatRupiah(rawAmount)} via QRIS untuk ${formatRupiah(creditsEarned)} kredit (tarif Rp ${formatRupiah(rate)}/kredit). Mohon info kode vouchernya ya.`
+      );
+      document.getElementById("waConfirmLink").href = `https://wa.me/${WA_ADMIN_NUMBER}?text=${waText}`;
+    }
+
+    function renderQrisDisplay() {
+      const cfg = getAppConfig();
+      document.getElementById("qrisDisplayBox").innerHTML = `<img src="${cfg.qris}" alt="QRIS M. Riadi" />`;
+      updateBuyerCalculation();
+    }
+
+    function openTopupModal() {
+      renderQrisDisplay();
+      document.getElementById("redeemMsg").textContent = "";
+      document.getElementById("topupModal").classList.add("show");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(b => {
+      b.addEventListener("click", e => { if (e.target === b) b.classList.remove("show"); });
+    });
+
+    function redeemVoucher() {
+      const code = document.getElementById("voucherInput").value.trim().toUpperCase();
+      const msg = document.getElementById("redeemMsg");
+      if (!code) {
+        msg.style.color = "#E11D48";
+        msg.textContent = "Masukkan kode voucher dulu ya.";
+        return;
+      }
+
+      const used = JSON.parse(getStore("ka_used_vouchers") || "[]");
+      if (used.includes(code)) {
+        msg.style.color = "#E11D48";
+        msg.textContent = "Kode ini sudah pernah kamu pakai.";
+        return;
+      }
+
+      const cfg = getAppConfig();
+      const bonus = cfg.vouchers[code];
+      if (!bonus) {
+        msg.style.color = "#E11D48";
+        msg.textContent = "Kode voucher tidak ditemukan.";
+        return;
+      }
+
+      used.push(code);
+      setStore("ka_used_vouchers", JSON.stringify(used));
+      setCredits(getCredits() + Number(bonus));
+      document.getElementById("voucherInput").value = "";
+      msg.style.color = "#059669";
+      msg.textContent = `Berhasil! +${bonus} Kredit ditambahkan.`;
+      launchConfetti();
+    }
+
+    function openAdminGate() {
+      document.getElementById("adminPinView").style.display = "block";
+      document.getElementById("adminPanelView").style.display = "none";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminModal").classList.add("show");
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      const cfg = getAppConfig();
+      if (pin !== cfg.pin) {
+        alert("PIN salah!");
+        return;
+      }
+      document.getElementById("adminPinView").style.display = "none";
+      document.getElementById("adminPanelView").style.display = "block";
+      document.getElementById("adminPriceInput").value = cfg.pricePerCredit || 100;
+      document.getElementById("adminGeminiKeyInput").value = getStore("ka_gemini_key") || "";
+      renderVoucherList();
+    }
+
+    function savePricePerCredit() {
+      const rate = Math.max(1, parseInt(document.getElementById("adminPriceInput").value, 10) || 100);
+      const cfg = getAppConfig();
+      cfg.pricePerCredit = rate;
+      saveAppConfig(cfg);
+      updateBuyerCalculation();
+      alert(`Tarif diperbarui menjadi Rp ${formatRupiah(rate)} per kredit.`);
+    }
+
+    function saveAdminGeminiKey() {
+      const key = document.getElementById("adminGeminiKeyInput").value.trim();
+      setStore("ka_gemini_key", key);
+      if (key) {
+        document.getElementById("aiEngineSelect").value = "gemini_api";
+        handleEngineChange();
+      }
+      updateCooldownUI();
+      alert("Gemini API Key tersimpan.");
+    }
+
+    function renderVoucherList() {
+      const cfg = getAppConfig();
+      const box = document.getElementById("voucherListBox");
+      const entries = Object.entries(cfg.vouchers);
+      if (!entries.length) {
+        box.innerHTML = `<span style="font-size:12px; color:var(--muted);">Belum ada kode voucher.</span>`;
+        return;
+      }
+      box.innerHTML = entries.map(([code, qty]) => `
+        <span class="voucher-tag">
+          ${code} (+${qty})
+          <button onclick="deleteVoucher('${code}')" title="Hapus">✕</button>
+        </span>
+      `).join("");
+    }
+
+    function addVoucherCode() {
+      const code = document.getElementById("newVoucherCode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const qty = parseInt(document.getElementById("newVoucherCredits").value, 10) || 100;
+      if (!code) {
+        alert("Isi nama kode voucher dulu.");
+        return;
+      }
+      const cfg = getAppConfig();
+      cfg.vouchers[code] = qty;
+      saveAppConfig(cfg);
+      document.getElementById("newVoucherCode").value = "";
+      renderVoucherList();
+    }
+
+    function deleteVoucher(code) {
+      const cfg = getAppConfig();
+      delete cfg.vouchers[code];
+      saveAppConfig(cfg);
+      renderVoucherList();
+    }
+
+    function changeAdminPin() {
+      const newPin = document.getElementById("newPinInput").value.trim();
+      if (!newPin) return;
+      const cfg = getAppConfig();
+      cfg.pin = newPin;
+      saveAppConfig(cfg);
+      document.getElementById("newPinInput").value = "";
+      alert("PIN Admin berhasil diperbarui!");
+    }
+
+    function uploadQrisImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const cfg = getAppConfig();
+        cfg.qris = e.target.result;
+        cfg.customQrisOverride = true;
+        saveAppConfig(cfg);
+        renderQrisDisplay();
+        alert("Gambar QRIS diperbarui! Klik 'Unduh File HTML Permanen' jika ingin menyimpan ke index.html.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportHtmlWithData() {
+      const cfg = getAppConfig();
+      const serialized = JSON.stringify(cfg, null, 2);
+      const htmlSource = document.documentElement.outerHTML.replace(
+        /const EMBEDDED_CONFIG = \{[\s\S]*?\n    \};/,
+        () => `const EMBEDDED_CONFIG = ${serialized};`
+      );
+      const blob = new Blob(["<!DOCTYPE html>\n" + htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildInstructionPromptForAI() {
+      const topic = document.getElementById("promptInput").value.trim() || "Kucing lucu naik roket ke bulan dikelilingi bintang";
+      const levelDesc = complexityLevel === "easy"
+        ? "PAUD / TK (bentuk besar, lucu, garis sangat tebal, sedikit bagian agar mudah diwarnai)"
+        : "Anak SD (lebih detail dan ekspresif, tapi setiap bidang tetap tertutup rapat)";
+
+      return `Buatkan ilustrasi sketsa halaman mewarnai anak dalam format JSON murni (HANYA JSON valid tanpa penjelasan tambahan) untuk topik: "${topic}" (tingkat: ${levelDesc}).
+
+Aturan wajib koordinat gambar:
+- Ukuran kanvas: width 800, height 600 (area gambar aman di x: 80..720, y: 60..540).
+- Gunakan elemen SVG path ("d") dengan bentuk TERTUTUP ("Z") yang rapi, proporsional, lucu, dan tidak bertumpuk berantakan agar bisa diwarnai dengan alat ember cat (flood fill).
+- Buat minimal 8 sampai 18 bagian terpisah (misal: kepala, telinga, mata, badan, aksesoris, awan/bintang/latar).
+
+Balas HANYA dengan struktur JSON persis seperti ini:
+{
+  "title": "${topic}",
+  "width": 800,
+  "height": 600,
+  "strokeWidth": ${complexityLevel === "easy" ? 7 : 5},
+  "shapes": [
+    { "name": "badan", "d": "M 320 260 C 320 200, 480 200, 480 260 L 480 420 L 320 420 Z", "fill": false }
+  ]
+}`;
+    }
+
+    function refreshJsonPrompt() {
+      document.getElementById("instructionPromptOutput").value = buildInstructionPromptForAI();
+    }
+
+    function handleEngineChange() {
+      const mode = document.getElementById("aiEngineSelect").value;
+      const wfBox = document.getElementById("jsonWorkflowBox");
+      if (mode === "json_bridge") {
+        wfBox.classList.add("show");
+        refreshJsonPrompt();
+      } else {
+        wfBox.classList.remove("show");
+      }
+      updateCooldownUI();
+    }
+
+    function copyInstructionPrompt() {
+      const ta = document.getElementById("instructionPromptOutput");
+      ta.select();
+      navigator.clipboard?.writeText(ta.value).catch(() => {});
+      alert("Prompt instruksi disalin! Sekarang tempel ke Gemini atau ChatGPT, lalu salin kode JSON balasannya ke kotak sebelah kanan.");
+    }
+
+    async function pasteJsonFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById("jsonInputArea").value = text;
+        }
+      } catch (_) {
+        document.getElementById("jsonInputArea").focus();
+        alert("Silakan tekan Ctrl+V (atau Tempel) di kotak teks tersebut.");
+      }
+    }
+
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = str;
+      return txt.value;
+    }
+
+    function extractJsonPayload(rawText) {
+      let cleaned = decodeHtmlEntities(rawText || "").trim();
+
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch) cleaned = fenceMatch[1].trim();
+
+      const firstBrace = cleaned.indexOf("{");
+      const lastBrace = cleaned.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      }
+
+      cleaned = cleaned
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        .replace(/\\\s*\r?\n/g, "\n")
+        .replace(/,(\s*[}\]])/g, "$1");
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const unescaped = cleaned.replace(/\\([\\{}\[\]:,"])/g, "$1").replace(/,(\s*[}\]])/g, "$1");
+        return JSON.parse(unescaped);
+      }
+    }
+
+    function renderFromJsonInput() {
+      const credits = getCredits();
+      if (credits <= 0) {
+        openTopupModal();
+        return;
+      }
+
+      const raw = document.getElementById("jsonInputArea").value.trim();
+      if (!raw) {
+        alert("Tempelkan kode JSON dari Gemini atau ChatGPT terlebih dahulu di kotak sebelah kanan!");
+        return;
+      }
+
+      let spec;
+      try {
+        spec = extractJsonPayload(raw);
+      } catch (err) {
+        alert("Format JSON belum valid. Pastikan menyalin seluruh blok { ... } dari Gemini atau ChatGPT.");
+        return;
+      }
+
+      const shapes = Array.isArray(spec.shapes) ? spec.shapes : (Array.isArray(spec.paths) ? spec.paths : []);
+      if (!shapes.length) {
+        alert("JSON tidak berisi data gambar ('shapes'). Coba minta Gemini/ChatGPT membuat ulang JSON dengan daftar 'shapes'.");
+        return;
+      }
+
+      const srcW = Number(spec.width) || 800;
+      const srcH = Number(spec.height) || 600;
+      const scaleX = lineCanvas.width / srcW;
+      const scaleY = lineCanvas.height / srcH;
+      const strokeW = Math.max(3, Math.min(12, Number(spec.strokeWidth) || (complexityLevel === "easy" ? 7 : 5)));
+
+      cCtx.fillStyle = "#FFFFFF";
+      cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+
+      lCtx.save();
+      lCtx.fillStyle = "#FFFFFF";
+      lCtx.fillRect(0, 0, lineCanvas.width, lineCanvas.height);
+      lCtx.scale(scaleX, scaleY);
+      lCtx.strokeStyle = "#000000";
+      lCtx.fillStyle = "#000000";
+      lCtx.lineWidth = strokeW;
+      lCtx.lineCap = "round";
+      lCtx.lineJoin = "round";
+
+      let drawnCount = 0;
+      shapes.forEach(item => {
+        if (typeof item === "string") {
+          const p = new Path2D(item);
+          lCtx.stroke(p);
+          drawnCount++;
+          return;
+        }
+        if (item.d) {
+          const p = new Path2D(item.d);
+          if (item.fill === true || item.fill === "#000000" || item.fill === "black") {
+            lCtx.fill(p);
+          }
+          lCtx.stroke(p);
+          drawnCount++;
+        } else if (item.type === "circle" && item.cx != null && item.cy != null && item.r != null) {
+          lCtx.beginPath();
+          lCtx.arc(Number(item.cx), Number(item.cy), Number(item.r), 0, Math.PI * 2);
+          if (item.fill === true) lCtx.fill();
+          lCtx.stroke();
+          drawnCount++;
+        } else if (item.type === "ellipse" && item.cx != null && item.cy != null) {
+          lCtx.beginPath();
+          lCtx.ellipse(Number(item.cx), Number(item.cy), Number(item.rx || 40), Number(item.ry || 25), Number(item.rotation || 0), 0, Math.PI * 2);
+          if (item.fill === true) lCtx.fill();
+          lCtx.stroke();
+          drawnCount++;
+        } else if (item.type === "rect" && item.x != null && item.y != null) {
+          if (item.fill === true) lCtx.fillRect(Number(item.x), Number(item.y), Number(item.width || 50), Number(item.height || 50));
+          lCtx.strokeRect(Number(item.x), Number(item.y), Number(item.width || 50), Number(item.height || 50));
+          drawnCount++;
+        }
+      });
+
+      lCtx.restore();
+
+      if (!drawnCount) {
+        alert("Tidak ada garis yang bisa digambar dari JSON tersebut.");
+        return;
+      }
+
+      undoStack = [];
+      document.getElementById("undoCount").textContent = "0";
+      setCredits(credits - 1);
+      const titleText = spec.title || document.getElementById("promptInput").value.trim() || "Gambar AI JSON";
+      document.getElementById("artTitle").textContent = "🎨 " + titleText;
+      launchConfetti();
+    }
+
+    const colorCanvas = document.getElementById("colorLayer");
+    const lineCanvas = document.getElementById("lineLayer");
+    const cCtx = colorCanvas.getContext("2d", { willReadFrequently: true });
+    const lCtx = lineCanvas.getContext("2d", { willReadFrequently: true });
+
+    let currentTool = "fill";
+    let currentColor = "#FF4D6D";
+    let brushSize = 14;
+    let isDrawing = false;
+    let lastPos = null;
+    let undoStack = [];
+    let complexityLevel = "easy";
+
+    const PALETTE = [
+      "#FF4D6D", "#FF758F", "#FF9E00", "#FFD60A", "#80ED99", "#38B000", "#00BBF9",
+      "#3A86FF", "#8338EC", "#FF006E", "#FB5607", "#F72585", "#4CC9F0", "#06D6A0",
+      "#FFD166", "#EF476F", "#118AB2", "#8D5B4C", "#C68B59", "#F4A261", "#E9C46A",
+      "#A8DADC", "#CDB4DB", "#FFC8DD", "#BDE0FE", "#94A3B8", "#334155", "#FFFFFF"
+    ];
+
+    function initPalette() {
+      const grid = document.getElementById("paletteGrid");
+      PALETTE.forEach((hex, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "swatch" + (idx === 0 ? " active" : "");
+        btn.style.background = hex;
+        btn.onclick = () => {
+          document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+          btn.classList.add("active");
+          currentColor = hex;
+          if (currentTool === "eraser") selectTool("fill");
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectTool(tool) {
+      currentTool = tool;
+      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+      const map = { fill: ["toolFill", "🪣 Mode: Ember Cat"], brush: ["toolBrush", "🖍️ Mode: Kuas Spidol"], eraser: ["toolEraser", "🧽 Mode: Penghapus"] };
+      document.getElementById(map[tool][0]).classList.add("active");
+      document.getElementById("toolStatus").textContent = map[tool][1];
+    }
+
+    function setBrushSize(size, el) {
+      brushSize = size;
+      document.querySelectorAll(".size-dot").forEach(d => d.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function setLevel(lvl) {
+      complexityLevel = lvl;
+      document.getElementById("lvlEasy").classList.toggle("active", lvl === "easy");
+      document.getElementById("lvlDetail").classList.toggle("active", lvl === "detail");
+      refreshJsonPrompt();
+    }
+
+    function useIdea(text) {
+      document.getElementById("promptInput").value = text;
+      refreshJsonPrompt();
+    }
+
+    function saveUndoState() {
+      if (undoStack.length >= 15) undoStack.shift();
+      undoStack.push(cCtx.getImageData(0, 0, colorCanvas.width, colorCanvas.height));
+      document.getElementById("undoCount").textContent = undoStack.length;
+    }
+
+    function undoColor() {
+      if (!undoStack.length) return;
+      cCtx.putImageData(undoStack.pop(), 0, 0);
+      document.getElementById("undoCount").textContent = undoStack.length;
+    }
+
+    function clearColors() {
+      saveUndoState();
+      cCtx.fillStyle = "#FFFFFF";
+      cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+    }
+
+    function getCanvasCoords(e) {
+      const rect = colorCanvas.getBoundingClientRect();
+      const touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
+      return {
+        x: Math.floor((clientX - rect.left) * (colorCanvas.width / rect.width)),
+        y: Math.floor((clientY - rect.top) * (colorCanvas.height / rect.height)),
+        screenX: clientX,
+        screenY: clientY
+      };
+    }
+
+    function spawnSparkle(x, y) {
+      const icons = ["✨", "⭐", "🎨", "💖"];
+      const el = document.createElement("div");
+      el.className = "sparkle";
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    function floodFill(startX, startY, hexColor) {
+      const w = colorCanvas.width, h = colorCanvas.height;
+      if (startX < 0 || startY < 0 || startX >= w || startY >= h) return;
+
+      const lineData = lCtx.getImageData(0, 0, w, h).data;
+      const colorImg = cCtx.getImageData(0, 0, w, h);
+      const data = colorImg.data;
+
+      const startIdx = (startY * w + startX) * 4;
+      if (lineData[startIdx] < 90 && lineData[startIdx + 1] < 90 && lineData[startIdx + 2] < 90) return;
+
+      const rTarget = data[startIdx], gTarget = data[startIdx + 1], bTarget = data[startIdx + 2];
+      const rFill = parseInt(hexColor.slice(1, 3), 16);
+      const gFill = parseInt(hexColor.slice(3, 5), 16);
+      const bFill = parseInt(hexColor.slice(5, 7), 16);
+      if (rTarget === rFill && gTarget === gFill && bTarget === bFill) return;
+
+      saveUndoState();
+      const visited = new Uint8Array(w * h);
+      const stack = [startX, startY];
+
+      while (stack.length > 0) {
+        const y = stack.pop(), x = stack.pop();
+        const pos = y * w + x;
+        if (visited[pos]) continue;
+        visited[pos] = 1;
+
+        const idx = pos * 4;
+        if (lineData[idx] < 110 && lineData[idx + 1] < 110 && lineData[idx + 2] < 110) continue;
+
+        if (
+          Math.abs(data[idx] - rTarget) <= 35 &&
+          Math.abs(data[idx + 1] - gTarget) <= 35 &&
+          Math.abs(data[idx + 2] - bTarget) <= 35
+        ) {
+          data[idx] = rFill; data[idx + 1] = gFill; data[idx + 2] = bFill; data[idx + 3] = 255;
+          if (x > 0) stack.push(x - 1, y);
+          if (x < w - 1) stack.push(x + 1, y);
+          if (y > 0) stack.push(x, y - 1);
+          if (y < h - 1) stack.push(x, y + 1);
+        }
+      }
+      cCtx.putImageData(colorImg, 0, 0);
+    }
+
+    function handleStart(e) {
+      e.preventDefault();
+      const pos = getCanvasCoords(e);
+      if (currentTool === "fill") {
+        floodFill(pos.x, pos.y, currentColor);
+        spawnSparkle(pos.screenX, pos.screenY);
+        return;
+      }
+      saveUndoState();
+      isDrawing = true;
+      lastPos = pos;
+      drawStroke(pos, pos);
+    }
+
+    function handleMove(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasCoords(e);
+      drawStroke(lastPos, pos);
+      lastPos = pos;
+    }
+
+    function handleEnd() { isDrawing = false; lastPos = null; }
+
+    function drawStroke(p1, p2) {
+      cCtx.save();
+      cCtx.lineCap = "round"; cCtx.lineJoin = "round"; cCtx.lineWidth = brushSize;
+      cCtx.strokeStyle = currentTool === "eraser" ? "#FFFFFF" : currentColor;
+      cCtx.beginPath(); cCtx.moveTo(p1.x, p1.y); cCtx.lineTo(p2.x, p2.y); cCtx.stroke();
+      cCtx.restore();
+    }
+
+    colorCanvas.addEventListener("mousedown", handleStart);
+    colorCanvas.addEventListener("mousemove", handleMove);
+    window.addEventListener("mouseup", handleEnd);
+    colorCanvas.addEventListener("touchstart", handleStart, { passive: false });
+    colorCanvas.addEventListener("touchmove", handleMove, { passive: false });
+    window.addEventListener("touchend", handleEnd);
+
+    function looksLikeBusyBanner(imgData, width, height) {
+      const d = imgData.data;
+      let transitions = 0;
+      let darkCount = 0;
+      const total = width * height;
+
+      for (let y = 0; y < height; y += 2) {
+        let prevDark = false;
+        for (let x = 0; x < width; x++) {
+          const idx = (y * width + x) * 4;
+          const isDark = d[idx] < 140;
+          if (isDark) darkCount++;
+          if (x > 0 && isDark !== prevDark) transitions++;
+          prevDark = isDark;
+        }
+      }
+      return (darkCount / total) > 0.24 && (transitions / (total / 2)) > 0.085;
+    }
+
+    async function generateAIImage() {
+      const mode = document.getElementById("aiEngineSelect").value;
+      if (mode === "json_bridge") {
+        document.getElementById("jsonWorkflowBox").classList.add("show");
+        refreshJsonPrompt();
+        copyInstructionPrompt();
+        return;
+      }
+
+      const credits = getCredits();
+      if (credits <= 0) {
+        openTopupModal();
+        return;
+      }
+
+      const promptText = document.getElementById("promptInput").value.trim();
+      if (!promptText) {
+        alert("Ketik ide gambar terlebih dahulu ya!");
+        return;
+      }
+
+      const btn = document.getElementById("btnGenerate");
+      const loader = document.getElementById("aiLoader");
+      btn.disabled = true;
+      loader.classList.add("show");
+
+      const styleNote = complexityLevel === "easy"
+        ? "very simple thick black outlines for toddlers, large empty white spaces, cute kawaii cartoon"
+        : "clean bold black line art coloring book page for kids, clear closed shapes, white background";
+
+      const fullPrompt = `kids coloring book page, ${promptText}, ${styleNote}, pure black and white line art only, no shading, no gray, no color, white background`;
+
+      try {
+        const geminiKey = (getStore("ka_gemini_key") || "").trim();
+
+        if (mode === "gemini_api" && geminiKey) {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(geminiKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: fullPrompt }] }]
+              })
+            }
+          );
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error?.message || "Gemini API error");
+          const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (!part) throw new Error("Tidak ada gambar dari Gemini API");
+          const imgSrc = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+          await loadLineArtToCanvas(imgSrc, true);
+        } else {
+          const seed = Math.floor(Math.random() * 999999);
+          const imgSrc = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=800&height=600&seed=${seed}&nologo=true`;
+          await loadLineArtToCanvas(imgSrc, false);
+        }
+
+        setCredits(credits - 1);
+        document.getElementById("artTitle").textContent = "🎨 " + promptText;
+        launchConfetti();
+        startCooldown(FREE_COOLDOWN_SECONDS);
+      } catch (err) {
+        if (err && err.message === "RATE_LIMIT_IMAGE") {
+          startCooldown(FREE_COOLDOWN_SECONDS);
+          alert("Server AI gratis sedang penuh. Kredit Anda TIDAK terpotong. Gunakan mode 1 (Bantuan ChatGPT / Gemini JSON) agar langsung jadi!");
+        } else {
+          alert(`Gagal membuat gambar AI: ${err?.message || "Koneksi AI sibuk"}. Kredit Anda tidak terpotong.`);
+        }
+      } finally {
+        loader.classList.remove("show");
+        updateCooldownUI();
+      }
+    }
+
+    function loadLineArtToCanvas(src, allowAnyAspect) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          if (!img.naturalWidth || (!allowAnyAspect && Math.abs((img.naturalWidth / img.naturalHeight) - 2.0) < 0.05)) {
+            reject(new Error("RATE_LIMIT_IMAGE"));
+            return;
+          }
+
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = lineCanvas.width;
+          tempCanvas.height = lineCanvas.height;
+          const tCtx = tempCanvas.getContext("2d");
+          tCtx.fillStyle = "#FFFFFF";
+          tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+
+          const scale = Math.min(tempCanvas.width / img.naturalWidth, tempCanvas.height / img.naturalHeight);
+          const drawW = img.naturalWidth * scale;
+          const drawH = img.naturalHeight * scale;
+          tCtx.drawImage(img, (tempCanvas.width - drawW) / 2, (tempCanvas.height - drawH) / 2, drawW, drawH);
+
+          const imgData = tCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+          const d = imgData.data;
+          let blackPixels = 0;
+
+          for (let i = 0; i < d.length; i += 4) {
+            const avg = (d[i] + d[i + 1] + d[i + 2]) / 3;
+            const v = avg < 175 ? 0 : 255;
+            if (v === 0) blackPixels++;
+            d[i] = d[i + 1] = d[i + 2] = v;
+            d[i + 3] = 255;
+          }
+
+          if (!allowAnyAspect) {
+            const blackRatio = blackPixels / (tempCanvas.width * tempCanvas.height);
+            if (blackRatio > 0.38 || looksLikeBusyBanner(imgData, tempCanvas.width, tempCanvas.height)) {
+              reject(new Error("RATE_LIMIT_IMAGE"));
+              return;
+            }
+          }
+
+          cCtx.fillStyle = "#FFFFFF";
+          cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+          lCtx.putImageData(imgData, 0, 0);
+          undoStack = [];
+          document.getElementById("undoCount").textContent = "0";
+          resolve();
+        };
+        img.onerror = () => reject(new Error("LOAD_FAILED"));
+        img.src = src;
+      });
+    }
+
+    function loadBuiltInTemplate(type) {
+      cCtx.fillStyle = "#FFFFFF";
+      cCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+      lCtx.fillStyle = "#FFFFFF";
+      lCtx.fillRect(0, 0, lineCanvas.width, lineCanvas.height);
+
+      lCtx.strokeStyle = "#000000";
+      lCtx.fillStyle = "#000000";
+      lCtx.lineWidth = 7;
+      lCtx.lineCap = "round";
+      lCtx.lineJoin = "round";
+
+      if (type === "rocket") {
+        document.getElementById("artTitle").textContent = "🚀 Roket Luar Angkasa Ceria";
+        lCtx.beginPath();
+        lCtx.moveTo(400, 90);
+        lCtx.quadraticCurveTo(490, 220, 460, 410);
+        lCtx.lineTo(340, 410);
+        lCtx.quadraticCurveTo(310, 220, 400, 90);
+        lCtx.stroke();
+        lCtx.beginPath(); lCtx.arc(400, 250, 42, 0, Math.PI * 2); lCtx.stroke();
+        lCtx.beginPath();
+        lCtx.moveTo(342, 330); lCtx.lineTo(280, 420); lCtx.lineTo(340, 400);
+        lCtx.moveTo(458, 330); lCtx.lineTo(520, 420); lCtx.lineTo(460, 400);
+        lCtx.stroke();
+        lCtx.beginPath(); lCtx.moveTo(360, 410); lCtx.quadraticCurveTo(400, 520, 440, 410); lCtx.stroke();
+        lCtx.beginPath(); lCtx.arc(170, 170, 45, 0, Math.PI * 2); lCtx.stroke();
+        lCtx.beginPath(); lCtx.ellipse(170, 170, 80, 20, -0.3, 0, Math.PI * 2); lCtx.stroke();
+        drawStar(lCtx, 630, 170, 5, 42, 18);
+        drawStar(lCtx, 660, 360, 5, 30, 13);
+      } else {
+        document.getElementById("artTitle").textContent = "🦕 Dinosaurus Lucu Ceria";
+        lCtx.beginPath(); lCtx.arc(440, 190, 65, 0, Math.PI * 2); lCtx.stroke();
+        lCtx.beginPath(); lCtx.arc(460, 175, 10, 0, Math.PI * 2); lCtx.fill();
+        lCtx.beginPath(); lCtx.ellipse(350, 360, 120, 85, 0, 0, Math.PI * 2); lCtx.stroke();
+        lCtx.strokeRect(275, 425, 42, 75);
+        lCtx.strokeRect(385, 425, 42, 75);
+      }
+      undoStack = [];
+      document.getElementById("undoCount").textContent = "0";
+    }
+
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+      let rot = Math.PI / 2 * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    function getMergedCanvas() {
+      const temp = document.createElement("canvas");
+      temp.width = colorCanvas.width;
+      temp.height = colorCanvas.height;
+      const tCtx = temp.getContext("2d");
+      tCtx.fillStyle = "#FFFFFF";
+      tCtx.fillRect(0, 0, temp.width, temp.height);
+      tCtx.drawImage(colorCanvas, 0, 0);
+      tCtx.globalCompositeOperation = "multiply";
+      tCtx.drawImage(lineCanvas, 0, 0);
+      return temp;
+    }
+
+    function downloadPNG() {
+      const link = document.createElement("a");
+      link.download = "KrayonAjaib-Gambar.png";
+      link.href = getMergedCanvas().toDataURL("image/png");
+      link.click();
+    }
+
+    function downloadPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Pustaka PDF sedang dimuat, coba sebentar lagi.");
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const imgData = getMergedCanvas().toDataURL("image/jpeg", 0.95);
+
+      doc.setDrawColor(37, 99, 235);
+      doc.setLineWidth(1);
+      doc.rect(10, 10, 277, 190);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("Buku Mewarnai KrayonAjaib AI", 16, 20);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.text("Nama: ___________________________    Kelas / Tanggal: ___________________", 16, 28);
+      doc.addImage(imgData, "JPEG", 24, 33, 248, 160);
+      doc.save("Buku-Mewarnai-A4.pdf");
+      launchConfetti();
+    }
+
+    function celebrateArtwork() { launchConfetti(); }
+
+    function launchConfetti() {
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          spawnSparkle(Math.random() * window.innerWidth, Math.random() * (window.innerHeight * 0.7));
+        }, i * 35);
+      }
+    }
+
+    initPalette();
+    loadBuiltInTemplate("rocket");
+    updateBuyerCalculation();
+    handleEngineChange();
+  </script>
 </body>
 </html>
