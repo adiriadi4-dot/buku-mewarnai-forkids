@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Belajar Bergambar & Lembar Kerja AI</title>
+  <title>Studio Mewarnai & Lembar Kerja Anak — 100% Gratis & Instan</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -34,7 +34,7 @@
     }
 
     .app-container {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -55,7 +55,6 @@
     .top-banner h1 {
       margin: 0 0 6px;
       font-size: 23px;
-      letter-spacing: -0.2px;
     }
 
     .top-banner p {
@@ -64,13 +63,13 @@
       opacity: 0.96;
     }
 
-    .ai-badge-header {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .free-badge {
+      background: #fef08a;
+      color: #854d0e;
       padding: 8px 14px;
       border-radius: 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .step-badge {
@@ -92,7 +91,6 @@
       padding: 20px 22px;
       margin-bottom: 18px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-      transition: all 0.25s ease;
     }
 
     .panel-title {
@@ -108,7 +106,7 @@
 
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 12px;
     }
 
@@ -116,7 +114,7 @@
       border: 2px solid #cbd5e1;
       background: #f8fafc;
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       text-align: left;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -157,49 +155,6 @@
 
     .hidden {
       display: none !important;
-    }
-
-    /* Mode Selector (Gratis vs API Key) */
-    .ai-mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      background: #f1f5f9;
-      border-radius: 12px;
-    }
-
-    .mode-pill {
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .mode-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .api-key-inline {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .api-key-inline input {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1.5px solid #93c5fd;
-      border-radius: 8px;
-      font-size: 13px;
     }
 
     .ai-prompt-box {
@@ -257,11 +212,12 @@
       border: 1px solid #bfdbfe;
       background: #eff6ff;
       color: var(--primary-dark);
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .theme-chip:hover {
@@ -271,9 +227,8 @@
 
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
     }
 
     .field label {
@@ -314,23 +269,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn:hover {
       transform: translateY(-1px);
     }
 
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
     .btn-ai {
       background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
     }
 
     .btn-pdf {
@@ -349,31 +298,22 @@
       color: #111827;
     }
 
-    .ai-status {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      background: #eff6ff;
-      color: var(--primary-dark);
-      border-left: 4px solid var(--primary);
-    }
-
-    /* Lembar Kerja Cetak / PDF */
+    /* LEMBAR KERJA A4 (1 LEMBAR = 1 GAMBAR BESAR UNTUK MEWARNAI) */
     .worksheet {
       background: #ffffff;
-      border: 2.5px solid #1e293b;
-      border-radius: 16px;
+      border: 3px solid #111827;
+      border-radius: 14px;
       padding: 24px;
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      max-width: 794px;
+      margin: 0 auto;
     }
 
     .ws-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 2.5px dashed #94a3b8;
+      border-bottom: 2.5px dashed #64748b;
       padding-bottom: 12px;
       margin-bottom: 18px;
       gap: 16px;
@@ -398,6 +338,38 @@
       white-space: nowrap;
     }
 
+    /* Kanvas Besar 1 Gambar per Lembar */
+    .single-coloring-sheet {
+      border: 3px solid #111827;
+      border-radius: 14px;
+      padding: 14px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .single-coloring-sheet svg {
+      width: 100%;
+      height: auto;
+      max-height: 640px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .scene-caption-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #cbd5e1;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Grid Tugas Lainnya (Menulis, Membaca, Berhitung) */
     .grid-items {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -456,7 +428,6 @@
       font-weight: 800;
       text-align: center;
       margin-top: 8px;
-      letter-spacing: 0.6px;
     }
 
     .answer-line {
@@ -479,60 +450,6 @@
       color: #16a34a;
     }
 
-    .coloring-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .coloring-grid.single-col {
-      grid-template-columns: 1fr;
-    }
-
-    .coloring-card {
-      border: 2px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      background: #ffffff;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .coloring-img-wrap {
-      position: relative;
-      width: 100%;
-      min-height: 225px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .coloring-img-wrap img {
-      width: 100%;
-      max-height: 310px;
-      object-fit: contain;
-      display: block;
-      filter: contrast(130%) grayscale(100%);
-    }
-
-    .img-loader {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-      padding: 20px;
-    }
-
-    .coloring-caption {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #334155;
-      font-weight: 600;
-    }
-
     .tracing-row {
       border: 2px solid #cbd5e1;
       border-radius: 12px;
@@ -542,8 +459,6 @@
       align-items: center;
       gap: 14px;
       background: #ffffff;
-      page-break-inside: avoid;
-      break-inside: avoid;
     }
 
     .tracing-sample {
@@ -576,8 +491,6 @@
       border-radius: 12px;
       padding: 14px;
       text-align: center;
-      page-break-inside: avoid;
-      break-inside: avoid;
     }
 
     .read-emoji {
@@ -610,7 +523,7 @@
     }
 
     .ws-footer {
-      margin-top: 18px;
+      margin-top: 16px;
       padding-top: 10px;
       border-top: 1px dashed #cbd5e1;
       display: flex;
@@ -620,9 +533,8 @@
       color: var(--muted);
     }
 
-    @media (max-width: 780px) {
-      .grid-items,
-      .coloring-grid {
+    @media (max-width: 720px) {
+      .grid-items {
         grid-template-columns: 1fr;
       }
       .ws-top {
@@ -643,9 +555,10 @@
         display: none !important;
       }
       .worksheet {
-        border: 1.5px solid #000000;
+        border: 2px solid #000000;
         box-shadow: none;
         padding: 12px;
+        max-width: 100%;
       }
     }
   </style>
@@ -654,25 +567,25 @@
   <div class="app-container">
     <div class="top-banner">
       <div>
-        <h1>🌈 Studio Belajar Bergambar & Lembar Kerja AI</h1>
-        <p>Pilih aktivitas, tulis perintah bebas (misal: "gajah mandi di sungai"), biarkan AI membuat gambar & tugas berbeda setiap kali dibuat, lalu download PDF.</p>
+        <h1>🌈 Studio Mewarnai & Lembar Kerja Anak</h1>
+        <p>100% Gratis & Instan! Pilih aktivitas, tulis perintah bebas (misal: "gajah mandi di sungai"), langsung muncul 1 lembar 1 gambar besar hitam-putih siap cetak & download PDF.</p>
       </div>
-      <div class="ai-badge-header">⚡ Dual Mode AI (Gratis & Gemini API)</div>
+      <div class="free-badge">⚡ 100% GRATIS • TANPA API KEY</div>
     </div>
 
-    <!-- LANGKAH 1: PILIH APA YANG INGIN DIBUAT -->
+    <!-- LANGKAH 1: PILIH AKTIVITAS -->
     <div class="panel" id="step1Panel">
       <div class="panel-title">
         <span class="step-badge">Langkah 1</span>
         <span>Pilih apa yang ingin Anda buat:</span>
       </div>
 
-      <div class="category-grid" id="categoryGrid">
+      <div class="category-grid">
         <button class="cat-card" data-mode="coloring">
           <span class="cat-icon">🎨</span>
           <span class="cat-info">
-            <strong>Gambar Mewarnai AI</strong>
-            <span>Gambar garis sesuai perintah bebas Anda</span>
+            <strong>Gambar Mewarnai (1 Lembar 1 Gambar)</strong>
+            <span>Garis hitam-putih besar sesuai perintah</span>
           </span>
         </button>
 
@@ -680,7 +593,7 @@
           <span class="cat-icon">✍️</span>
           <span class="cat-info">
             <strong>Latihan Menulis</strong>
-            <span>Tebalkan kata & huruf sesuai perintah</span>
+            <span>Tebalkan kata & huruf sesuai tema</span>
           </span>
         </button>
 
@@ -688,7 +601,7 @@
           <span class="cat-icon">📖</span>
           <span class="cat-info">
             <strong>Latihan Membaca</strong>
-            <span>Eja suku kata & kosakata sesuai tema</span>
+            <span>Eja suku kata & kosakata bergambar</span>
           </span>
         </button>
 
@@ -734,38 +647,33 @@
       </div>
     </div>
 
-    <!-- LANGKAH 2: PERINTAH PENGGUNA & MESIN AI -->
+    <!-- LANGKAH 2: PERINTAH BEBAS -->
     <div class="panel hidden" id="step2Panel">
       <div class="panel-title">
         <span class="step-badge">Langkah 2</span>
-        <span id="selectedModeTitle">🤖 Perintah Anda untuk AI</span>
-      </div>
-
-      <!-- Pilihan Mode AI seperti aplikasi pembuat soal kemarin -->
-      <div class="ai-mode-bar">
-        <button type="button" class="mode-pill active" id="pillFreeMode">🆓 Mode AI Gratis (Tanpa API Key)</button>
-        <button type="button" class="mode-pill" id="pillApiMode">🔑 Mode Gemini API Key</button>
-        <div class="api-key-inline hidden" id="apiKeyBox">
-          <input type="password" id="geminiApiKey" placeholder="Tempel Gemini API Key Anda (AIzaSy...)..." />
-        </div>
+        <span id="selectedModeTitle">🤖 Tulis Perintah Gambar / Tugas</span>
       </div>
 
       <div class="ai-prompt-box">
-        <label for="aiPromptInput">Tulis perintah bebas sesuai keinginan Anda:</label>
+        <label for="aiPromptInput">Apa yang ingin digambar atau dibuatkan tugasnya?</label>
         <div class="ai-prompt-row">
           <input
             type="text"
             id="aiPromptInput"
-            placeholder="Contoh: gajah mandi di sungai, kucing naik sepeda, dinosaurus makan apel..."
+            placeholder="Ketik bebas: gajah mandi di sungai, kucing main bola di taman, roket di bulan..."
           />
-          <button class="btn btn-ai" id="btnAiGenerate">✨ Buat Lembar dengan AI</button>
+          <button class="btn btn-ai" id="btnGenerate">✨ Buat Gambar & Lembar Sekarang</button>
         </div>
         <div class="theme-chips">
-          <span class="chip-label">Contoh perintah:</span>
+          <span class="chip-label">Klik ide cepat:</span>
           <button type="button" class="theme-chip" data-prompt="Gajah mandi di sungai">🐘 Gajah mandi di sungai</button>
-          <button type="button" class="theme-chip" data-prompt="Kucing bermain bola di taman">🐱 Kucing main bola di taman</button>
-          <button type="button" class="theme-chip" data-prompt="Dinosaurus makan buah apel">🦕 Dinosaurus makan apel</button>
-          <button type="button" class="theme-chip" data-prompt="Anak menanam bunga di kebun">🌻 Anak menanam bunga</button>
+          <button type="button" class="theme-chip" data-prompt="Kucing bermain bola di taman bunga">🐱 Kucing di taman bunga</button>
+          <button type="button" class="theme-chip" data-prompt="Dinosaurus berjalan di gunung">🦕 Dinosaurus di gunung</button>
+          <button type="button" class="theme-chip" data-prompt="Roket terbang ke bulan dan bintang">🚀 Roket di luar angkasa</button>
+          <button type="button" class="theme-chip" data-prompt="Ikan dan kura-kura berenang di laut">🐠 Ikan & kura-kura di laut</button>
+          <button type="button" class="theme-chip" data-prompt="Mobil melaju dekat rumah dan pohon">🚗 Mobil & rumah ceria</button>
+          <button type="button" class="theme-chip" data-prompt="Singa dan jerapah di padang rumput">🦁 Singa & jerapah</button>
+          <button type="button" class="theme-chip" data-prompt="Kelinci dan kupu-kupu di kebun">🐰 Kelinci & kupu-kupu</button>
         </div>
       </div>
 
@@ -774,16 +682,16 @@
           <label for="studentName">Nama Anak / Siswa</label>
           <input type="text" id="studentName" placeholder="Contoh: Aisyah / Budi" />
         </div>
-        <div class="field">
-          <label for="itemCount">Jumlah Gambar / Tugas</label>
+        <div class="field" id="countFieldWrap">
+          <label for="itemCount">Jumlah Soal (Untuk Tugas)</label>
           <select id="itemCount">
-            <option value="2">2 Gambar Besar</option>
-            <option value="4" selected>4 Gambar / Tugas</option>
-            <option value="6">6 Gambar / Tugas</option>
+            <option value="4" selected>4 Soal</option>
+            <option value="6">6 Soal</option>
+            <option value="8">8 Soal</option>
           </select>
         </div>
-        <div class="field">
-          <label for="maxNumber">Tingkat Kesulitan</label>
+        <div class="field" id="levelFieldWrap">
+          <label for="maxNumber">Rentang Angka (Untuk Hitungan)</label>
           <select id="maxNumber">
             <option value="5">Mudah — Angka 1–5 (PAUD / TK)</option>
             <option value="10" selected>Sedang — Angka 1–10 (TK / Kelas 1)</option>
@@ -791,29 +699,28 @@
           </select>
         </div>
       </div>
-
-      <div class="ai-status hidden" id="aiStatusBox"></div>
     </div>
 
-    <!-- LANGKAH 3: HASIL LEMBARAN & DOWNLOAD PDF -->
+    <!-- LANGKAH 3: DOWNLOAD PDF & VARIASI BARU -->
     <div class="panel hidden" id="step3Toolbar">
       <div class="panel-title">
         <span class="step-badge">Langkah 3</span>
-        <span>Lembar Kerja Siap — Download File PDF atau Buat Variasi Baru</span>
+        <span>Lembar Kerja Siap (1 Lembar A4) — Download PDF atau Ubah Variasi</span>
       </div>
       <div class="action-row">
         <button class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF</button>
-        <button class="btn btn-ai" id="btnRegenerate">🔄 Buat Variasi Gambar & Tugas Baru</button>
-        <button class="btn btn-amber" id="btnToggleKey">👁️ Tampilkan Kunci</button>
+        <button class="btn btn-ai" id="btnRegenerate">🔄 Buat Variasi Gambar Baru</button>
+        <button class="btn btn-amber hidden" id="btnToggleKey">👁️ Tampilkan Kunci</button>
         <button class="btn btn-success" id="btnPrint">🖨️ Cetak Printer</button>
       </div>
     </div>
 
+    <!-- AREA LEMBAR KERJA A4 -->
     <div class="worksheet hidden" id="worksheet">
       <div class="ws-top">
         <div>
-          <h2 class="ws-title" id="wsTitle">🎨 Lembar Mewarnai AI</h2>
-          <p class="ws-sub" id="wsInstruction">Warnai gambar sesuai kreativitasmu!</p>
+          <h2 class="ws-title" id="wsTitle">🎨 Lembar Mewarnai Bergambar</h2>
+          <p class="ws-sub" id="wsInstruction">Warnai gambar di bawah ini dengan warna kesukaanmu!</p>
         </div>
         <div class="ws-student-box">
           <div><strong>Nama:</strong> <span id="displayName">______________________</span></div>
@@ -824,15 +731,15 @@
       <div id="wsContent"></div>
 
       <div class="ws-footer">
-        <span>Studio Belajar Bergambar AI</span>
-        <span>Kunci Jawaban: <strong id="keyStatusText">Tersembunyi</strong></span>
+        <span>Studio Belajar Bergambar Anak — Siap Cetak A4</span>
+        <span id="footerRightText">Selamat Mewarnai & Berkarya!</span>
       </div>
     </div>
   </div>
 
   <script>
     const MODE_LABELS = {
-      coloring: "🎨 Gambar Mewarnai AI",
+      coloring: "🎨 Gambar Mewarnai (1 Lembar 1 Gambar)",
       writing: "✍️ Latihan Menulis",
       reading: "📖 Latihan Membaca",
       counting: "🔢 Berhitung Benda",
@@ -842,79 +749,28 @@
       division: "➗ Pembagian Bergambar"
     };
 
-    const ID_TO_EN_DICT = {
-      "gajah": "cute elephant",
-      "mandi": "taking a bath splashing water",
-      "sungai": "in a river with rocks and water ripples",
-      "kucing": "cute cat",
-      "bermain": "playing",
-      "bola": "with a ball",
-      "taman": "in a garden with flowers",
-      "sepeda": "riding a bicycle",
-      "dinosaurus": "friendly baby dinosaur",
-      "makan": "eating",
-      "apel": "red apples",
-      "roket": "space rocket",
-      "terbang": "flying",
-      "bulan": "to the moon",
-      "bintang": "and stars",
-      "ikan": "happy fish",
-      "laut": "underwater in the ocean",
-      "kupu-kupu": "butterfly",
-      "bunga": "flowers",
-      "menanam": "planting",
-      "kebun": "in a garden",
-      "mobil": "cartoon car",
-      "rumah": "cozy house",
-      "pohon": "big tree",
-      "burung": "cute bird",
-      "kelinci": "cute rabbit",
-      "anak": "happy child",
-      "sekolah": "at school",
-      "hujan": "in the rain with umbrella",
-      "gunung": "near mountains",
-      "kereta": "train",
-      "kapal": "boat sailing on water",
-      "kura-kura": "cute turtle",
-      "singa": "friendly lion",
-      "jerapah": "cute giraffe",
-      "monyet": "playful monkey",
-      "pisang": "banana"
-    };
-
-    const SCENE_VARIATIONS = [
-      { label: "Adegan Ceria", enExtra: "wide angle full body view, smiling happily, clouds and nature background" },
-      { label: "Gaya Lucu Kartun", enExtra: "playful dynamic pose, splashing water droplets, cute scenery" },
-      { label: "Tampak Dekat", enExtra: "medium close-up view, big expressive eyes, cheerful atmosphere" },
-      { label: "Petualangan Seru", enExtra: "action pose, sun and trees in background, storybook style" },
-      { label: "Bersama Teman Kecil", enExtra: "accompanied by a tiny friendly bird or butterfly, joyful scene" },
-      { label: "Suasana Pagi Cerah", enExtra: "morning sunbeams, grass and pebbles around, clean composition" }
-    ];
-
     const KEYWORD_ITEMS = [
       { keys: ["gajah"], emoji: "🐘", name: "Gajah", syllables: ["GA", "JAH"], word: "GAJAH" },
-      { keys: ["sungai", "air", "mandi", "laut"], emoji: "💦", name: "Percikan Air", syllables: ["SU", "NGAI"], word: "SUNGAI" },
-      { keys: ["ikan"], emoji: "🐟", name: "Ikan", syllables: ["I", "KAN"], word: "IKAN" },
+      { keys: ["sungai", "air", "mandi"], emoji: "💦", name: "Percikan Air", syllables: ["SU", "NGAI"], word: "SUNGAI" },
+      { keys: ["ikan", "laut"], emoji: "🐟", name: "Ikan", syllables: ["I", "KAN"], word: "IKAN" },
       { keys: ["kucing"], emoji: "🐱", name: "Kucing", syllables: ["KU", "CING"], word: "KUCING" },
       { keys: ["bola"], emoji: "⚽", name: "Bola", syllables: ["BO", "LA"], word: "BOLA" },
       { keys: ["dinosaurus", "dino"], emoji: "🦕", name: "Dinosaurus", syllables: ["DI", "NO"], word: "DINO" },
       { keys: ["apel", "buah"], emoji: "🍎", name: "Apel", syllables: ["A", "PEL"], word: "APEL" },
-      { keys: ["pisang"], emoji: "🍌", name: "Pisang", syllables: ["PI", "SANG"], word: "PISANG" },
       { keys: ["roket", "angkasa"], emoji: "🚀", name: "Roket", syllables: ["RO", "KET"], word: "ROKET" },
       { keys: ["bulan"], emoji: "🌙", name: "Bulan", syllables: ["BU", "LAN"], word: "BULAN" },
       { keys: ["bintang"], emoji: "⭐", name: "Bintang", syllables: ["BIN", "TANG"], word: "BINTANG" },
       { keys: ["mobil"], emoji: "🚗", name: "Mobil", syllables: ["MO", "BIL"], word: "MOBIL" },
-      { keys: ["sepeda"], emoji: "🚲", name: "Sepeda", syllables: ["SE", "PE", "DA"], word: "SEPEDA" },
       { keys: ["bunga", "taman", "kebun"], emoji: "🌻", name: "Bunga", syllables: ["BU", "NGA"], word: "BUNGA" },
       { keys: ["pohon", "hutan"], emoji: "🌳", name: "Pohon", syllables: ["PO", "HON"], word: "POHON" },
       { keys: ["kupu"], emoji: "🦋", name: "Kupu-kupu", syllables: ["KU", "PU"], word: "KUPU-KUPU" },
       { keys: ["kelinci"], emoji: "🐰", name: "Kelinci", syllables: ["KE", "LIN", "CI"], word: "KELINCI" },
-      { keys: ["burung"], emoji: "🐦", name: "Burung", syllables: ["BU", "RUNG"], word: "BURUNG" },
-      { keys: ["kura"], emoji: "🐢", name: "Kura-kura", syllables: ["KU", "RA"], word: "KURA-KURA" }
+      { keys: ["kura"], emoji: "🐢", name: "Kura-kura", syllables: ["KU", "RA"], word: "KURA-KURA" },
+      { keys: ["singa"], emoji: "🦁", name: "Singa", syllables: ["SI", "NGA"], word: "SINGA" },
+      { keys: ["jerapah"], emoji: "🦒", name: "Jerapah", syllables: ["JE", "RA", "PAH"], word: "JERAPAH" }
     ];
 
     let currentMode = null;
-    let aiEngineMode = "free"; // "free" atau "api"
     let showKey = false;
     let currentGeneratedData = null;
 
@@ -929,35 +785,368 @@
       return copy;
     }
 
-    // Pembersih JSON Anti-Error (seperti yang digunakan pada SoalCraft / ModulPintar AI)
-    function safeParseAiJson(rawText) {
-      if (!rawText || typeof rawText !== "string") return null;
-      let cleaned = rawText
-        .replace(/```json/gi, "")
-        .replace(/```/g, "")
-        .trim();
+    // =========================================================================
+    // MESIN COMPOSER GAMBAR MEWARNAI HITAM-PUTIH (100% GRATIS, INSTAN, ANTI-GAGAL)
+    // Merakit Subjek Utama + Aksi + Latar + Dekorasi Acak sesuai Perintah Pengguna
+    // =========================================================================
 
-      const firstBrace = cleaned.indexOf("{");
-      const lastBrace = cleaned.lastIndexOf("}");
-      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    const SVG_BACKGROUNDS = {
+      sungai: (v) => `
+        <!-- Langit & Awan -->
+        <circle cx="${90 + (v % 3) * 45}" cy="75" r="34" fill="#ffffff"/>
+        <line x1="${90 + (v % 3) * 45}" y1="26" x2="${90 + (v % 3) * 45}" y2="35"/>
+        <line x1="${90 + (v % 3) * 45}" y1="115" x2="${90 + (v % 3) * 45}" y2="124"/>
+        <line x1="${42 + (v % 3) * 45}" y1="75" x2="${50 + (v % 3) * 45}" y2="75"/>
+        <line x1="${130 + (v % 3) * 45}" y1="75" x2="${138 + (v % 3) * 45}" y2="75"/>
+        <path d="M510 75 a24 24 0 0 1 46 -7 a26 26 0 0 1 36 24 a20 20 0 0 1 -6 34 h-72 a21 21 0 0 1 -4 -51z" fill="#ffffff"/>
+        <!-- Bukit & Semak Tepi Sungai -->
+        <path d="M10 340 Q140 270 280 340 T560 335 T750 345" fill="none"/>
+        <!-- Batu Sungai -->
+        <ellipse cx="115" cy="395" rx="42" ry="22" fill="#ffffff"/>
+        <ellipse cx="155" cy="405" rx="28" ry="15" fill="#ffffff"/>
+        <ellipse cx="645" cy="400" rx="46" ry="24" fill="#ffffff"/>
+        <!-- Rumput Tepi -->
+        <path d="M55 395 L48 365 M65 395 L65 360 M75 395 L82 368"/>
+        <path d="M685 400 L678 368 M695 400 L696 362 M705 400 L714 370"/>
+        <!-- Gelombang Air Sungai -->
+        <path d="M10 430 Q95 412 180 430 T350 430 T520 430 T750 430" fill="none"/>
+        <path d="M25 468 Q115 450 205 468 T385 468 T565 468 T735 468" fill="none"/>
+        <path d="M15 505 Q110 488 205 505 T395 505 T585 505 T745 505" fill="none"/>
+      `,
+      laut: (v) => `
+        <!-- Ombak Permukaan Laut -->
+        <path d="M10 65 Q70 45 130 65 T250 65 T370 65 T490 65 T610 65 T750 65" fill="none"/>
+        <!-- Gelembung Udara -->
+        <circle cx="${140 + (v % 4) * 30}" cy="150" r="14" fill="#ffffff"/>
+        <circle cx="${165 + (v % 4) * 30}" cy="115" r="9" fill="#ffffff"/>
+        <circle cx="${590 - (v % 3) * 25}" cy="170" r="16" fill="#ffffff"/>
+        <circle cx="${615 - (v % 3) * 25}" cy="130" r="10" fill="#ffffff"/>
+        <!-- Rumput Laut & Karang -->
+        <path d="M75 520 Q55 460 80 410 Q100 360 75 310" fill="none"/>
+        <path d="M105 520 Q125 470 100 420 Q80 375 105 330" fill="none"/>
+        <path d="M655 520 Q635 465 660 415 Q680 365 655 315" fill="none"/>
+        <path d="M685 520 Q705 475 680 430" fill="none"/>
+        <!-- Dasar Pasir & Kerang -->
+        <path d="M10 495 Q190 475 380 495 T750 495" fill="none"/>
+        <path d="M210 510 L195 485 Q215 472 235 485 Z" fill="#ffffff"/>
+        <polygon points="530,482 537,496 552,498 541,508 544,522 530,515 516,522 519,508 508,498 523,496" fill="#ffffff"/>
+      `,
+      angkasa: (v) => `
+        <!-- Bulan Sabit & Planet -->
+        <path d="M115 65 A45 45 0 1 0 145 145 A36 36 0 1 1 115 65 Z" fill="#ffffff"/>
+        <circle cx="625" cy="115" r="36" fill="#ffffff"/>
+        <ellipse cx="625" cy="115" rx="64" ry="14" transform="rotate(-18 625 115)" fill="none"/>
+        <!-- Bintang-Bintang -->
+        <polygon points="240,65 246,80 262,82 250,92 253,108 240,100 227,108 230,92 218,82 234,80" fill="#ffffff"/>
+        <polygon points="480,55 485,68 499,70 488,79 491,92 480,85 469,92 472,79 461,70 475,68" fill="#ffffff"/>
+        <polygon points="120,340 126,355 142,357 130,367 133,383 120,375 107,383 110,367 98,357 114,355" fill="#ffffff"/>
+        <polygon points="640,360 646,375 662,377 650,387 653,403 640,395 627,403 630,387 618,377 634,375" fill="#ffffff"/>
+        <!-- Permukaan Bulan / Kawah -->
+        <path d="M10 475 Q200 440 380 475 T750 475" fill="none"/>
+        <ellipse cx="190" cy="495" rx="34" ry="11" fill="#ffffff"/>
+        <ellipse cx="560" cy="500" rx="40" ry="12" fill="#ffffff"/>
+      `,
+      taman: (v) => `
+        <!-- Matahari & Awan -->
+        <circle cx="95" cy="75" r="32" fill="#ffffff"/>
+        <line x1="95" y1="28" x2="95" y2="38"/><line x1="95" y1="112" x2="95" y2="122"/>
+        <line x1="48" y1="75" x2="58" y2="75"/><line x1="132" y1="75" x2="142" y2="75"/>
+        <path d="M520 70 a22 22 0 0 1 42 -6 a24 24 0 0 1 34 22 a18 18 0 0 1 -6 32 h-68 a20 20 0 0 1 -2 -48z" fill="#ffffff"/>
+        <!-- Bukit & Tanah Taman -->
+        <path d="M10 435 Q190 405 380 435 T750 435" fill="none"/>
+        <!-- Bunga Kiri -->
+        <line x1="105" y1="425" x2="105" y2="495"/>
+        <circle cx="105" cy="405" r="12" fill="#ffffff"/>
+        <circle cx="88" cy="395" r="11" fill="#ffffff"/><circle cx="122" cy="395" r="11" fill="#ffffff"/>
+        <circle cx="88" cy="415" r="11" fill="#ffffff"/><circle cx="122" cy="415" r="11" fill="#ffffff"/>
+        <!-- Bunga Kanan -->
+        <line x1="655" y1="425" x2="655" y2="495"/>
+        <circle cx="655" cy="405" r="12" fill="#ffffff"/>
+        <circle cx="638" cy="395" r="11" fill="#ffffff"/><circle cx="672" cy="395" r="11" fill="#ffffff"/>
+        <circle cx="638" cy="415" r="11" fill="#ffffff"/><circle cx="672" cy="415" r="11" fill="#ffffff"/>
+        <!-- Pagar Kayu Kecil -->
+        <rect x="25" y="455" width="16" height="55" fill="#ffffff"/>
+        <rect x="52" y="455" width="16" height="55" fill="#ffffff"/>
+        <rect x="690" y="455" width="16" height="55" fill="#ffffff"/>
+        <rect x="717" y="455" width="16" height="55" fill="#ffffff"/>
+      `,
+      gunung: (v) => `
+        <!-- Dua Gunung Besar -->
+        <polygon points="40,420 210,130 380,420" fill="#ffffff"/>
+        <polyline points="168,200 192,218 210,198 228,218 252,200" fill="none"/>
+        <polygon points="350,420 540,110 730,420" fill="#ffffff"/>
+        <polyline points="495,185 520,205 540,182 560,205 585,185" fill="none"/>
+        <!-- Matahari di Tengah -->
+        <circle cx="375" cy="85" r="30" fill="#ffffff"/>
+        <!-- Tanah & Batu -->
+        <path d="M10 420 L750 420" fill="none"/>
+        <path d="M60 475 L52 445 M72 475 L72 440 M84 475 L92 448"/>
+        <path d="M660 480 L652 450 M672 480 L672 445 M684 480 L692 452"/>
+      `
+    };
+
+    const SVG_SUBJECTS = {
+      gajah: (isBathing, v) => `
+        <g transform="translate(${v % 2 === 0 ? 0 : 12}, 0)">
+          <!-- Kaki Gajah -->
+          <rect x="295" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
+          <rect x="435" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
+          <!-- Badan Gajah Besar -->
+          <ellipse cx="395" cy="295" rx="115" ry="82" fill="#ffffff"/>
+          <!-- Ekor -->
+          <path d="M508 285 Q540 295 535 325" fill="none"/>
+          <!-- Kepala Gajah -->
+          <circle cx="285" cy="245" r="68" fill="#ffffff"/>
+          <!-- Telinga Besar -->
+          <ellipse cx="338" cy="245" rx="36" ry="52" fill="#ffffff"/>
+          <!-- Belalai Mengangkat Menyemprot Air -->
+          <path d="M225 255 Q175 265 170 215 Q168 175 202 175 Q220 175 218 198 Q216 222 242 225" fill="#ffffff"/>
+          <!-- Mata & Senyum Ceria -->
+          <circle cx="262" cy="228" r="7" fill="#111827"/>
+          <circle cx="264" cy="226" r="2.5" fill="#ffffff" stroke="none"/>
+          <path d="M250 268 Q268 282 286 268" fill="none"/>
+          ${isBathing ? `
+            <!-- Semprotan Air Mancur dari Belalai -->
+            <path d="M192 170 Q175 120 140 135" fill="none" stroke-dasharray="8 6"/>
+            <path d="M200 168 Q200 110 225 115" fill="none" stroke-dasharray="8 6"/>
+            <path d="M208 172 Q235 125 265 145" fill="none" stroke-dasharray="8 6"/>
+            <circle cx="132" cy="145" r="7" fill="#ffffff"/>
+            <circle cx="232" cy="108" r="8" fill="#ffffff"/>
+            <circle cx="274" cy="154" r="7" fill="#ffffff"/>
+            <!-- Cipratan Air di Sekitar Badan -->
+            <circle cx="255" cy="405" r="8" fill="#ffffff"/>
+            <circle cx="515" cy="405" r="9" fill="#ffffff"/>
+          ` : ""}
+        </g>
+      `,
+      kucing: (hasBall, v) => `
+        <g transform="translate(${v % 2 === 0 ? -15 : 15}, 0)">
+          <!-- Ekor Melengkung -->
+          <path d="M455 340 Q525 310 510 250 Q502 225 485 240" fill="none"/>
+          <!-- Badan Kucing -->
+          <ellipse cx="380" cy="335" rx="78" ry="68" fill="#ffffff"/>
+          <!-- Kaki Depan & Belakang -->
+          <ellipse cx="335" cy="395" rx="22" ry="16" fill="#ffffff"/>
+          <ellipse cx="425" cy="395" rx="22" ry="16" fill="#ffffff"/>
+          <!-- Kepala Kucing -->
+          <circle cx="380" cy="225" r="66" fill="#ffffff"/>
+          <!-- Telinga Segitiga -->
+          <polygon points="325,180 315,120 362,162" fill="#ffffff"/>
+          <polygon points="435,180 445,120 398,162" fill="#ffffff"/>
+          <!-- Mata, Hidung, Kumis -->
+          <circle cx="356" cy="215" r="8" fill="#111827"/>
+          <circle cx="404" cy="215" r="8" fill="#111827"/>
+          <polygon points="373,234 387,234 380,244" fill="#111827"/>
+          <path d="M362 252 Q380 266 398 252" fill="none"/>
+          <line x1="295" y1="226" x2="338" y2="232"/><line x1="295" y1="244" x2="338" y2="242"/>
+          <line x1="465" y1="226" x2="422" y2="232"/><line x1="465" y1="244" x2="422" y2="242"/>
+          ${hasBall ? `
+            <!-- Bola Mainan di Samping Kucing -->
+            <circle cx="245" cy="380" r="36" fill="#ffffff"/>
+            <path d="M220 355 Q245 380 220 405" fill="none"/>
+            <path d="M270 355 Q245 380 270 405" fill="none"/>
+          ` : ""}
+        </g>
+      `,
+      dinosaurus: (v) => `
+        <g>
+          <!-- Ekor Panjang -->
+          <path d="M445 335 Q555 345 585 290 Q545 305 455 290" fill="#ffffff"/>
+          <!-- Duri Punggung -->
+          <polygon points="355,220 375,195 392,222" fill="#ffffff"/>
+          <polygon points="395,225 418,202 432,232" fill="#ffffff"/>
+          <polygon points="435,238 458,218 468,248" fill="#ffffff"/>
+          <!-- Badan Dino -->
+          <ellipse cx="380" cy="315" rx="92" ry="75" fill="#ffffff"/>
+          <!-- Leher & Kepala -->
+          <path d="M295 300 Q260 220 270 155 Q275 115 325 115 Q365 115 365 155 Q365 185 335 190 Q335 245 355 270" fill="#ffffff"/>
+          <!-- Mata & Senyum -->
+          <circle cx="305" cy="145" r="7" fill="#111827"/>
+          <path d="M275 168 Q298 182 322 168" fill="none"/>
+          <!-- Kaki -->
+          <rect x="315" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
+          <rect x="405" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
+          <!-- Bintik Badan -->
+          <circle cx="385" cy="300" r="14" fill="#ffffff"/>
+          <circle cx="425" cy="325" r="11" fill="#ffffff"/>
+        </g>
+      `,
+      roket: (v) => `
+        <g transform="rotate(${v % 2 === 0 ? -12 : 12} 380 270)">
+          <!-- Sayap Kiri & Kanan -->
+          <polygon points="315,310 255,385 322,365" fill="#ffffff"/>
+          <polygon points="445,310 505,385 438,365" fill="#ffffff"/>
+          <!-- Badan Roket -->
+          <path d="M380 95 C445 165, 455 275, 435 365 L325 365 C305 275, 315 165, 380 95 Z" fill="#ffffff"/>
+          <!-- Garis Moncong -->
+          <path d="M342 165 Q380 180 418 165" fill="none"/>
+          <!-- Jendela Bundar -->
+          <circle cx="380" cy="245" r="34" fill="#ffffff"/>
+          <circle cx="380" cy="245" r="24" fill="#ffffff"/>
+          <!-- Api Pendorong -->
+          <path d="M345 368 Q365 445 380 415 Q395 445 415 368" fill="#ffffff"/>
+        </g>
+      `,
+      ikan: (hasTurtle, v) => `
+        <g>
+          <!-- Badan Ikan Utama -->
+          <ellipse cx="340" cy="255" rx="115" ry="68" fill="#ffffff"/>
+          <!-- Ekor Ikan -->
+          <polygon points="452,255 535,195 535,315" fill="#ffffff"/>
+          <!-- Sirip Atas & Bawah -->
+          <path d="M310 188 Q345 140 385 188" fill="#ffffff"/>
+          <path d="M320 322 Q345 360 375 322" fill="#ffffff"/>
+          <!-- Insang, Mata, Mulut -->
+          <path d="M285 210 Q312 255 285 300" fill="none"/>
+          <circle cx="262" cy="240" r="9" fill="#111827"/>
+          <path d="M228 268 Q248 280 264 268" fill="none"/>
+          <!-- Sisik Hias -->
+          <path d="M340 230 Q358 245 340 260" fill="none"/>
+          <path d="M375 245 Q393 260 375 275" fill="none"/>
+          ${hasTurtle ? `
+            <!-- Kura-kura Kecil Teman Berenang -->
+            <g transform="translate(150, 120) scale(0.55)">
+              <path d="M460 340 A85 75 0 0 1 630 340 Z" fill="#ffffff"/>
+              <circle cx="430" cy="325" r="28" fill="#ffffff"/>
+              <circle cx="422" cy="320" r="5" fill="#111827"/>
+              <ellipse cx="485" cy="352" rx="22" ry="12" fill="#ffffff"/>
+              <ellipse cx="605" cy="352" rx="22" ry="12" fill="#ffffff"/>
+            </g>
+          ` : ""}
+        </g>
+      `,
+      mobil: (v) => `
+        <g>
+          <!-- Badan Mobil -->
+          <path d="M175 355 L215 245 L445 245 L515 300 L585 315 L585 375 L175 375 Z" fill="#ffffff"/>
+          <!-- Jendela -->
+          <rect x="240" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
+          <rect x="345" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
+          <!-- Lampu Depan -->
+          <ellipse cx="575" cy="335" rx="10" ry="14" fill="#ffffff"/>
+          <!-- Roda Kiri & Kanan -->
+          <circle cx="265" cy="380" r="42" fill="#ffffff"/>
+          <circle cx="265" cy="380" r="18" fill="#ffffff"/>
+          <circle cx="495" cy="380" r="42" fill="#ffffff"/>
+          <circle cx="495" cy="380" r="18" fill="#ffffff"/>
+        </g>
+      `,
+      singa: (hasGiraffe, v) => `
+        <g>
+          <!-- Surai Singa -->
+          <circle cx="310" cy="245" r="88" fill="#ffffff" stroke-dasharray="14 6"/>
+          <!-- Badan Singa -->
+          <ellipse cx="420" cy="315" rx="95" ry="65" fill="#ffffff"/>
+          <!-- Ekor -->
+          <path d="M512 300 Q565 265 555 225" fill="none"/>
+          <ellipse cx="555" cy="218" rx="14" ry="18" fill="#ffffff"/>
+          <!-- Kaki -->
+          <rect x="345" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
+          <rect x="445" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
+          <!-- Wajah Singa -->
+          <circle cx="310" cy="245" r="58" fill="#ffffff"/>
+          <circle cx="290" cy="234" r="7" fill="#111827"/>
+          <circle cx="330" cy="234" r="7" fill="#111827"/>
+          <polygon points="302,252 318,252 310,262" fill="#111827"/>
+          <path d="M294 272 Q310 284 326 272" fill="none"/>
+        </g>
+      `,
+      kelinci: (v) => `
+        <g>
+          <!-- Telinga Panjang -->
+          <ellipse cx="348" cy="135" rx="18" ry="58" transform="rotate(-10 348 135)" fill="#ffffff"/>
+          <ellipse cx="412" cy="135" rx="18" ry="58" transform="rotate(10 412 135)" fill="#ffffff"/>
+          <!-- Badan Kelinci -->
+          <ellipse cx="380" cy="335" rx="74" ry="72" fill="#ffffff"/>
+          <!-- Ekor Bulat -->
+          <circle cx="458" cy="365" r="22" fill="#ffffff"/>
+          <!-- Kaki -->
+          <ellipse cx="345" cy="402" rx="28" ry="15" fill="#ffffff"/>
+          <ellipse cx="415" cy="402" rx="28" ry="15" fill="#ffffff"/>
+          <!-- Kepala Kelinci -->
+          <circle cx="380" cy="230" r="62" fill="#ffffff"/>
+          <circle cx="358" cy="220" r="7" fill="#111827"/>
+          <circle cx="402" cy="220" r="7" fill="#111827"/>
+          <circle cx="380" cy="238" r="6" fill="#111827"/>
+          <path d="M364 252 Q380 264 396 252" fill="none"/>
+          <!-- Kupu-kupu Kecil di Samping -->
+          <g transform="translate(530, 195)">
+            <line x1="0" y1="-25" x2="0" y2="25"/>
+            <ellipse cx="-18" cy="-6" rx="18" ry="14" fill="#ffffff"/>
+            <ellipse cx="18" cy="-6" rx="18" ry="14" fill="#ffffff"/>
+            <ellipse cx="-14" cy="14" rx="13" ry="10" fill="#ffffff"/>
+            <ellipse cx="14" cy="14" rx="13" ry="10" fill="#ffffff"/>
+          </g>
+        </g>
+      `
+    };
+
+    function composeColoringSceneSvg(userPrompt, variationSeed) {
+      const p = (userPrompt || "Gajah mandi di sungai").toLowerCase();
+
+      // 1. Deteksi Latar Belakang dari Perintah Pengguna
+      let bgKey = "taman";
+      if (p.includes("sungai") || p.includes("mandi") || p.includes("air") || p.includes("danau")) bgKey = "sungai";
+      else if (p.includes("laut") || p.includes("ikan") || p.includes("pantai") || p.includes("samudra")) bgKey = "laut";
+      else if (p.includes("bulan") || p.includes("bintang") || p.includes("angkasa") || p.includes("roket") || p.includes("planet")) bgKey = "angkasa";
+      else if (p.includes("gunung") || p.includes("bukit") || p.includes("dino")) bgKey = "gunung";
+      else if (p.includes("taman") || p.includes("bunga") || p.includes("kebun") || p.includes("rumah")) bgKey = "taman";
+
+      // 2. Deteksi Subjek Utama dari Perintah Pengguna
+      let subjectSvg = "";
+      if (p.includes("gajah")) {
+        const isBathing = p.includes("mandi") || p.includes("air") || p.includes("sungai") || variationSeed % 2 === 0;
+        subjectSvg = SVG_SUBJECTS.gajah(isBathing, variationSeed);
+      } else if (p.includes("kucing")) {
+        const hasBall = p.includes("bola") || p.includes("main") || variationSeed % 2 === 0;
+        subjectSvg = SVG_SUBJECTS.kucing(hasBall, variationSeed);
+      } else if (p.includes("dino")) {
+        subjectSvg = SVG_SUBJECTS.dinosaurus(variationSeed);
+      } else if (p.includes("roket") || p.includes("pesawat")) {
+        subjectSvg = SVG_SUBJECTS.roket(variationSeed);
+      } else if (p.includes("ikan") || p.includes("kura") || p.includes("laut")) {
+        const hasTurtle = p.includes("kura") || variationSeed % 2 === 0;
+        subjectSvg = SVG_SUBJECTS.ikan(hasTurtle, variationSeed);
+      } else if (p.includes("mobil") || p.includes("kendaraan") || p.includes("rumah")) {
+        subjectSvg = SVG_SUBJECTS.mobil(variationSeed);
+      } else if (p.includes("singa") || p.includes("jerapah") || p.includes("hutan")) {
+        subjectSvg = SVG_SUBJECTS.singa(p.includes("jerapah"), variationSeed);
+      } else if (p.includes("kelinci") || p.includes("kupu")) {
+        subjectSvg = SVG_SUBJECTS.kelinci(variationSeed);
+      } else {
+        // Jika perintah sangat unik/umum, acak dari seluruh koleksi subjek agar selalu variatif
+        const allFns = [
+          () => SVG_SUBJECTS.gajah(true, variationSeed),
+          () => SVG_SUBJECTS.kucing(true, variationSeed),
+          () => SVG_SUBJECTS.dinosaurus(variationSeed),
+          () => SVG_SUBJECTS.roket(variationSeed),
+          () => SVG_SUBJECTS.ikan(true, variationSeed),
+          () => SVG_SUBJECTS.mobil(variationSeed),
+          () => SVG_SUBJECTS.singa(true, variationSeed),
+          () => SVG_SUBJECTS.kelinci(variationSeed)
+        ];
+        subjectSvg = allFns[variationSeed % allFns.length]();
       }
 
-      // Perbaiki koma berlebih sebelum } atau ]
-      cleaned = cleaned.replace(/,\s*([}\]])/g, "$1");
+      // 3. Tambahkan Dekorasi Acak (Burung / Kupu-kupu di Langit) agar tiap klik selalu berbeda
+      const skyDeco = variationSeed % 2 === 0
+        ? `<path d="M350 95 Q362 82 374 95 Q386 82 398 95" fill="none"/>
+           <path d="M415 115 Q425 104 435 115 Q445 104 455 115" fill="none"/>`
+        : `<path d="M270 110 Q282 98 294 110 Q306 98 318 110" fill="none"/>`;
 
-      try {
-        return JSON.parse(cleaned);
-      } catch (e) {
-        return null;
-      }
+      const bgSvg = SVG_BACKGROUNDS[bgKey](variationSeed);
+
+      return `<svg viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="752" height="532" rx="14" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+        ${bgSvg}
+        ${skyDeco}
+        ${subjectSvg}
+      </svg>`;
     }
 
-    function translatePromptToEnglish(indonesianPrompt) {
-      const clean = (indonesianPrompt || "cute elephant bathing in a river").toLowerCase();
-      const words = clean.split(/[\s,.-]+/);
-      return words.map(w => ID_TO_EN_DICT[w] || w).join(" ");
-    }
+    // =========================================================================
+    // GENERATOR TUGAS BELAJAR (MENULIS, MEMBACA, BERHITUNG)
+    // =========================================================================
 
     function splitIndonesianSyllables(word) {
       const clean = word.toUpperCase().replace(/[^A-Z]/g, "");
@@ -988,35 +1177,14 @@
       });
 
       const combinedObjects = matched.length > 0
-        ? [...matched, ...KEYWORD_ITEMS.filter(k => !matched.includes(k)).slice(0, 4)]
-        : shuffleArray(KEYWORD_ITEMS).slice(0, 6);
+        ? [...matched, ...shuffleArray(KEYWORD_ITEMS.filter(k => !matched.includes(k))).slice(0, 5)]
+        : shuffleArray(KEYWORD_ITEMS).slice(0, 8);
 
       const combinedWords = customWordItems.length > 0
-        ? [...customWordItems, ...matched, ...shuffleArray(KEYWORD_ITEMS).slice(0, 4)]
-        : shuffleArray(KEYWORD_ITEMS).slice(0, 6);
+        ? [...customWordItems, ...matched, ...shuffleArray(KEYWORD_ITEMS).slice(0, 5)]
+        : shuffleArray(KEYWORD_ITEMS).slice(0, 8);
 
       return { objects: combinedObjects, words: combinedWords };
-    }
-
-    function buildAiColoringImageUrl(englishScenePrompt, seed) {
-      const fullPrompt = `children coloring book page of ${englishScenePrompt}, thick bold black outlines, pure white background, no shading, no grayscale, no color fill, clean simple line art for kids`;
-      return `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=640&height=480&seed=${seed}&nologo=true&model=flux`;
-    }
-
-    function buildFallbackSvg(titleText, seed) {
-      const variant = seed % 3;
-      return `<svg viewBox="0 0 320 200" fill="none" stroke="#111827" stroke-width="3" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="304" height="184" rx="12" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
-        <circle cx="${60 + variant * 25}" cy="44" r="18"/>
-        <path d="M220 46 a16 16 0 0 1 30 -4 a18 18 0 0 1 24 16 a14 14 0 0 1 -4 24 h-48 a14 14 0 0 1 -2 -36z"/>
-        <ellipse cx="160" cy="115" rx="54" ry="34"/>
-        <circle cx="110" cy="102" r="24"/>
-        <path d="M90 108 Q68 122 76 142 Q86 144 92 126"/>
-        <circle cx="104" cy="96" r="4" fill="#111827"/>
-        <path d="M20 165 Q90 148 160 165 T300 165"/>
-        <path d="M35 178 Q105 162 175 178 T295 178"/>
-        <text x="160" y="190" text-anchor="middle" font-size="11" fill="#475569" stroke="none">${titleText}</text>
-      </svg>`;
     }
 
     function renderEmojis(emoji, count, crossedCount = 0) {
@@ -1026,101 +1194,25 @@
       }).join("");
     }
 
-    // Panggilan AI Dual Mode (Mode Gratis Pollinations Text AI / Mode Gemini API Key)
-    async function requestAiWorksheetPlan(mode, userPrompt, count, randomSalt) {
-      const instructionPrompt = `Kamu adalah asisten pembuat lembar kerja anak PAUD/SD.
-Perintah pengguna: "${userPrompt}"
-Mode: "${mode}"
-Jumlah item: ${count}
-Kode Variasi Acak: ${randomSalt}
-
-Kembalikan HANYA JSON valid (tanpa teks tambahan, tanpa markdown) dengan struktur persis berikut:
-{
-  "title": "Judul Lembar Kerja sesuai perintah pengguna",
-  "instruction": "Instruksi singkat ramah anak",
-  "coloringScenes": [
-    {"en": "english visual description of scene 1 matching user command with unique pose", "id": "Keterangan adegan 1 Bahasa Indonesia"}
-  ],
-  "words": [
-    {"emoji": "🐘", "syllables": ["GA", "JAH"], "word": "GAJAH"}
-  ],
-  "objects": [
-    {"emoji": "🐘", "name": "Gajah"}
-  ]
-}
-Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang benar-benar sesuai dengan perintah "${userPrompt}".`;
-
-      if (aiEngineMode === "api") {
-        const apiKey = document.getElementById("geminiApiKey").value.trim();
-        if (!apiKey) throw new Error("Masukkan Gemini API Key terlebih dahulu.");
-
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: instructionPrompt }] }],
-              generationConfig: { responseMimeType: "application/json", temperature: 0.9 }
-            })
-          }
-        );
-        if (!res.ok) throw new Error("Gagal terhubung ke Gemini API");
-        const data = await res.json();
-        const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        return safeParseAiJson(raw);
-      } else {
-        // Mode Gratis: Gunakan text.pollinations.ai dengan seed acak agar setiap klik menghasilkan konten baru
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 9000);
-        try {
-          const url = `https://text.pollinations.ai/${encodeURIComponent(instructionPrompt)}?seed=${randomSalt}&json=true`;
-          const res = await fetch(url, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (!res.ok) return null;
-          const raw = await res.text();
-          return safeParseAiJson(raw);
-        } catch (e) {
-          clearTimeout(timeoutId);
-          return null;
-        }
-      }
-    }
-
-    function buildWorksheetData(userPrompt, aiPlan = null) {
+    function buildWorksheetData(userPrompt) {
       const count = parseInt(document.getElementById("itemCount").value, 10);
       const maxNum = parseInt(document.getElementById("maxNumber").value, 10);
       const cleanPrompt = userPrompt || "Gajah mandi di sungai";
       const extracted = extractItemsFromUserPrompt(cleanPrompt);
-
-      const objects = aiPlan?.objects?.length ? aiPlan.objects : extracted.objects;
-      const words = aiPlan?.words?.length ? aiPlan.words : extracted.words;
+      const variationSeed = randInt(1, 9999);
 
       if (currentMode === "coloring") {
-        const baseEn = translatePromptToEnglish(cleanPrompt);
-        const shuffledVars = shuffleArray(SCENE_VARIATIONS);
-        const items = Array.from({ length: count }, (_, idx) => {
-          const seed = randInt(10000, 999999) + idx * 179;
-          const varObj = shuffledVars[idx % shuffledVars.length];
-          const aiScene = aiPlan?.coloringScenes?.[idx];
-          const sceneEn = aiScene?.en || `${baseEn}, ${varObj.enExtra}`;
-          const captionId = aiScene?.id || `${cleanPrompt} — ${varObj.label}`;
-          return {
-            caption: captionId,
-            imgUrl: buildAiColoringImageUrl(sceneEn, seed),
-            seed
-          };
-        });
-
         return {
-          title: aiPlan?.title || `🎨 Mewarnai: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Warnai setiap gambar sesuai kreativitas dan imajinasimu!",
-          items
+          title: `🎨 Lembar Mewarnai: ${cleanPrompt}`,
+          instruction: "Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!",
+          svg: composeColoringSceneSvg(cleanPrompt, variationSeed),
+          caption: cleanPrompt.charAt(0).toUpperCase() + cleanPrompt.slice(1),
+          variationCode: `#${variationSeed}`
         };
       }
 
       if (currentMode === "writing") {
-        const pool = shuffleArray(words);
+        const pool = shuffleArray(extracted.words);
         const items = Array.from({ length: count }, (_, idx) => {
           const item = pool[idx % pool.length];
           return {
@@ -1130,27 +1222,27 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
           };
         });
         return {
-          title: aiPlan?.title || `✍️ Latihan Menulis: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Tebalkan kata-kata di bawah ini dengan rapi sesuai contoh!",
+          title: `✍️ Latihan Menulis: ${cleanPrompt}`,
+          instruction: "Tebalkan kata-kata di bawah ini dengan rapi sesuai contoh!",
           items
         };
       }
 
       if (currentMode === "reading") {
-        const pool = shuffleArray(words);
+        const pool = shuffleArray(extracted.words);
         const items = Array.from({ length: count }, (_, idx) => pool[idx % pool.length]);
         return {
-          title: aiPlan?.title || `📖 Latihan Membaca: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Eja setiap suku kata dengan suara lantang, lalu gabungkan!",
+          title: `📖 Latihan Membaca: ${cleanPrompt}`,
+          instruction: "Eja setiap suku kata dengan lantang, lalu baca kata lengkapnya!",
           items
         };
       }
 
       if (currentMode === "counting") {
-        const objPool = shuffleArray(objects);
+        const objPool = shuffleArray(extracted.objects);
         return {
-          title: aiPlan?.title || `🔢 Berhitung: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Hitung berapa banyak gambar benda pada setiap kotak!",
+          title: `🔢 Berhitung Benda: ${cleanPrompt}`,
+          instruction: "Hitung berapa banyak gambar benda pada setiap kotak!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
             const n = randInt(1, Math.min(maxNum, 15));
@@ -1160,10 +1252,10 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
       }
 
       if (currentMode === "addition") {
-        const objPool = shuffleArray(objects);
+        const objPool = shuffleArray(extracted.objects);
         return {
-          title: aiPlan?.title || `➕ Penjumlahan: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Jumlahkan kedua kelompok gambar berikut ini!",
+          title: `➕ Penjumlahan: ${cleanPrompt}`,
+          instruction: "Jumlahkan kedua kelompok gambar berikut ini!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
             const a = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
@@ -1174,10 +1266,10 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
       }
 
       if (currentMode === "subtraction") {
-        const objPool = shuffleArray(objects);
+        const objPool = shuffleArray(extracted.objects);
         return {
-          title: aiPlan?.title || `➖ Pengurangan: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Hitung sisa gambar yang tidak dicoret!",
+          title: `➖ Pengurangan: ${cleanPrompt}`,
+          instruction: "Hitung sisa gambar yang tidak dicoret!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
             const total = randInt(3, Math.max(4, maxNum));
@@ -1188,10 +1280,10 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
       }
 
       if (currentMode === "multiplication") {
-        const objPool = shuffleArray(objects);
+        const objPool = shuffleArray(extracted.objects);
         return {
-          title: aiPlan?.title || `✖️ Perkalian: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Hitung total benda dari seluruh kelompok!",
+          title: `✖️ Perkalian: ${cleanPrompt}`,
+          instruction: "Hitung total benda dari seluruh kelompok!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
             const groups = randInt(2, 4);
@@ -1202,10 +1294,10 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
       }
 
       if (currentMode === "division") {
-        const objPool = shuffleArray(objects);
+        const objPool = shuffleArray(extracted.objects);
         return {
-          title: aiPlan?.title || `➗ Pembagian: ${cleanPrompt}`,
-          instruction: aiPlan?.instruction || "Bagi rata seluruh benda ke beberapa bagian!",
+          title: `➗ Pembagian: ${cleanPrompt}`,
+          instruction: "Bagi rata seluruh benda ke beberapa bagian!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
             const parts = randInt(2, 4);
@@ -1226,140 +1318,119 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
         month: "long",
         year: "numeric"
       });
-      document.getElementById("keyStatusText").textContent = showKey ? "Ditampilkan" : "Tersembunyi";
 
       document.getElementById("wsTitle").textContent = currentGeneratedData.title;
       document.getElementById("wsInstruction").textContent = currentGeneratedData.instruction;
       const contentEl = document.getElementById("wsContent");
-      const items = currentGeneratedData.items;
+      const toggleKeyBtn = document.getElementById("btnToggleKey");
+      const footerRight = document.getElementById("footerRightText");
 
       if (currentMode === "coloring") {
-        const singleColClass = items.length <= 2 ? "single-col" : "";
-        const cards = items.map((item, idx) => `
-          <div class="coloring-card">
-            <div class="item-header">Gambar ${idx + 1}</div>
-            <div class="coloring-img-wrap" id="imgWrap-${idx}">
-              <span class="img-loader" id="loader-${idx}">🎨 AI sedang menggambar "${item.caption}"...</span>
-              <img
-                src="${item.imgUrl}"
-                alt="${item.caption}"
-                crossorigin="anonymous"
-                style="display:none;"
-                onload="this.style.display='block'; document.getElementById('loader-${idx}').style.display='none';"
-                onerror="document.getElementById('imgWrap-${idx}').innerHTML = decodeURIComponent('${encodeURIComponent(buildFallbackSvg(item.caption, item.seed))}');"
-              />
+        toggleKeyBtn.classList.add("hidden");
+        footerRight.textContent = `Lembar Mewarnai 1 Halaman Penuh • Variasi ${currentGeneratedData.variationCode}`;
+        contentEl.innerHTML = `
+          <div class="single-coloring-sheet">
+            ${currentGeneratedData.svg}
+            <div class="scene-caption-bar">
+              <span>Tema: ${currentGeneratedData.caption}</span>
+              <span>Nilai / Bintang: ⭐ ⭐ ⭐ ⭐ ⭐</span>
             </div>
-            <div class="coloring-caption">${item.caption}</div>
-          </div>`).join("");
-        contentEl.innerHTML = `<div class="coloring-grid ${singleColClass}">${cards}</div>`;
-      } else if (currentMode === "writing") {
-        const rows = items.map((item) => {
-          const cells = Array.from({ length: 4 }, () => `<div class="trace-cell">${item.trace}</div>`).join("");
-          return `<div class="tracing-row">
-            <div>
-              <div class="tracing-sample">${item.symbol}</div>
-              <div style="font-size:11px;color:#64748b;text-align:center;">${item.hint}</div>
-            </div>
-            <div class="tracing-lines">${cells}</div>
           </div>`;
-        }).join("");
-        contentEl.innerHTML = `<div>${rows}</div>`;
-      } else if (currentMode === "reading") {
-        const cards = items.map((w, idx) => {
-          const pills = (w.syllables || [w.word]).map(s => `<span class="syllable-pill">${s}</span>`).join("");
-          return `<div class="read-card">
-            <div class="item-header">Kartu ${idx + 1}</div>
-            <div class="read-emoji">${w.emoji || "📘"}</div>
-            <div class="syllables">${pills}</div>
-            <div class="full-word">${showKey ? w.word : "Baca: ________"}</div>
-          </div>`;
-        }).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-      } else if (currentMode === "counting") {
-        const cards = items.map((it, idx) => `
-          <div class="item-card">
-            <div class="item-header">Soal ${idx + 1} — Hitung ${it.obj.name}</div>
-            <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.n)}</div></div>
-            <div class="answer-line">
-              <span>Jumlah ${it.obj.name}:</span>
-              <span class="blank-box">${showKey ? it.n : ""}</span>
-            </div>
-          </div>`).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-      } else if (currentMode === "addition") {
-        const cards = items.map((it, idx) => `
-          <div class="item-card">
-            <div class="item-header">Soal ${idx + 1} (${it.obj.name})</div>
-            <div class="visual-art">
-              <span class="emoji-group">${renderEmojis(it.obj.emoji, it.a)}</span>
-              <strong style="font-size:20px;margin:0 6px;">+</strong>
-              <span class="emoji-group">${renderEmojis(it.obj.emoji, it.b)}</span>
-            </div>
-            <div class="math-expr">${it.a} + ${it.b} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
-          </div>`).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-      } else if (currentMode === "subtraction") {
-        const cards = items.map((it, idx) => `
-          <div class="item-card">
-            <div class="item-header">Soal ${idx + 1} (${it.obj.name} dicoret ${it.sub})</div>
-            <div class="visual-art">
-              <div class="emoji-group">${renderEmojis(it.obj.emoji, it.total, it.sub)}</div>
-            </div>
-            <div class="math-expr">${it.total} − ${it.sub} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
-          </div>`).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-      } else if (currentMode === "multiplication") {
-        const cards = items.map((it, idx) => {
-          const groupBoxes = Array.from({ length: it.groups }, () =>
-            `<span class="emoji-group">${renderEmojis(it.obj.emoji, it.perGroup)}</span>`
-          ).join(" ");
-          return `<div class="item-card">
-            <div class="item-header">Soal ${idx + 1} (${it.groups} kelompok × ${it.perGroup} ${it.obj.name})</div>
-            <div class="visual-art">${groupBoxes}</div>
-            <div class="math-expr">${it.groups} × ${it.perGroup} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
-          </div>`;
-        }).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-      } else if (currentMode === "division") {
-        const cards = items.map((it, idx) => `
-          <div class="item-card">
-            <div class="item-header">Soal ${idx + 1} — ${it.total} ${it.obj.name} dibagi ${it.parts} bagian</div>
-            <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.total)}</div></div>
-            <div class="math-expr">${it.total} ÷ ${it.parts} = <span class="blank-box">${showKey ? it.each : ""}</span></div>
-          </div>`).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+      } else {
+        toggleKeyBtn.classList.remove("hidden");
+        footerRight.innerHTML = `Kunci Jawaban: <strong>${showKey ? "Ditampilkan" : "Tersembunyi"}</strong>`;
+        const items = currentGeneratedData.items;
+
+        if (currentMode === "writing") {
+          const rows = items.map((item) => {
+            const cells = Array.from({ length: 4 }, () => `<div class="trace-cell">${item.trace}</div>`).join("");
+            return `<div class="tracing-row">
+              <div>
+                <div class="tracing-sample">${item.symbol}</div>
+                <div style="font-size:11px;color:#64748b;text-align:center;">${item.hint}</div>
+              </div>
+              <div class="tracing-lines">${cells}</div>
+            </div>`;
+          }).join("");
+          contentEl.innerHTML = `<div>${rows}</div>`;
+        } else if (currentMode === "reading") {
+          const cards = items.map((w, idx) => {
+            const pills = w.syllables.map(s => `<span class="syllable-pill">${s}</span>`).join("");
+            return `<div class="read-card">
+              <div class="item-header">Kartu ${idx + 1}</div>
+              <div class="read-emoji">${w.emoji}</div>
+              <div class="syllables">${pills}</div>
+              <div class="full-word">${showKey ? w.word : "Baca: ________"}</div>
+            </div>`;
+          }).join("");
+          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+        } else if (currentMode === "counting") {
+          const cards = items.map((it, idx) => `
+            <div class="item-card">
+              <div class="item-header">Soal ${idx + 1} — Hitung ${it.obj.name}</div>
+              <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.n)}</div></div>
+              <div class="answer-line">
+                <span>Jumlah ${it.obj.name}:</span>
+                <span class="blank-box">${showKey ? it.n : ""}</span>
+              </div>
+            </div>`).join("");
+          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+        } else if (currentMode === "addition") {
+          const cards = items.map((it, idx) => `
+            <div class="item-card">
+              <div class="item-header">Soal ${idx + 1} (${it.obj.name})</div>
+              <div class="visual-art">
+                <span class="emoji-group">${renderEmojis(it.obj.emoji, it.a)}</span>
+                <strong style="font-size:20px;margin:0 6px;">+</strong>
+                <span class="emoji-group">${renderEmojis(it.obj.emoji, it.b)}</span>
+              </div>
+              <div class="math-expr">${it.a} + ${it.b} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
+            </div>`).join("");
+          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+        } else if (currentMode === "subtraction") {
+          const cards = items.map((it, idx) => `
+            <div class="item-card">
+              <div class="item-header">Soal ${idx + 1} (${it.obj.name} dicoret ${it.sub})</div>
+              <div class="visual-art">
+                <div class="emoji-group">${renderEmojis(it.obj.emoji, it.total, it.sub)}</div>
+              </div>
+              <div class="math-expr">${it.total} − ${it.sub} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
+            </div>`).join("");
+          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+        } else if (currentMode === "multiplication") {
+          const cards = items.map((it, idx) => {
+            const groupBoxes = Array.from({ length: it.groups }, () =>
+              `<span class="emoji-group">${renderEmojis(it.obj.emoji, it.perGroup)}</span>`
+            ).join(" ");
+            return `<div class="item-card">
+              <div class="item-header">Soal ${idx + 1} (${it.groups} kelompok × ${it.perGroup} ${it.obj.name})</div>
+              <div class="visual-art">${groupBoxes}</div>
+              <div class="math-expr">${it.groups} × ${it.perGroup} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
+            </div>`;
+          }).join("");
+          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+        } else if (currentMode === "division") {
+          const cards = items.map((it, idx) => `
+            <div class="item-card">
+              <div class="item-header">Soal ${idx + 1} — ${it.total} ${it.obj.name} dibagi ${it.parts} bagian</div>
+              <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.total)}</div></div>
+              <div class="math-expr">${it.total} ÷ ${it.parts} = <span class="blank-box">${showKey ? it.each : ""}</span></div>
+            </div>`).join("");
+          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+        }
       }
 
       document.getElementById("step3Toolbar").classList.remove("hidden");
       document.getElementById("worksheet").classList.remove("hidden");
     }
 
-    async function generateWithAi() {
+    function runInstantGeneration(shouldScroll = true) {
       if (!currentMode) return;
-      const btn = document.getElementById("btnAiGenerate");
-      const statusBox = document.getElementById("aiStatusBox");
       const userPrompt = document.getElementById("aiPromptInput").value.trim() || "Gajah mandi di sungai";
-      const count = parseInt(document.getElementById("itemCount").value, 10);
-      const randomSalt = randInt(100000, 999999);
-
-      btn.disabled = true;
-      btn.textContent = "⏳ AI sedang membuat...";
-      statusBox.classList.remove("hidden");
-      statusBox.textContent = `🤖 AI (${aiEngineMode === "api" ? "Gemini API" : "Mode Gratis"}) sedang menyusun ${MODE_LABELS[currentMode]} untuk perintah: "${userPrompt}"...`;
-
-      try {
-        const aiPlan = await requestAiWorksheetPlan(currentMode, userPrompt, count, randomSalt);
-        currentGeneratedData = buildWorksheetData(userPrompt, aiPlan);
-        renderWorksheetFromState();
-        statusBox.textContent = `✅ Selesai! Lembar "${MODE_LABELS[currentMode]}" (${userPrompt}) berhasil dibuat dengan variasi baru.`;
+      currentGeneratedData = buildWorksheetData(userPrompt);
+      renderWorksheetFromState();
+      if (shouldScroll) {
         document.getElementById("worksheet").scrollIntoView({ behavior: "smooth", block: "start" });
-      } catch (err) {
-        currentGeneratedData = buildWorksheetData(userPrompt, null);
-        renderWorksheetFromState();
-        statusBox.textContent = `⚠️ ${err.message || "Menggunakan AI Lokal Otomatis"}. Lembar kerja "${userPrompt}" siap diunduh!`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ Buat Lembar dengan AI";
       }
     }
 
@@ -1370,40 +1441,39 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
         card.classList.add("active");
         currentMode = card.dataset.mode;
 
-        document.getElementById("selectedModeTitle").textContent = `🤖 Perintah Anda untuk ${MODE_LABELS[currentMode]}`;
+        document.getElementById("selectedModeTitle").textContent = `🤖 Perintah untuk ${MODE_LABELS[currentMode]}`;
         document.getElementById("step2Panel").classList.remove("hidden");
-        document.getElementById("aiStatusBox").classList.add("hidden");
+
+        // Sembunyikan pilihan jumlah soal jika mode mewarnai (karena 1 lembar = 1 gambar besar)
+        const isColoring = currentMode === "coloring";
+        document.getElementById("countFieldWrap").classList.toggle("hidden", isColoring);
+        document.getElementById("levelFieldWrap").classList.toggle("hidden", isColoring);
+
         document.getElementById("aiPromptInput").focus();
       });
     });
 
-    // Switch Mode Gratis vs Gemini API Key
-    document.getElementById("pillFreeMode").addEventListener("click", () => {
-      aiEngineMode = "free";
-      document.getElementById("pillFreeMode").classList.add("active");
-      document.getElementById("pillApiMode").classList.remove("active");
-      document.getElementById("apiKeyBox").classList.add("hidden");
-    });
-
-    document.getElementById("pillApiMode").addEventListener("click", () => {
-      aiEngineMode = "api";
-      document.getElementById("pillApiMode").classList.add("active");
-      document.getElementById("pillFreeMode").classList.remove("active");
-      document.getElementById("apiKeyBox").classList.remove("hidden");
-    });
-
-    // Chip Contoh Perintah
+    // Klik Ide Cepat -> Langsung Buat Gambar Seketika
     document.querySelectorAll(".theme-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         document.getElementById("aiPromptInput").value = chip.dataset.prompt;
+        runInstantGeneration(true);
       });
     });
 
-    // Jalankan AI
-    document.getElementById("btnAiGenerate").addEventListener("click", generateWithAi);
-    document.getElementById("btnRegenerate").addEventListener("click", generateWithAi);
+    // Tekan Enter di Kotak Perintah -> Langsung Buat
+    document.getElementById("aiPromptInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runInstantGeneration(true);
+      }
+    });
 
-    // Update Nama secara Real-time
+    // Tombol Buat & Variasi Baru
+    document.getElementById("btnGenerate").addEventListener("click", () => runInstantGeneration(true));
+    document.getElementById("btnRegenerate").addEventListener("click", () => runInstantGeneration(false));
+
+    // Update Nama Real-time
     document.getElementById("studentName").addEventListener("input", renderWorksheetFromState);
 
     // Toggle Kunci Jawaban
@@ -1413,22 +1483,22 @@ Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang
       renderWorksheetFromState();
     });
 
-    // Download Langsung File PDF (.pdf)
+    // Download File PDF (.pdf)
     document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
       const btn = document.getElementById("btnDownloadPdf");
       const element = document.getElementById("worksheet");
-      const rawPrompt = (document.getElementById("aiPromptInput").value.trim() || "lembar-kerja")
+      const rawPrompt = (document.getElementById("aiPromptInput").value.trim() || "lembar-mewarnai")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
 
       btn.disabled = true;
-      btn.textContent = "⏳ Menyiapkan File PDF...";
+      btn.textContent = "⏳ Mengunduh PDF...";
 
       const opt = {
-        margin: [10, 10, 10, 10],
+        margin: [8, 8, 8, 8],
         filename: `${currentMode}-${rawPrompt}.pdf`,
-        image: { type: "jpeg", quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true, allowTaint: false },
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, backgroundColor: "#ffffff" },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       };
 
