@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Mewarnai (120+ Adegan) & Lembar Kerja Anak Gratis</title>
+  <title>KrayonAI Studio — Generator Gambar Mewarnai AI (Gratis & API)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --bg: #f0f7ff;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --primary: #1d4ed8;
+      --primary: #2563eb;
       --primary-dark: #1e3a8a;
-      --secondary: #0ea5e9;
-      --accent: #f59e0b;
+      --accent: #7c3aed;
+      --danger: #dc2626;
       --success: #16a34a;
-      --purple: #7c3aed;
       --text: #0f172a;
       --muted: #475569;
-      --border: #bfdbfe;
+      --border: #cbd5e1;
     }
 
     * {
@@ -27,23 +26,23 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 45%, #fefce8 100%);
+      background: linear-gradient(180deg, #e0e7ff 0%, var(--bg) 50%, #f8fafc 100%);
       color: var(--text);
       padding: 20px;
       min-height: 100vh;
     }
 
-    .app-container {
-      max-width: 1000px;
+    .container {
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    .top-banner {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #0d9488 100%);
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #7c3aed 100%);
       color: #ffffff;
       padding: 22px 26px;
-      border-radius: 20px;
-      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.2);
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(30, 58, 138, 0.22);
       margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
@@ -52,149 +51,124 @@
       gap: 12px;
     }
 
-    .top-banner h1 {
+    .header h1 {
       margin: 0 0 6px;
-      font-size: 22px;
+      font-size: 23px;
+      letter-spacing: -0.2px;
     }
 
-    .top-banner p {
+    .header p {
       margin: 0;
       font-size: 13.5px;
-      opacity: 0.96;
+      opacity: 0.95;
     }
 
-    .free-badge {
-      background: #fef08a;
-      color: #854d0e;
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .step-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary-dark);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .panel {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
+      border-radius: 16px;
+      padding: 20px;
       margin-bottom: 18px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
-    .panel-title {
-      margin: 0 0 14px;
-      font-size: 16px;
+    .section-label {
+      font-size: 13px;
       font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       color: var(--primary-dark);
+      margin: 0 0 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    /* Mode Selector: Tanpa API vs Dengan API */
+    .mode-switch-bar {
+      display: flex;
       flex-wrap: wrap;
-    }
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    .cat-card {
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 13px 15px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: flex;
+      gap: 10px;
       align-items: center;
-      gap: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
     }
 
-    .cat-card:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-2px);
-    }
-
-    .cat-card.active {
-      border-color: var(--primary);
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.16);
-    }
-
-    .cat-icon {
-      font-size: 28px;
-      line-height: 1;
-    }
-
-    .cat-info strong {
-      display: block;
-      font-size: 14px;
+    .mode-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
       color: var(--text);
-      margin-bottom: 2px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .cat-info span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .api-input-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .api-input-wrap input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 9px;
+      font-size: 13px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .ai-prompt-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 16px;
+    /* Input Perintah Gambar */
+    .prompt-box {
       margin-bottom: 14px;
     }
 
-    .ai-prompt-box label {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .ai-prompt-row {
+    .prompt-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .ai-prompt-row input {
+    .prompt-row input {
       flex: 1;
       min-width: 240px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border: 2px solid #93c5fd;
-      border-radius: 10px;
-      font-size: 14px;
-      background: #ffffff;
+      border-radius: 12px;
+      font-size: 14.5px;
+      color: var(--text);
     }
 
-    .ai-prompt-row input:focus {
+    .prompt-row input:focus {
       outline: none;
       border-color: var(--primary);
     }
 
-    .theme-chips {
+    .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -202,17 +176,17 @@
       align-items: center;
     }
 
-    .chip-label {
+    .chips-row span {
       font-size: 12px;
-      color: var(--muted);
       font-weight: 600;
+      color: var(--muted);
     }
 
-    .theme-chip {
+    .chip {
       border: 1px solid #bfdbfe;
       background: #eff6ff;
       color: var(--primary-dark);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -220,15 +194,16 @@
       transition: all 0.15s ease;
     }
 
-    .theme-chip:hover {
+    .chip:hover {
       background: var(--primary);
       color: #ffffff;
     }
 
-    .options-grid {
+    .settings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
+      margin-bottom: 14px;
     }
 
     .field label {
@@ -236,9 +211,7 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      margin-bottom: 5px;
     }
 
     .field input,
@@ -247,107 +220,41 @@
       padding: 9px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       background: #ffffff;
-      color: var(--text);
-    }
-
-    /* Panel Kontrol Ubah Posisi Gambar */
-    .position-control-box {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-top: 14px;
-    }
-
-    .position-control-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #166534;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .sliders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      align-items: center;
-    }
-
-    .slider-item label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 4px;
-    }
-
-    .slider-item input[type="range"] {
-      width: 100%;
-      cursor: pointer;
-    }
-
-    .mini-btn-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-mini {
-      border: 1.5px solid #16a34a;
-      background: #ffffff;
-      color: #166534;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-mini:hover {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
     }
 
     .btn {
       border: none;
-      padding: 11px 18px;
+      padding: 12px 18px;
       border-radius: 11px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.15s ease;
+      gap: 7px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover {
       transform: translateY(-1px);
     }
 
-    .btn-ai {
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
       background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
     }
 
     .btn-pdf {
-      background: #dc2626;
+      background: var(--danger);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
     }
@@ -357,292 +264,193 @@
       color: #ffffff;
     }
 
-    .btn-amber {
-      background: var(--accent);
-      color: #111827;
+    .btn-outline {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text);
     }
 
-    /* LEMBAR KERJA A4 */
-    .worksheet {
-      background: #ffffff;
-      border: 3px solid #111827;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    .status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+    }
+
+    .json-preview {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Toolbar Aksi & Posisi */
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .adjust-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .adjust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    .slider-grp label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .slider-grp input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* LEMBAR A4 SIAP CETAK / PDF */
+    .a4-sheet {
+      width: 100%;
       max-width: 794px;
       margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid #111827;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
     }
 
-    .ws-top {
+    .sheet-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       border-bottom: 2.5px dashed #64748b;
       padding-bottom: 12px;
-      margin-bottom: 18px;
-      gap: 16px;
+      margin-bottom: 16px;
+      gap: 14px;
     }
 
-    .ws-title {
+    .sheet-title {
       margin: 0 0 4px;
       font-size: 20px;
+      font-weight: 800;
       color: #0f172a;
     }
 
-    .ws-sub {
+    .sheet-sub {
       margin: 0;
       font-size: 13px;
-      color: var(--muted);
+      color: #475569;
     }
 
-    .ws-student-box {
+    .student-meta {
       font-size: 13px;
       text-align: right;
       line-height: 1.7;
       white-space: nowrap;
     }
 
-    /* Kanvas Besar 1 Gambar per Lembar */
-    .single-coloring-sheet {
+    .canvas-frame {
       border: 3px solid #111827;
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
       background: #ffffff;
-      text-align: center;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 10px;
     }
 
-    .single-coloring-sheet svg {
+    .render-target {
       width: 100%;
-      height: auto;
-      max-height: 630px;
-      display: block;
-      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease-out;
     }
 
-    .scene-caption-bar {
-      margin-top: 10px;
+    .render-target img {
+      max-width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      display: block;
+      filter: grayscale(100%) contrast(145%) brightness(106%);
+    }
+
+    .render-target svg {
+      width: 100%;
+      max-height: 620px;
+      display: block;
+    }
+
+    .loading-overlay {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #dbeafe;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .sheet-footer {
+      margin-top: 14px;
       padding-top: 10px;
       border-top: 1.5px dashed #cbd5e1;
-      font-size: 14px;
-      font-weight: 700;
-      color: #1e293b;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    /* Grid Tugas Lainnya */
-    .grid-items {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .item-card {
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-      background: #ffffff;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .item-header {
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .visual-art {
-      text-align: center;
-      margin: 8px 0 10px;
-    }
-
-    .emoji-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border: 1.5px dashed #94a3b8;
-      border-radius: 10px;
-      background: #f8fafc;
-      min-height: 52px;
-      align-items: center;
-    }
-
-    .emoji-token {
-      font-size: 26px;
-      line-height: 1.1;
-      display: inline-block;
-    }
-
-    .emoji-crossed {
-      opacity: 0.42;
-      text-decoration: line-through;
-      text-decoration-color: #dc2626;
-      text-decoration-thickness: 3px;
-    }
-
-    .math-expr {
-      font-size: 20px;
-      font-weight: 800;
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    .answer-line {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dotted #94a3b8;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .blank-box {
-      display: inline-block;
-      min-width: 60px;
-      height: 26px;
-      border-bottom: 2.5px solid #334155;
-      text-align: center;
-      font-weight: 800;
-      color: #16a34a;
-    }
-
-    /* Latihan Menulis Bertingkat (Huruf & Angka) */
-    .tracing-row {
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #ffffff;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .tracing-sample-box {
-      min-width: 135px;
-      text-align: center;
-      border-right: 2px dashed #e2e8f0;
-      padding-right: 12px;
-    }
-
-    .tracing-sample {
-      font-size: 32px;
-      font-weight: 800;
-      color: #1e3a8a;
-      line-height: 1.15;
-    }
-
-    .tracing-subhint {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 4px;
-    }
-
-    .tracing-lines {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
-
-    .tracing-lines.wide-cols {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .trace-cell {
-      border-top: 2px dashed #94a3b8;
-      border-bottom: 2px dashed #94a3b8;
-      padding: 9px 4px;
-      font-size: 26px;
-      font-weight: 700;
-      color: rgba(100, 116, 139, 0.34);
-      letter-spacing: 1px;
-    }
-
-    .trace-cell.blank-practice {
-      color: transparent;
-    }
-
-    .read-card {
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .read-emoji {
-      font-size: 46px;
-      margin-bottom: 6px;
-    }
-
-    .syllables {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin: 8px 0;
-      flex-wrap: wrap;
-    }
-
-    .syllable-pill {
-      border: 2px solid #2563eb;
-      color: #1d4ed8;
-      background: #eff6ff;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 16px;
-    }
-
-    .full-word {
-      font-size: 20px;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
-    .ws-footer {
-      margin-top: 16px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 720px) {
-      .grid-items {
-        grid-template-columns: 1fr;
-      }
-      .ws-top {
+    @media (max-width: 680px) {
+      .sheet-header {
         flex-direction: column;
       }
-      .ws-student-box {
+      .student-meta {
         text-align: left;
       }
-      .tracing-row {
-        flex-direction: column;
-      }
-      .tracing-sample-box {
-        border-right: none;
-        border-bottom: 2px dashed #e2e8f0;
-        padding-right: 0;
-        padding-bottom: 8px;
-        width: 100%;
-      }
-      .tracing-lines {
-        width: 100%;
+      .canvas-frame {
+        min-height: 360px;
       }
     }
 
@@ -651,11 +459,11 @@
         background: #ffffff;
         padding: 0;
       }
-      .top-banner,
+      .header,
       .panel {
         display: none !important;
       }
-      .worksheet {
+      .a4-sheet {
         border: 2px solid #000000;
         box-shadow: none;
         padding: 12px;
@@ -665,1100 +473,600 @@
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <div class="top-banner">
+  <div class="container">
+    <div class="header">
       <div>
-        <h1>🌈 Studio Mewarnai (120+ Gambar) & Lembar Kerja Anak</h1>
-        <p>100% Gratis! Gambar hitam-putih sesuai perintah, posisi gambar bisa digeser & diatur ukurannya, serta latihan menulis huruf & angka bertingkat.</p>
+        <h1>🎨 KrayonAI Studio — Generator Gambar Mewarnai AI</h1>
+        <p>Tulis perintah gambar bebas, AI menyusun Prompt JSON & merender 1 lembar A4 gambar garis hitam-putih siap download PDF.</p>
       </div>
-      <div class="free-badge">⚡ 100% GRATIS • 120+ ADEGAN</div>
+      <div class="badge-pill">⚡ Dual Mode AI (Gratis & Gemini API)</div>
     </div>
 
-    <!-- LANGKAH 1: PILIH AKTIVITAS -->
-    <div class="panel" id="step1Panel">
-      <div class="panel-title">
-        <span class="step-badge">Langkah 1</span>
-        <span>Pilih apa yang ingin Anda buat:</span>
+    <!-- PANEL INPUT & PENGATURAN AI -->
+    <div class="panel">
+      <div class="section-label">1. Pilih Mode AI & Tulis Perintah Gambar</div>
+
+      <div class="mode-switch-bar">
+        <button type="button" class="mode-btn active" id="btnModeFree">🆓 Mode Gratis (Tanpa API Key)</button>
+        <button type="button" class="mode-btn" id="btnModeApi">🔑 Mode Gemini API Key</button>
+        <div class="api-input-wrap hidden" id="apiInputWrap">
+          <input type="password" id="geminiApiKey" placeholder="Masukkan Gemini API Key Anda (AIzaSy...)..." />
+        </div>
       </div>
 
-      <div class="category-grid">
-        <button class="cat-card" data-mode="coloring">
-          <span class="cat-icon">🎨</span>
-          <span class="cat-info">
-            <strong>Gambar Mewarnai (120+ Adegan)</strong>
-            <span>1 lembar 1 gambar besar, posisi bisa diubah</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="writing_letters">
-          <span class="cat-icon">🔤</span>
-          <span class="cat-info">
-            <strong>Menulis Huruf Bertingkat</strong>
-            <span>Mulai 1 huruf → suku kata → kata</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="writing_numbers">
-          <span class="cat-icon">🔢</span>
-          <span class="cat-info">
-            <strong>Menulis Angka Bertingkat</strong>
-            <span>Mulai satuan 1-9 → belasan → puluhan</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="reading">
-          <span class="cat-icon">📖</span>
-          <span class="cat-info">
-            <strong>Latihan Membaca</strong>
-            <span>Eja suku kata & kosakata bergambar</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="counting">
-          <span class="cat-icon">🧮</span>
-          <span class="cat-info">
-            <strong>Berhitung Benda</strong>
-            <span>Hitung objek sesuai tema perintah</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="addition">
-          <span class="cat-icon">➕</span>
-          <span class="cat-info">
-            <strong>Penjumlahan</strong>
-            <span>Tambah kelompok benda bertema</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="subtraction">
-          <span class="cat-icon">➖</span>
-          <span class="cat-info">
-            <strong>Pengurangan</strong>
-            <span>Hitung sisa benda yang dicoret</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="multiplication">
-          <span class="cat-icon">✖️</span>
-          <span class="cat-info">
-            <strong>Perkalian & Pembagian</strong>
-            <span>Kelompok benda & bagi rata</span>
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <!-- LANGKAH 2: PERINTAH & PENGATURAN TINGKAT -->
-    <div class="panel hidden" id="step2Panel">
-      <div class="panel-title">
-        <span class="step-badge">Langkah 2</span>
-        <span id="selectedModeTitle">🤖 Tulis Perintah & Pilih Tingkat</span>
-      </div>
-
-      <div class="ai-prompt-box" id="promptBoxWrap">
-        <label for="aiPromptInput">Tulis perintah bebas sesuai keinginan Anda:</label>
-        <div class="ai-prompt-row">
+      <div class="prompt-box">
+        <div class="prompt-row">
           <input
             type="text"
-            id="aiPromptInput"
-            placeholder="Contoh: gajah mandi di sungai, robot di luar angkasa, kapal di laut, kereta di gunung..."
+            id="userPromptInput"
+            placeholder="Tulis perintah bebas: gajah mandi di sungai, kucing naik sepeda, astronaut di bulan..."
           />
-          <button class="btn btn-ai" id="btnGenerate">✨ Buat Lembar Sekarang</button>
+          <button type="button" class="btn btn-primary" id="btnRenderAi">✨ Buat Gambar Mewarnai AI</button>
         </div>
-        <div class="theme-chips" id="promptChips">
-          <span class="chip-label">Contoh perintah (120+ kombinasi):</span>
-          <button type="button" class="theme-chip" data-prompt="Gajah mandi di sungai">🐘 Gajah mandi di sungai</button>
-          <button type="button" class="theme-chip" data-prompt="Kucing bermain bola di taman bunga">🐱 Kucing di taman</button>
-          <button type="button" class="theme-chip" data-prompt="Dinosaurus di gunung berapi">🦕 Dino di gunung</button>
-          <button type="button" class="theme-chip" data-prompt="Roket terbang ke bulan dan bintang">🚀 Roket di angkasa</button>
-          <button type="button" class="theme-chip" data-prompt="Kapal berlayar dan ikan di laut">⛵ Kapal & ikan di laut</button>
-          <button type="button" class="theme-chip" data-prompt="Kereta api melaju di pegunungan">🚂 Kereta di gunung</button>
-          <button type="button" class="theme-chip" data-prompt="Robot lucu di planet luar angkasa">🤖 Robot luar angkasa</button>
-          <button type="button" class="theme-chip" data-prompt="Singa dan jerapah di padang rumput">🦁 Singa & jerapah</button>
-          <button type="button" class="theme-chip" data-prompt="Pesawat terbang di atas awan">✈️ Pesawat di awan</button>
-          <button type="button" class="theme-chip" data-prompt="Kelinci dan kupu-kupu di kebun">🐰 Kelinci & kupu-kupu</button>
+        <div class="chips-row">
+          <span>Contoh perintah:</span>
+          <button type="button" class="chip" data-prompt="Gajah lucu sedang mandi menyemprotkan air di sungai">🐘 Gajah mandi di sungai</button>
+          <button type="button" class="chip" data-prompt="Kucing menggemaskan bermain bola di taman bunga">🐱 Kucing main bola</button>
+          <button type="button" class="chip" data-prompt="Dinosaurus ramah berjalan di dekat gunung berapi">🦕 Dinosaurus di gunung</button>
+          <button type="button" class="chip" data-prompt="Roket luar angkasa terbang menuju bulan dan bintang">🚀 Roket di angkasa</button>
+          <button type="button" class="chip" data-prompt="Ikan paus dan kura-kura berenang di dasar laut">🐋 Ikan & kura-kura</button>
+          <button type="button" class="chip" data-prompt="Mobil klasik melaju di jalan depan rumah dan pohon">🚗 Mobil & rumah</button>
         </div>
       </div>
 
-      <div class="options-grid">
+      <div class="settings-grid">
         <div class="field">
-          <label for="studentName">Nama Anak / Siswa</label>
+          <label for="studentName">Nama Anak / Siswa (Opsional)</label>
           <input type="text" id="studentName" placeholder="Contoh: Aisyah / Budi" />
         </div>
-
-        <!-- Tingkat Menulis Huruf -->
-        <div class="field hidden" id="letterLevelWrap">
-          <label for="letterLevel">Tingkat Menulis Huruf (Bertingkat)</label>
-          <select id="letterLevel">
-            <option value="1" selected>Tingkat 1: 1 Huruf Tunggal (A, B, C...)</option>
-            <option value="2">Tingkat 2: Suku Kata (GA, JAH, KU, CING...)</option>
-            <option value="3">Tingkat 3: Kata Pendek (GAJAH, BOLA, IKAN...)</option>
-            <option value="4">Tingkat 4: Kata Panjang (KUPU-KUPU, MATAHARI...)</option>
+        <div class="field">
+          <label for="artStyle">Gaya Garis Mewarnai</label>
+          <select id="artStyle">
+            <option value="bold_kids" selected>Garis Tebal Sederhana (PAUD / TK)</option>
+            <option value="storybook">Ilustrasi Buku Cerita (SD Kelas 1–3)</option>
+            <option value="detailed">Detail Menarik (SD Kelas 4–6)</option>
           </select>
         </div>
-
-        <!-- Tingkat Menulis Angka -->
-        <div class="field hidden" id="numberLevelWrap">
-          <label for="numberLevel">Tingkat Menulis Angka (Bertingkat)</label>
-          <select id="numberLevel">
-            <option value="1" selected>Tingkat 1: Angka Satuan (1 – 9)</option>
-            <option value="2">Tingkat 2: Angka Belasan (10 – 20)</option>
-            <option value="3">Tingkat 3: Angka Puluhan (21 – 50)</option>
-            <option value="4">Tingkat 4: Angka Besar (50 – 100)</option>
-          </select>
-        </div>
-
-        <div class="field" id="countFieldWrap">
-          <label for="itemCount">Jumlah Baris / Soal</label>
-          <select id="itemCount">
-            <option value="5" selected>5 Baris / Soal</option>
-            <option value="6">6 Baris / Soal</option>
-            <option value="8">8 Baris / Soal</option>
-          </select>
-        </div>
-
-        <div class="field" id="mathLevelWrap">
-          <label for="maxNumber">Rentang Angka Berhitung</label>
-          <select id="maxNumber">
-            <option value="5">Mudah — Angka 1–5 (PAUD / TK)</option>
-            <option value="10" selected>Sedang — Angka 1–10 (TK / Kelas 1)</option>
-            <option value="20">Menantang — Angka 1–20 (Kelas 1–2)</option>
+        <div class="field">
+          <label for="renderEngine">Mesin Render Gambar</label>
+          <select id="renderEngine">
+            <option value="ai_hybrid" selected>AI Image Generator + Cadangan Vektor Otomatis</option>
+            <option value="vector_instant">Vektor Hitam-Putih Instan (Offline / Super Cepat)</option>
           </select>
         </div>
       </div>
+
+      <div class="status-bar hidden" id="statusBar"></div>
+      <pre class="json-preview hidden" id="jsonPreviewBox"></pre>
     </div>
 
-    <!-- LANGKAH 3: DOWNLOAD PDF & KONTROL UBAH POSISI GAMBAR -->
-    <div class="panel hidden" id="step3Toolbar">
-      <div class="panel-title">
-        <span class="step-badge">Langkah 3</span>
-        <span>Lembar Kerja Siap — Atur Posisi Gambar & Download File PDF</span>
-      </div>
-      <div class="action-row">
-        <button class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF</button>
-        <button class="btn btn-ai" id="btnRegenerate">🔄 Acak Variasi / Soal Baru</button>
-        <button class="btn btn-amber hidden" id="btnToggleKey">👁️ Tampilkan Kunci</button>
-        <button class="btn btn-success" id="btnPrint">🖨️ Cetak Printer</button>
+    <!-- PANEL DOWNLOAD PDF & ATUR POSISI -->
+    <div class="panel hidden" id="resultControlsPanel">
+      <div class="section-label">2. Atur Posisi Gambar & Download File PDF</div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF (A4)</button>
+        <button type="button" class="btn btn-primary" id="btnRegenerate">🔄 Buat Variasi Gambar Baru</button>
+        <button type="button" class="btn btn-outline" id="btnToggleJson">{ } Lihat Prompt JSON</button>
+        <button type="button" class="btn btn-success" id="btnPrint">🖨️ Cetak Printer</button>
       </div>
 
-      <!-- Kontrol Geser Posisi & Ukuran Gambar (Khusus Mode Mewarnai) -->
-      <div class="position-control-box hidden" id="positionControlBox">
-        <div class="position-control-title">
-          <span>🎛️ Atur Posisi, Ukuran & Arah Gambar di Lembar Cetak:</span>
-          <div class="mini-btn-group">
-            <button type="button" class="btn-mini" id="btnFlipImg">↔️ Balik Arah (Kiri/Kanan)</button>
-            <button type="button" class="btn-mini" id="btnResetPos">↺ Reset Posisi Tengah</button>
+      <div class="adjust-box">
+        <div class="adjust-grid">
+          <div class="slider-grp">
+            <label><span>Geser Kiri ↔ Kanan</span><span id="lblX">0px</span></label>
+            <input type="range" id="posX" min="-150" max="150" value="0" />
           </div>
-        </div>
-        <div class="sliders-grid">
-          <div class="slider-item">
-            <label><span>Geser Kiri ↔ Kanan</span><span id="valPosX">0</span></label>
-            <input type="range" id="rangePosX" min="-180" max="180" value="0" />
+          <div class="slider-grp">
+            <label><span>Geser Atas ↕ Bawah</span><span id="lblY">0px</span></label>
+            <input type="range" id="posY" min="-120" max="120" value="0" />
           </div>
-          <div class="slider-item">
-            <label><span>Geser Atas ↕ Bawah</span><span id="valPosY">0</span></label>
-            <input type="range" id="rangePosY" min="-130" max="130" value="0" />
+          <div class="slider-grp">
+            <label><span>Ukuran Gambar</span><span id="lblScale">100%</span></label>
+            <input type="range" id="scaleVal" min="65" max="135" value="100" />
           </div>
-          <div class="slider-item">
-            <label><span>Ukuran Gambar (Zoom)</span><span id="valScale">100%</span></label>
-            <input type="range" id="rangeScale" min="60" max="135" value="100" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" style="padding:8px 12px;font-size:12px;" id="btnFlip">↔️ Balik Arah</button>
+            <button type="button" class="btn btn-outline" style="padding:8px 12px;font-size:12px;" id="btnReset">↺ Reset</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- AREA LEMBAR KERJA A4 -->
-    <div class="worksheet hidden" id="worksheet">
-      <div class="ws-top">
+    <!-- LEMBAR KERJA A4 (1 LEMBAR = 1 GAMBAR MEWARNAI) -->
+    <div class="a4-sheet hidden" id="a4Worksheet">
+      <div class="sheet-header">
         <div>
-          <h2 class="ws-title" id="wsTitle">🎨 Lembar Mewarnai Bergambar</h2>
-          <p class="ws-sub" id="wsInstruction">Warnai gambar di bawah ini dengan warna kesukaanmu!</p>
+          <h2 class="sheet-title" id="sheetTitle">🎨 Lembar Mewarnai Gambar</h2>
+          <p class="sheet-sub" id="sheetSub">Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!</p>
         </div>
-        <div class="ws-student-box">
-          <div><strong>Nama:</strong> <span id="displayName">______________________</span></div>
-          <div><strong>Tanggal:</strong> <span id="displayDate"></span></div>
+        <div class="student-meta">
+          <div><strong>Nama:</strong> <span id="outName">______________________</span></div>
+          <div><strong>Tanggal:</strong> <span id="outDate"></span></div>
         </div>
       </div>
 
-      <div id="wsContent"></div>
+      <div class="canvas-frame" id="canvasFrame">
+        <div class="render-target" id="renderTarget"></div>
+      </div>
 
-      <div class="ws-footer">
-        <span>Studio Belajar Bergambar Anak — Siap Cetak A4</span>
-        <span id="footerRightText">Selamat Belajar & Berkarya!</span>
+      <div class="sheet-footer">
+        <span id="footerCaption">Tema: -</span>
+        <span>Nilai / Bintang: ⭐ ⭐ ⭐ ⭐ ⭐</span>
       </div>
     </div>
   </div>
 
   <script>
-    const MODE_LABELS = {
-      coloring: "🎨 Gambar Mewarnai (120+ Adegan)",
-      writing_letters: "🔤 Latihan Menulis Huruf Bertingkat",
-      writing_numbers: "🔢 Latihan Menulis Angka Bertingkat",
-      reading: "📖 Latihan Membaca Suku Kata",
-      counting: "🧮 Berhitung Benda",
-      addition: "➕ Penjumlahan Bergambar",
-      subtraction: "➖ Pengurangan Bergambar",
-      multiplication: "✖️ Perkalian & Pembagian"
-    };
-
-    const KEYWORD_ITEMS = [
-      { keys: ["gajah"], emoji: "🐘", name: "Gajah", syllables: ["GA", "JAH"], word: "GAJAH" },
-      { keys: ["sungai", "air", "mandi"], emoji: "💦", name: "Percikan Air", syllables: ["SU", "NGAI"], word: "SUNGAI" },
-      { keys: ["ikan", "laut"], emoji: "🐟", name: "Ikan", syllables: ["I", "KAN"], word: "IKAN" },
-      { keys: ["kucing"], emoji: "🐱", name: "Kucing", syllables: ["KU", "CING"], word: "KUCING" },
-      { keys: ["bola"], emoji: "⚽", name: "Bola", syllables: ["BO", "LA"], word: "BOLA" },
-      { keys: ["dinosaurus", "dino"], emoji: "🦕", name: "Dinosaurus", syllables: ["DI", "NO"], word: "DINO" },
-      { keys: ["apel", "buah"], emoji: "🍎", name: "Apel", syllables: ["A", "PEL"], word: "APEL" },
-      { keys: ["roket", "angkasa"], emoji: "🚀", name: "Roket", syllables: ["RO", "KET"], word: "ROKET" },
-      { keys: ["bulan"], emoji: "🌙", name: "Bulan", syllables: ["BU", "LAN"], word: "BULAN" },
-      { keys: ["bintang"], emoji: "⭐", name: "Bintang", syllables: ["BIN", "TANG"], word: "BINTANG" },
-      { keys: ["mobil"], emoji: "🚗", name: "Mobil", syllables: ["MO", "BIL"], word: "MOBIL" },
-      { keys: ["bunga", "taman", "kebun"], emoji: "🌻", name: "Bunga", syllables: ["BU", "NGA"], word: "BUNGA" },
-      { keys: ["pohon", "hutan"], emoji: "🌳", name: "Pohon", syllables: ["PO", "HON"], word: "POHON" },
-      { keys: ["kupu"], emoji: "🦋", name: "Kupu-kupu", syllables: ["KU", "PU"], word: "KUPU-KUPU" },
-      { keys: ["kelinci"], emoji: "🐰", name: "Kelinci", syllables: ["KE", "LIN", "CI"], word: "KELINCI" },
-      { keys: ["kura"], emoji: "🐢", name: "Kura-kura", syllables: ["KU", "RA"], word: "KURA-KURA" },
-      { keys: ["singa"], emoji: "🦁", name: "Singa", syllables: ["SI", "NGA"], word: "SINGA" },
-      { keys: ["jerapah"], emoji: "🦒", name: "Jerapah", syllables: ["JE", "RA", "PAH"], word: "JERAPAH" },
-      { keys: ["kereta"], emoji: "🚂", name: "Kereta", syllables: ["KE", "RE", "TA"], word: "KERETA" },
-      { keys: ["pesawat"], emoji: "✈️", name: "Pesawat", syllables: ["PE", "SA", "WAT"], word: "PESAWAT" },
-      { keys: ["kapal", "perahu"], emoji: "⛵", name: "Kapal", syllables: ["KA", "PAL"], word: "KAPAL" },
-      { keys: ["robot"], emoji: "🤖", name: "Robot", syllables: ["RO", "BOT"], word: "ROBOT" }
-    ];
-
-    let currentMode = null;
-    let showKey = false;
-    let currentGeneratedData = null;
-
-    // State Posisi Gambar Mewarnai (bisa diubah-ubah pengguna)
-    let imgPosX = 0;
-    let imgPosY = 0;
-    let imgScale = 100;
-    let imgFlipX = 1;
+    let aiMode = "free"; // "free" | "api"
+    let currentJsonPlan = null;
+    let currentSeed = 12345;
+    let posX = 0, posY = 0, scaleVal = 100, flipX = 1;
 
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    // =========================================================================
-    // KOLEKSI 120+ KOMBINASI GAMBAR MEWARNAI HITAM-PUTIH (16 SUBJEK × 8 LATAR)
-    // =========================================================================
-
-    const SVG_BACKGROUNDS = {
-      sungai: (v) => `
-        <circle cx="${95 + (v % 3) * 40}" cy="75" r="34" fill="#ffffff"/>
-        <line x1="${95 + (v % 3) * 40}" y1="26" x2="${95 + (v % 3) * 40}" y2="35"/>
-        <line x1="${95 + (v % 3) * 40}" y1="115" x2="${95 + (v % 3) * 40}" y2="124"/>
-        <path d="M510 75 a24 24 0 0 1 46 -7 a26 26 0 0 1 36 24 a20 20 0 0 1 -6 34 h-72 a21 21 0 0 1 -4 -51z" fill="#ffffff"/>
-        <path d="M10 340 Q140 270 280 340 T560 335 T750 345" fill="none"/>
-        <ellipse cx="115" cy="395" rx="42" ry="22" fill="#ffffff"/>
-        <ellipse cx="155" cy="405" rx="28" ry="15" fill="#ffffff"/>
-        <ellipse cx="645" cy="400" rx="46" ry="24" fill="#ffffff"/>
-        <path d="M55 395 L48 365 M65 395 L65 360 M75 395 L82 368"/>
-        <path d="M10 430 Q95 412 180 430 T350 430 T520 430 T750 430" fill="none"/>
-        <path d="M25 468 Q115 450 205 468 T385 468 T565 468 T735 468" fill="none"/>
-        <path d="M15 505 Q110 488 205 505 T395 505 T585 505 T745 505" fill="none"/>
-      `,
-      laut: (v) => `
-        <path d="M10 65 Q70 45 130 65 T250 65 T370 65 T490 65 T610 65 T750 65" fill="none"/>
-        <circle cx="${140 + (v % 4) * 25}" cy="150" r="14" fill="#ffffff"/>
-        <circle cx="${165 + (v % 4) * 25}" cy="115" r="9" fill="#ffffff"/>
-        <circle cx="590" cy="170" r="16" fill="#ffffff"/>
-        <path d="M75 520 Q55 460 80 410 Q100 360 75 310" fill="none"/>
-        <path d="M105 520 Q125 470 100 420 Q80 375 105 330" fill="none"/>
-        <path d="M655 520 Q635 465 660 415 Q680 365 655 315" fill="none"/>
-        <path d="M10 495 Q190 475 380 495 T750 495" fill="none"/>
-        <polygon points="530,482 537,496 552,498 541,508 544,522 530,515 516,522 519,508 508,498 523,496" fill="#ffffff"/>
-      `,
-      angkasa: (v) => `
-        <path d="M115 65 A45 45 0 1 0 145 145 A36 36 0 1 1 115 65 Z" fill="#ffffff"/>
-        <circle cx="625" cy="115" r="36" fill="#ffffff"/>
-        <ellipse cx="625" cy="115" rx="64" ry="14" transform="rotate(-18 625 115)" fill="none"/>
-        <polygon points="240,65 246,80 262,82 250,92 253,108 240,100 227,108 230,92 218,82 234,80" fill="#ffffff"/>
-        <polygon points="480,55 485,68 499,70 488,79 491,92 480,85 469,92 472,79 461,70 475,68" fill="#ffffff"/>
-        <polygon points="120,340 126,355 142,357 130,367 133,383 120,375 107,383 110,367 98,357 114,355" fill="#ffffff"/>
-        <polygon points="640,360 646,375 662,377 650,387 653,403 640,395 627,403 630,387 618,377 634,375" fill="#ffffff"/>
-        <path d="M10 475 Q200 440 380 475 T750 475" fill="none"/>
-        <ellipse cx="190" cy="495" rx="34" ry="11" fill="#ffffff"/>
-        <ellipse cx="560" cy="500" rx="40" ry="12" fill="#ffffff"/>
-      `,
-      taman: (v) => `
-        <circle cx="95" cy="75" r="32" fill="#ffffff"/>
-        <path d="M520 70 a22 22 0 0 1 42 -6 a24 24 0 0 1 34 22 a18 18 0 0 1 -6 32 h-68 a20 20 0 0 1 -2 -48z" fill="#ffffff"/>
-        <path d="M10 435 Q190 405 380 435 T750 435" fill="none"/>
-        <line x1="105" y1="425" x2="105" y2="495"/>
-        <circle cx="105" cy="405" r="12" fill="#ffffff"/>
-        <circle cx="88" cy="395" r="11" fill="#ffffff"/><circle cx="122" cy="395" r="11" fill="#ffffff"/>
-        <circle cx="88" cy="415" r="11" fill="#ffffff"/><circle cx="122" cy="415" r="11" fill="#ffffff"/>
-        <line x1="655" y1="425" x2="655" y2="495"/>
-        <circle cx="655" cy="405" r="12" fill="#ffffff"/>
-        <circle cx="638" cy="395" r="11" fill="#ffffff"/><circle cx="672" cy="395" r="11" fill="#ffffff"/>
-        <circle cx="638" cy="415" r="11" fill="#ffffff"/><circle cx="672" cy="415" r="11" fill="#ffffff"/>
-      `,
-      gunung: (v) => `
-        <polygon points="40,420 210,130 380,420" fill="#ffffff"/>
-        <polyline points="168,200 192,218 210,198 228,218 252,200" fill="none"/>
-        <polygon points="350,420 540,110 730,420" fill="#ffffff"/>
-        <polyline points="495,185 520,205 540,182 560,205 585,185" fill="none"/>
-        <circle cx="375" cy="85" r="30" fill="#ffffff"/>
-        <path d="M10 420 L750 420" fill="none"/>
-        <path d="M60 475 L52 445 M72 475 L72 440 M84 475 L92 448"/>
-      `,
-      kota: (v) => `
-        <rect x="45" y="190" width="95" height="230" fill="#ffffff"/>
-        <rect x="65" y="215" width="22" height="26" fill="#ffffff"/><rect x="102" y="215" width="22" height="26" fill="#ffffff"/>
-        <rect x="65" y="260" width="22" height="26" fill="#ffffff"/><rect x="102" y="260" width="22" height="26" fill="#ffffff"/>
-        <polygon points="585,250 650,185 715,250" fill="#ffffff"/>
-        <rect x="600" y="250" width="100" height="170" fill="#ffffff"/>
-        <rect x="636" y="345" width="28" height="75" fill="#ffffff"/>
-        <path d="M10 420 L750 420" fill="none"/>
-        <line x1="40" y1="465" x2="120" y2="465" stroke-dasharray="28 24"/>
-        <line x1="340" y1="465" x2="450" y2="465" stroke-dasharray="28 24"/>
-        <line x1="620" y1="465" x2="720" y2="465" stroke-dasharray="28 24"/>
-      `,
-      awan: (v) => `
-        <circle cx="110" cy="85" r="36" fill="#ffffff"/>
-        <path d="M75 210 a28 28 0 0 1 54 -8 a30 30 0 0 1 42 28 a22 22 0 0 1 -8 38 h-84 a24 24 0 0 1 -4 -58z" fill="#ffffff"/>
-        <path d="M510 155 a30 30 0 0 1 58 -8 a32 32 0 0 1 44 28 a24 24 0 0 1 -8 40 h-90 a26 26 0 0 1 -4 -60z" fill="#ffffff"/>
-        <path d="M120 435 a32 32 0 0 1 62 -10 a34 34 0 0 1 48 30 a24 24 0 0 1 -8 42 h-98 a26 26 0 0 1 -4 -62z" fill="#ffffff"/>
-        <path d="M470 430 a30 30 0 0 1 58 -8 a32 32 0 0 1 44 28 a24 24 0 0 1 -8 40 h-90 a26 26 0 0 1 -4 -60z" fill="#ffffff"/>
-      `,
-      padang: (v) => `
-        <path d="M570 395 L570 220" stroke-width="14"/>
-        <circle cx="570" cy="185" r="68" fill="#ffffff"/>
-        <circle cx="520" cy="205" r="45" fill="#ffffff"/>
-        <circle cx="620" cy="205" r="45" fill="#ffffff"/>
-        <circle cx="110" cy="80" r="32" fill="#ffffff"/>
-        <path d="M10 415 Q200 390 390 415 T750 415" fill="none"/>
-        <path d="M90 465 L82 435 M102 465 L102 430 M114 465 L122 438"/>
-        <path d="M270 485 L262 455 M282 485 L282 450 M294 485 L302 458"/>
-      `
+    // Kamus terjemahan ID -> EN untuk menjamin ketepatan subjek gambar saat Mode Gratis offline/cepat
+    const DICT_ID_EN = {
+      "gajah": "cute happy elephant",
+      "mandi": "taking a bath splashing water",
+      "sungai": "in a river with rocks and water ripples",
+      "kucing": "cute kitten",
+      "bermain": "playing",
+      "bola": "with a soccer ball",
+      "taman": "in a flower garden",
+      "bunga": "blooming flowers",
+      "sepeda": "riding a bicycle",
+      "dinosaurus": "friendly baby dinosaur",
+      "dino": "friendly baby dinosaur",
+      "gunung": "near mountains",
+      "berapi": "volcano",
+      "roket": "space rocket",
+      "luar": "outer",
+      "angkasa": "space",
+      "terbang": "flying",
+      "bulan": "crescent moon",
+      "bintang": "and stars",
+      "ikan": "happy fish",
+      "paus": "cute whale",
+      "kura-kura": "cute sea turtle",
+      "laut": "underwater ocean with coral",
+      "mobil": "classic cartoon car",
+      "rumah": "cozy house",
+      "pohon": "big tree",
+      "kelinci": "cute bunny",
+      "kupu-kupu": "butterfly",
+      "singa": "friendly lion",
+      "jerapah": "cute giraffe",
+      "pesawat": "airplane in clouds",
+      "kereta": "steam train",
+      "kapal": "sailboat on waves",
+      "robot": "friendly robot",
+      "astronaut": "cute astronaut"
     };
 
-    const SVG_SUBJECTS = {
-      gajah: (isBathing) => `
+    function quickTranslateToEnglish(text) {
+      return (text || "cute elephant bathing in a river")
+        .toLowerCase()
+        .split(/[\s,.-]+/)
+        .map(w => DICT_ID_EN[w] || w)
+        .join(" ");
+    }
+
+    // Pembersih JSON Anti-Error (seperti aplikasi pembuat soal kemarin)
+    function parseCleanJson(rawText) {
+      if (!rawText || typeof rawText !== "string") return null;
+      let cleaned = rawText
+        .replace(/```json/gi, "")
+        .replace(/```/g, "")
+        .trim();
+
+      const start = cleaned.indexOf("{");
+      const end = cleaned.lastIndexOf("}");
+      if (start !== -1 && end !== -1 && end > start) {
+        cleaned = cleaned.slice(start, end + 1);
+      }
+      cleaned = cleaned.replace(/,\s*([}\]])/g, "$1");
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // 1. PANGGILAN AI PENYUSUN PROMPT JSON (MODE GRATIS & MODE GEMINI API)
+    async function generateJsonPromptPlan(userPrompt, styleKey, seed) {
+      const styleDesc = {
+        bold_kids: "thick bold black outlines, very simple shapes for toddlers/kindergarten",
+        storybook: "clean black ink line art, charming children storybook illustration",
+        detailed: "intricate clean black line art, rich background details for older kids"
+      }[styleKey] || "thick bold black outlines";
+
+      const systemInstruction = `Kamu adalah AI Art Director spesialis buku mewarnai anak.
+Tugasmu mengubah perintah pengguna menjadi spesifikasi JSON untuk render gambar mewarnai hitam-putih.
+Perintah Pengguna: "${userPrompt}"
+Gaya Garis: "${styleDesc}"
+Seed Variasi: ${seed}
+
+Balas HANYA dengan JSON valid (tanpa markdown, tanpa penjelasan tambahan) sesuai skema ini:
+{
+  "judul_lembar": "Judul singkat Bahasa Indonesia yang menarik sesuai perintah",
+  "instruksi_anak": "Kalimat ajakan mewarnai ramah anak",
+  "subjek_utama": "Nama subjek utama",
+  "latar_suasana": "Deskripsi latar belakang",
+  "visual_prompt_en": "Detailed English prompt describing the exact scene requested by the user with unique pose/composition for seed ${seed}, black and white coloring book page, ${styleDesc}, pure white background, no grayscale, no shading, no color fill"
+}`;
+
+      if (aiMode === "api") {
+        const apiKey = document.getElementById("geminiApiKey").value.trim();
+        if (!apiKey) {
+          throw new Error("Silakan tempel Gemini API Key Anda terlebih dahulu, atau pilih Mode Gratis.");
+        }
+
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: systemInstruction }] }],
+              generationConfig: {
+                responseMimeType: "application/json",
+                temperature: 0.9
+              }
+            })
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Gagal terhubung ke Gemini API. Periksa kembali API Key Anda.");
+        }
+        const data = await response.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const parsed = parseCleanJson(rawText);
+        if (parsed && parsed.visual_prompt_en) return parsed;
+      } else {
+        // Mode Gratis: Panggil AI Teks Gratis dengan JSON mode + timeout cepat
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const url = `https://text.pollinations.ai/${encodeURIComponent(systemInstruction)}?seed=${seed}&json=true`;
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const raw = await res.text();
+            const parsed = parseCleanJson(raw);
+            if (parsed && parsed.visual_prompt_en) return parsed;
+          }
+        } catch (e) {
+          clearTimeout(timer);
+        }
+      }
+
+      // Fallback JSON Terstruktur Otomatis jika jaringan AI teks lambat
+      const translatedEn = quickTranslateToEnglish(userPrompt);
+      const variations = [
+        "cheerful front-angle composition, sunny sky with fluffy clouds",
+        "playful side-view action pose, cute nature elements around",
+        "wide storybook scene, joyful expression, clean open spaces to color",
+        "dynamic happy pose, charming background details"
+      ];
+      return {
+        judul_lembar: `🎨 Mewarnai: ${userPrompt.charAt(0).toUpperCase() + userPrompt.slice(1)}`,
+        instruksi_anak: "Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!",
+        subjek_utama: userPrompt,
+        latar_suasana: "Pemandangan ceria siap diwarnai",
+        visual_prompt_en: `children coloring book page of ${translatedEn}, ${variations[seed % variations.length]}, ${styleDesc}, pure white background, no shading, no color, clean black outlines`
+      };
+    }
+
+    // 2. CADANGAN VEKTOR HITAM-PUTIH LOKAL (JIKA GAMBAR EKSTERNAL GAGAL/OFFLINE)
+    function buildVectorColoringFallback(userPrompt, seed) {
+      const p = (userPrompt || "").toLowerCase();
+      const isRiver = p.includes("sungai") || p.includes("mandi") || p.includes("air");
+      const isSpace = p.includes("bulan") || p.includes("bintang") || p.includes("roket") || p.includes("angkasa");
+      const isOcean = p.includes("laut") || p.includes("ikan") || p.includes("paus") || p.includes("kura");
+
+      let bg = `
+        <circle cx="${100 + (seed % 3) * 35}" cy="75" r="32" fill="#ffffff"/>
+        <path d="M520 75 a24 24 0 0 1 46 -7 a26 26 0 0 1 36 24 a20 20 0 0 1 -6 34 h-72 a21 21 0 0 1 -4 -51z" fill="#ffffff"/>
+        <path d="M10 420 Q190 390 380 420 T750 420" fill="none"/>
+      `;
+      if (isRiver) {
+        bg += `
+          <path d="M10 435 Q95 415 180 435 T350 435 T520 435 T750 435" fill="none"/>
+          <path d="M25 475 Q115 455 205 475 T385 475 T565 475 T735 475" fill="none"/>
+          <ellipse cx="115" cy="400" rx="40" ry="20" fill="#ffffff"/>
+          <ellipse cx="645" cy="405" rx="44" ry="22" fill="#ffffff"/>
+        `;
+      } else if (isSpace) {
+        bg = `
+          <path d="M115 65 A45 45 0 1 0 145 145 A36 36 0 1 1 115 65 Z" fill="#ffffff"/>
+          <polygon points="580,65 586,80 602,82 590,92 593,108 580,100 567,108 570,92 558,82 574,80" fill="#ffffff"/>
+          <polygon points="240,85 245,98 259,100 248,109 251,122 240,115 229,122 232,109 221,100 235,98" fill="#ffffff"/>
+          <path d="M10 475 Q200 440 380 475 T750 475" fill="none"/>
+        `;
+      } else if (isOcean) {
+        bg = `
+          <path d="M10 65 Q70 45 130 65 T250 65 T370 65 T490 65 T610 65 T750 65" fill="none"/>
+          <path d="M75 520 Q55 460 80 410 Q100 360 75 310" fill="none"/>
+          <path d="M655 520 Q635 465 660 415 Q680 365 655 315" fill="none"/>
+          <path d="M10 495 Q190 475 380 495 T750 495" fill="none"/>
+        `;
+      }
+
+      let subject = `
         <rect x="295" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
         <rect x="435" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
         <ellipse cx="395" cy="295" rx="115" ry="82" fill="#ffffff"/>
-        <path d="M508 285 Q540 295 535 325" fill="none"/>
         <circle cx="285" cy="245" r="68" fill="#ffffff"/>
         <ellipse cx="338" cy="245" rx="36" ry="52" fill="#ffffff"/>
         <path d="M225 255 Q175 265 170 215 Q168 175 202 175 Q220 175 218 198 Q216 222 242 225" fill="#ffffff"/>
         <circle cx="262" cy="228" r="7" fill="#111827"/>
         <path d="M250 268 Q268 282 286 268" fill="none"/>
-        ${isBathing ? `
-          <path d="M192 170 Q175 120 140 135" fill="none" stroke-dasharray="8 6"/>
-          <path d="M200 168 Q200 110 225 115" fill="none" stroke-dasharray="8 6"/>
-          <path d="M208 172 Q235 125 265 145" fill="none" stroke-dasharray="8 6"/>
-          <circle cx="132" cy="145" r="7" fill="#ffffff"/><circle cx="232" cy="108" r="8" fill="#ffffff"/><circle cx="274" cy="154" r="7" fill="#ffffff"/>
-        ` : ""}
-      `,
-      kucing: (hasBall) => `
-        <path d="M455 340 Q525 310 510 250 Q502 225 485 240" fill="none"/>
-        <ellipse cx="380" cy="335" rx="78" ry="68" fill="#ffffff"/>
-        <ellipse cx="335" cy="395" rx="22" ry="16" fill="#ffffff"/>
-        <ellipse cx="425" cy="395" rx="22" ry="16" fill="#ffffff"/>
-        <circle cx="380" cy="225" r="66" fill="#ffffff"/>
-        <polygon points="325,180 315,120 362,162" fill="#ffffff"/>
-        <polygon points="435,180 445,120 398,162" fill="#ffffff"/>
-        <circle cx="356" cy="215" r="8" fill="#111827"/>
-        <circle cx="404" cy="215" r="8" fill="#111827"/>
-        <polygon points="373,234 387,234 380,244" fill="#111827"/>
-        <path d="M362 252 Q380 266 398 252" fill="none"/>
-        <line x1="295" y1="226" x2="338" y2="232"/><line x1="295" y1="244" x2="338" y2="242"/>
-        <line x1="465" y1="226" x2="422" y2="232"/><line x1="465" y1="244" x2="422" y2="242"/>
-        ${hasBall ? `<circle cx="245" cy="380" r="36" fill="#ffffff"/><path d="M220 355 Q245 380 220 405" fill="none"/><path d="M270 355 Q245 380 270 405" fill="none"/>` : ""}
-      `,
-      dinosaurus: () => `
-        <path d="M445 335 Q555 345 585 290 Q545 305 455 290" fill="#ffffff"/>
-        <polygon points="355,220 375,195 392,222" fill="#ffffff"/>
-        <polygon points="395,225 418,202 432,232" fill="#ffffff"/>
-        <polygon points="435,238 458,218 468,248" fill="#ffffff"/>
-        <ellipse cx="380" cy="315" rx="92" ry="75" fill="#ffffff"/>
-        <path d="M295 300 Q260 220 270 155 Q275 115 325 115 Q365 115 365 155 Q365 185 335 190 Q335 245 355 270" fill="#ffffff"/>
-        <circle cx="305" cy="145" r="7" fill="#111827"/>
-        <path d="M275 168 Q298 182 322 168" fill="none"/>
-        <rect x="315" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
-        <rect x="405" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
-        <circle cx="385" cy="300" r="14" fill="#ffffff"/><circle cx="425" cy="325" r="11" fill="#ffffff"/>
-      `,
-      roket: () => `
-        <polygon points="315,310 255,385 322,365" fill="#ffffff"/>
-        <polygon points="445,310 505,385 438,365" fill="#ffffff"/>
-        <path d="M380 95 C445 165, 455 275, 435 365 L325 365 C305 275, 315 165, 380 95 Z" fill="#ffffff"/>
-        <path d="M342 165 Q380 180 418 165" fill="none"/>
-        <circle cx="380" cy="245" r="34" fill="#ffffff"/><circle cx="380" cy="245" r="24" fill="#ffffff"/>
-        <path d="M345 368 Q365 445 380 415 Q395 445 415 368" fill="#ffffff"/>
-      `,
-      ikan: () => `
-        <ellipse cx="340" cy="255" rx="115" ry="68" fill="#ffffff"/>
-        <polygon points="452,255 535,195 535,315" fill="#ffffff"/>
-        <path d="M310 188 Q345 140 385 188" fill="#ffffff"/>
-        <path d="M320 322 Q345 360 375 322" fill="#ffffff"/>
-        <path d="M285 210 Q312 255 285 300" fill="none"/>
-        <circle cx="262" cy="240" r="9" fill="#111827"/>
-        <path d="M228 268 Q248 280 264 268" fill="none"/>
-        <path d="M340 230 Q358 245 340 260" fill="none"/><path d="M375 245 Q393 260 375 275" fill="none"/>
-      `,
-      kura: () => `
-        <path d="M250 325 A135 115 0 0 1 520 325 Z" fill="#ffffff"/>
-        <circle cx="215" cy="300" r="42" fill="#ffffff"/>
-        <circle cx="202" cy="292" r="7" fill="#111827"/>
-        <path d="M185 314 Q205 326 222 314" fill="none"/>
-        <ellipse cx="290" cy="348" rx="34" ry="22" fill="#ffffff"/>
-        <ellipse cx="475" cy="348" rx="34" ry="22" fill="#ffffff"/>
-        <polygon points="340,255 385,235 430,255 415,295 355,295" fill="none"/>
-      `,
-      mobil: () => `
-        <path d="M175 355 L215 245 L445 245 L515 300 L585 315 L585 375 L175 375 Z" fill="#ffffff"/>
-        <rect x="240" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
-        <rect x="345" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
-        <circle cx="265" cy="380" r="42" fill="#ffffff"/><circle cx="265" cy="380" r="18" fill="#ffffff"/>
-        <circle cx="495" cy="380" r="42" fill="#ffffff"/><circle cx="495" cy="380" r="18" fill="#ffffff"/>
-      `,
-      kereta: () => `
-        <rect x="200" y="220" width="230" height="130" rx="14" fill="#ffffff"/>
-        <rect x="430" y="165" width="125" height="185" rx="10" fill="#ffffff"/>
-        <rect x="455" y="190" width="75" height="55" rx="6" fill="#ffffff"/>
-        <rect x="245" y="160" width="38" height="60" fill="#ffffff"/>
-        <circle cx="255" cy="125" r="22" fill="#ffffff"/><circle cx="295" cy="105" r="28" fill="#ffffff"/>
-        <circle cx="255" cy="365" r="36" fill="#ffffff"/><circle cx="365" cy="365" r="36" fill="#ffffff"/><circle cx="495" cy="365" r="44" fill="#ffffff"/>
-      `,
-      pesawat: () => `
-        <ellipse cx="385" cy="255" rx="185" ry="48" fill="#ffffff"/>
-        <polygon points="525,245 595,180 575,260" fill="#ffffff"/>
-        <polygon points="345,245 280,145 385,235" fill="#ffffff"/>
-        <polygon points="345,275 285,365 395,280" fill="#ffffff"/>
-        <circle cx="275" cy="248" r="14" fill="#ffffff"/><circle cx="320" cy="248" r="14" fill="#ffffff"/>
-        <circle cx="365" cy="248" r="14" fill="#ffffff"/><circle cx="410" cy="248" r="14" fill="#ffffff"/>
-      `,
-      kapal: () => `
-        <polygon points="180,315 580,315 520,405 240,405" fill="#ffffff"/>
-        <line x1="380" y1="125" x2="380" y2="315" stroke-width="6"/>
-        <polygon points="380,135 235,295 380,295" fill="#ffffff"/>
-        <polygon points="392,155 515,295 392,295" fill="#ffffff"/>
-        <circle cx="310" cy="355" r="14" fill="#ffffff"/><circle cx="380" cy="355" r="14" fill="#ffffff"/><circle cx="450" cy="355" r="14" fill="#ffffff"/>
-      `,
-      robot: () => `
-        <line x1="380" y1="95" x2="380" y2="135"/><circle cx="380" cy="85" r="12" fill="#ffffff"/>
-        <rect x="315" y="135" width="130" height="95" rx="18" fill="#ffffff"/>
-        <circle cx="352" cy="175" r="14" fill="#ffffff"/><circle cx="408" cy="175" r="14" fill="#ffffff"/>
-        <rect x="348" y="202" width="64" height="14" rx="6" fill="#ffffff"/>
-        <rect x="295" y="242" width="170" height="125" rx="16" fill="#ffffff"/>
-        <rect x="335" y="270" width="90" height="55" rx="8" fill="#ffffff"/>
-        <rect x="240" y="255" width="45" height="95" rx="14" fill="#ffffff"/>
-        <rect x="475" y="255" width="45" height="95" rx="14" fill="#ffffff"/>
-        <rect x="325" y="367" width="38" height="65" rx="10" fill="#ffffff"/>
-        <rect x="397" y="367" width="38" height="65" rx="10" fill="#ffffff"/>
-      `,
-      singa: () => `
-        <circle cx="310" cy="245" r="88" fill="#ffffff" stroke-dasharray="14 6"/>
-        <ellipse cx="420" cy="315" rx="95" ry="65" fill="#ffffff"/>
-        <path d="M512 300 Q565 265 555 225" fill="none"/><ellipse cx="555" cy="218" rx="14" ry="18" fill="#ffffff"/>
-        <rect x="345" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
-        <rect x="445" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
-        <circle cx="310" cy="245" r="58" fill="#ffffff"/>
-        <circle cx="290" cy="234" r="7" fill="#111827"/><circle cx="330" cy="234" r="7" fill="#111827"/>
-        <polygon points="302,252 318,252 310,262" fill="#111827"/>
-        <path d="M294 272 Q310 284 326 272" fill="none"/>
-      `,
-      jerapah: () => `
-        <ellipse cx="425" cy="320" rx="82" ry="56" fill="#ffffff"/>
-        <rect x="360" y="360" width="24" height="75" rx="10" fill="#ffffff"/>
-        <rect x="460" y="360" width="24" height="75" rx="10" fill="#ffffff"/>
-        <polygon points="355,295 315,145 355,145 395,285" fill="#ffffff"/>
-        <ellipse cx="325" cy="135" rx="42" ry="32" fill="#ffffff"/>
-        <line x1="312" y1="105" x2="305" y2="82"/><circle cx="305" cy="78" r="7" fill="#ffffff"/>
-        <line x1="338" y1="105" x2="345" y2="82"/><circle cx="345" cy="78" r="7" fill="#ffffff"/>
-        <circle cx="310" cy="128" r="6" fill="#111827"/>
-        <circle cx="352" cy="195" r="11" fill="#ffffff"/><circle cx="365" cy="240" r="12" fill="#ffffff"/>
-      `,
-      kelinci: () => `
-        <ellipse cx="348" cy="135" rx="18" ry="58" transform="rotate(-10 348 135)" fill="#ffffff"/>
-        <ellipse cx="412" cy="135" rx="18" ry="58" transform="rotate(10 412 135)" fill="#ffffff"/>
-        <ellipse cx="380" cy="335" rx="74" ry="72" fill="#ffffff"/>
-        <circle cx="458" cy="365" r="22" fill="#ffffff"/>
-        <ellipse cx="345" cy="402" rx="28" ry="15" fill="#ffffff"/>
-        <ellipse cx="415" cy="402" rx="28" ry="15" fill="#ffffff"/>
-        <circle cx="380" cy="230" r="62" fill="#ffffff"/>
-        <circle cx="358" cy="220" r="7" fill="#111827"/><circle cx="402" cy="220" r="7" fill="#111827"/>
-        <circle cx="380" cy="238" r="6" fill="#111827"/>
-        <path d="M364 252 Q380 264 396 252" fill="none"/>
-      `,
-      kupu: () => `
-        <ellipse cx="380" cy="275" rx="18" ry="95" fill="#ffffff"/>
-        <circle cx="380" cy="165" r="22" fill="#ffffff"/>
-        <path d="M370 145 Q345 105 330 115" fill="none"/>
-        <path d="M390 145 Q415 105 430 115" fill="none"/>
-        <ellipse cx="285" cy="225" rx="85" ry="62" fill="#ffffff"/>
-        <ellipse cx="475" cy="225" rx="85" ry="62" fill="#ffffff"/>
-        <ellipse cx="295" cy="325" rx="68" ry="52" fill="#ffffff"/>
-        <ellipse cx="465" cy="325" rx="68" ry="52" fill="#ffffff"/>
-        <circle cx="280" cy="220" r="24" fill="#ffffff"/><circle cx="480" cy="220" r="24" fill="#ffffff"/>
-      `,
-      burung: () => `
-        <ellipse cx="375" cy="265" rx="95" ry="68" fill="#ffffff"/>
-        <polygon points="468,255 545,215 535,295" fill="#ffffff"/>
-        <circle cx="305" cy="215" r="52" fill="#ffffff"/>
-        <polygon points="255,215 215,228 255,238" fill="#ffffff"/>
-        <circle cx="292" cy="205" r="7" fill="#111827"/>
-        <path d="M355 245 Q405 185 445 245 Q405 275 355 245 Z" fill="#ffffff"/>
-        <line x1="355" y1="332" x2="355" y2="385"/><line x1="405" y1="332" x2="405" y2="385"/>
-      `
-    };
+        <path d="M192 170 Q175 120 140 135" fill="none" stroke-dasharray="8 6"/>
+        <path d="M200 168 Q200 110 225 115" fill="none" stroke-dasharray="8 6"/>
+        <path d="M208 172 Q235 125 265 145" fill="none" stroke-dasharray="8 6"/>
+      `;
 
-    function composeColoringSceneSvg(userPrompt, variationSeed) {
-      const p = (userPrompt || "Gajah mandi di sungai").toLowerCase();
-
-      // 1. Deteksi Latar Belakang (8 Latar)
-      let bgKey = "taman";
-      if (p.includes("sungai") || p.includes("mandi") || p.includes("air") || p.includes("danau")) bgKey = "sungai";
-      else if (p.includes("laut") || p.includes("ikan") || p.includes("pantai") || p.includes("kapal")) bgKey = "laut";
-      else if (p.includes("bulan") || p.includes("bintang") || p.includes("angkasa") || p.includes("roket") || p.includes("planet")) bgKey = "angkasa";
-      else if (p.includes("gunung") || p.includes("bukit") || p.includes("dino")) bgKey = "gunung";
-      else if (p.includes("kota") || p.includes("mobil") || p.includes("rumah") || p.includes("jalan")) bgKey = "kota";
-      else if (p.includes("awan") || p.includes("pesawat") || p.includes("langit") || p.includes("terbang")) bgKey = "awan";
-      else if (p.includes("rumput") || p.includes("hutan") || p.includes("singa") || p.includes("jerapah")) bgKey = "padang";
-      else {
-        const bgKeys = Object.keys(SVG_BACKGROUNDS);
-        bgKey = bgKeys[variationSeed % bgKeys.length];
+      if (p.includes("kucing")) {
+        subject = `
+          <ellipse cx="380" cy="335" rx="78" ry="68" fill="#ffffff"/>
+          <circle cx="380" cy="225" r="66" fill="#ffffff"/>
+          <polygon points="325,180 315,120 362,162" fill="#ffffff"/>
+          <polygon points="435,180 445,120 398,162" fill="#ffffff"/>
+          <circle cx="356" cy="215" r="8" fill="#111827"/><circle cx="404" cy="215" r="8" fill="#111827"/>
+          <path d="M362 252 Q380 266 398 252" fill="none"/>
+          <circle cx="245" cy="380" r="36" fill="#ffffff"/>
+        `;
+      } else if (p.includes("roket")) {
+        subject = `
+          <polygon points="315,310 255,385 322,365" fill="#ffffff"/>
+          <polygon points="445,310 505,385 438,365" fill="#ffffff"/>
+          <path d="M380 95 C445 165, 455 275, 435 365 L325 365 C305 275, 315 165, 380 95 Z" fill="#ffffff"/>
+          <circle cx="380" cy="245" r="34" fill="#ffffff"/>
+          <path d="M345 368 Q365 445 380 415 Q395 445 415 368" fill="#ffffff"/>
+        `;
+      } else if (p.includes("ikan") || p.includes("paus")) {
+        subject = `
+          <ellipse cx="340" cy="255" rx="115" ry="68" fill="#ffffff"/>
+          <polygon points="452,255 535,195 535,315" fill="#ffffff"/>
+          <circle cx="262" cy="240" r="9" fill="#111827"/>
+          <path d="M228 268 Q248 280 264 268" fill="none"/>
+        `;
+      } else if (p.includes("dino")) {
+        subject = `
+          <ellipse cx="380" cy="315" rx="92" ry="75" fill="#ffffff"/>
+          <path d="M295 300 Q260 220 270 155 Q275 115 325 115 Q365 115 365 155 Q365 185 335 190 Q335 245 355 270" fill="#ffffff"/>
+          <circle cx="305" cy="145" r="7" fill="#111827"/>
+          <rect x="315" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
+          <rect x="405" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
+        `;
+      } else if (p.includes("mobil")) {
+        subject = `
+          <path d="M175 355 L215 245 L445 245 L515 300 L585 315 L585 375 L175 375 Z" fill="#ffffff"/>
+          <rect x="240" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
+          <rect x="345" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
+          <circle cx="265" cy="380" r="42" fill="#ffffff"/><circle cx="495" cy="380" r="42" fill="#ffffff"/>
+        `;
       }
 
-      // 2. Deteksi Subjek Utama (16 Subjek)
-      let subjectSvg = "";
-      if (p.includes("gajah")) subjectSvg = SVG_SUBJECTS.gajah(p.includes("mandi") || p.includes("sungai") || variationSeed % 2 === 0);
-      else if (p.includes("kucing")) subjectSvg = SVG_SUBJECTS.kucing(p.includes("bola") || variationSeed % 2 === 0);
-      else if (p.includes("dino")) subjectSvg = SVG_SUBJECTS.dinosaurus();
-      else if (p.includes("roket")) subjectSvg = SVG_SUBJECTS.roket();
-      else if (p.includes("ikan")) subjectSvg = SVG_SUBJECTS.ikan();
-      else if (p.includes("kura")) subjectSvg = SVG_SUBJECTS.kura();
-      else if (p.includes("mobil")) subjectSvg = SVG_SUBJECTS.mobil();
-      else if (p.includes("kereta")) subjectSvg = SVG_SUBJECTS.kereta();
-      else if (p.includes("pesawat")) subjectSvg = SVG_SUBJECTS.pesawat();
-      else if (p.includes("kapal") || p.includes("perahu")) subjectSvg = SVG_SUBJECTS.kapal();
-      else if (p.includes("robot")) subjectSvg = SVG_SUBJECTS.robot();
-      else if (p.includes("singa")) subjectSvg = SVG_SUBJECTS.singa();
-      else if (p.includes("jerapah")) subjectSvg = SVG_SUBJECTS.jerapah();
-      else if (p.includes("kelinci")) subjectSvg = SVG_SUBJECTS.kelinci();
-      else if (p.includes("kupu")) subjectSvg = SVG_SUBJECTS.kupu();
-      else if (p.includes("burung")) subjectSvg = SVG_SUBJECTS.burung();
-      else {
-        const allKeys = Object.keys(SVG_SUBJECTS);
-        const chosenKey = allKeys[variationSeed % allKeys.length];
-        subjectSvg = SVG_SUBJECTS[chosenKey](true);
-      }
-
-      const bgSvg = SVG_BACKGROUNDS[bgKey](variationSeed);
-
-      // Transformasi Posisi Subjek sesuai Slider Pengguna (Geser X, Geser Y, Zoom, Flip)
-      const scaleFactor = (imgScale / 100).toFixed(2);
-      const transformStr = `translate(${380 + imgPosX}, ${270 + imgPosY}) scale(${imgFlipX * scaleFactor}, ${scaleFactor}) translate(-380, -270)`;
-
-      return `<svg id="coloringSvgCanvas" viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      return `<svg viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
         <rect x="4" y="4" width="752" height="532" rx="14" fill="#ffffff" stroke="#111827" stroke-width="3"/>
-        ${bgSvg}
-        <g id="movableSubjectGroup" transform="${transformStr}">
-          ${subjectSvg}
-        </g>
+        ${bg}
+        ${subject}
       </svg>`;
     }
 
-    function applySubjectTransform() {
-      const group = document.getElementById("movableSubjectGroup");
-      if (!group) return;
-      const scaleFactor = (imgScale / 100).toFixed(2);
-      group.setAttribute(
-        "transform",
-        `translate(${380 + imgPosX}, ${270 + imgPosY}) scale(${imgFlipX * scaleFactor}, ${scaleFactor}) translate(-380, -270)`
-      );
-    }
+    // Konversi gambar AI ke Base64 DataURL melalui Canvas agar 100% aman saat di-download ke PDF (tanpa CORS taint)
+    function loadImageAsCleanBase64(imageUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const timeout = setTimeout(() => reject(new Error("Timeout")), 16000);
 
-    // =========================================================================
-    // GENERATOR MENULIS HURUF & ANGKA BERTINGKAT
-    // =========================================================================
-
-    function splitIndonesianSyllables(word) {
-      const clean = word.toUpperCase().replace(/[^A-Z]/g, "");
-      if (!clean) return ["BA", "CA"];
-      const parts = clean.match(/[^AIUEO]*[AIUEO]+(?:[^AIUEO](?=[^AIUEO]|$))?/g);
-      return parts && parts.length > 0 ? parts : [clean];
-    }
-
-    function buildLetterWritingItems(userPrompt, level, count) {
-      const cleanWords = (userPrompt || "Gajah mandi di sungai")
-        .toUpperCase()
-        .replace(/[^A-Z\s]/g, "")
-        .split(/\s+/)
-        .filter(Boolean);
-
-      const defaultWords = ["GAJAH", "SUNGAI", "KUCING", "BOLA", "ROKET", "BUNGA", "IKAN", "MOBIL", "APEL", "BUKU"];
-      const sourceWords = cleanWords.length > 0 ? [...cleanWords, ...defaultWords] : defaultWords;
-
-      if (level === 1) {
-        // Tingkat 1: 1 Huruf Tunggal (Huruf depan dari perintah + abjad acak)
-        const promptChars = Array.from(new Set(sourceWords.join("").split("")));
-        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-        const pool = [...promptChars, ...shuffleArray(alphabet)];
-        return Array.from({ length: count }, (_, idx) => {
-          const ch = pool[idx % pool.length];
-          return {
-            sample: `${ch} ${ch.toLowerCase()}`,
-            trace: ch,
-            hint: `Tingkat 1 • Huruf "${ch}"`,
-            wide: false
-          };
-        });
-      }
-
-      if (level === 2) {
-        // Tingkat 2: Suku Kata (2-3 huruf)
-        let syllablesPool = [];
-        sourceWords.forEach(w => {
-          syllablesPool.push(...splitIndonesianSyllables(w));
-        });
-        syllablesPool = Array.from(new Set(syllablesPool));
-        return Array.from({ length: count }, (_, idx) => {
-          const syl = syllablesPool[idx % syllablesPool.length];
-          return {
-            sample: syl,
-            trace: syl,
-            hint: `Tingkat 2 • Suku kata "${syl}"`,
-            wide: false
-          };
-        });
-      }
-
-      if (level === 3) {
-        // Tingkat 3: Kata Pendek (3-6 huruf)
-        const shortWords = Array.from(new Set(sourceWords.filter(w => w.length <= 6)));
-        const pool = shortWords.length ? shortWords : ["BOLA", "IKAN", "BUKU", "APEL", "GAJAH", "ROKET"];
-        return Array.from({ length: count }, (_, idx) => {
-          const word = pool[idx % pool.length];
-          return {
-            sample: word,
-            trace: word,
-            hint: `Tingkat 3 • Kata pendek`,
-            wide: true
-          };
-        });
-      }
-
-      // Tingkat 4: Kata Panjang / Gabungan
-      const longWords = ["MATAHARI", "KUPU-KUPU", "DINOSAURUS", "BERMAIN BOLA", "MANDI DI SUNGAI", "PESAWAT TERBANG"];
-      const customPhrase = userPrompt.trim().length > 5 ? [userPrompt.trim().toUpperCase()] : [];
-      const pool = [...customPhrase, ...shuffleArray(longWords)];
-      return Array.from({ length: count }, (_, idx) => {
-        const phrase = pool[idx % pool.length];
-        return {
-          sample: phrase,
-          trace: phrase,
-          hint: `Tingkat 4 • Kata / Kalimat`,
-          wide: true
+        img.onload = () => {
+          clearTimeout(timeout);
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || 768;
+            canvas.height = img.naturalHeight || 576;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            // Tingkatkan kontras hitam-putih murni untuk mewarnai
+            ctx.filter = "grayscale(100%) contrast(155%) brightness(108%)";
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/png"));
+          } catch (err) {
+            reject(err);
+          }
         };
+
+        img.onerror = () => {
+          clearTimeout(timeout);
+          reject(new Error("Image load error"));
+        };
+
+        img.src = imageUrl;
       });
     }
 
-    function buildNumberWritingItems(level, count) {
-      let min = 1, max = 9, label = "Tingkat 1 • Satuan (1–9)";
-      if (level === 2) { min = 10; max = 20; label = "Tingkat 2 • Belasan (10–20)"; }
-      else if (level === 3) { min = 21; max = 50; label = "Tingkat 3 • Puluhan (21–50)"; }
-      else if (level === 4) { min = 50; max = 100; label = "Tingkat 4 • Angka Besar (50–100)"; }
-
-      const nums = [];
-      for (let n = min; n <= max; n++) nums.push(n);
-      const selected = level === 1 ? nums.slice(0, count) : shuffleArray(nums).slice(0, count).sort((a, b) => a - b);
-
-      return selected.map(n => {
-        const dots = n <= 10 ? "🔵".repeat(n) : `${n} satuan`;
-        return {
-          sample: String(n),
-          trace: String(n),
-          hint: `${label} (${dots})`,
-          wide: false
-        };
-      });
+    function applyTransform() {
+      const target = document.getElementById("renderTarget");
+      if (!target) return;
+      const scale = (scaleVal / 100).toFixed(2);
+      target.style.transform = `translate(${posX}px, ${posY}px) scale(${flipX * scale}, ${scale})`;
     }
 
-    // =========================================================================
-    // GENERATOR TUGAS BERGAMBAR LAINNYA
-    // =========================================================================
-
-    function extractItemsFromUserPrompt(userPrompt) {
-      const lower = (userPrompt || "gajah mandi di sungai").toLowerCase();
-      const matched = KEYWORD_ITEMS.filter(item => item.keys.some(k => lower.includes(k)));
-      const combinedObjects = matched.length > 0
-        ? [...matched, ...shuffleArray(KEYWORD_ITEMS.filter(k => !matched.includes(k))).slice(0, 6)]
-        : shuffleArray(KEYWORD_ITEMS).slice(0, 8);
-      return { objects: combinedObjects, words: combinedObjects };
-    }
-
-    function renderEmojis(emoji, count, crossedCount = 0) {
-      return Array.from({ length: count }, (_, i) => {
-        const isCrossed = i >= count - crossedCount;
-        return `<span class="emoji-token ${isCrossed ? "emoji-crossed" : ""}">${emoji}</span>`;
-      }).join("");
-    }
-
-    function buildWorksheetData(userPrompt) {
-      const count = parseInt(document.getElementById("itemCount").value, 10);
-      const maxNum = parseInt(document.getElementById("maxNumber").value, 10);
-      const cleanPrompt = userPrompt || "Gajah mandi di sungai";
-      const extracted = extractItemsFromUserPrompt(cleanPrompt);
-      const variationSeed = randInt(1, 9999);
-
-      if (currentMode === "coloring") {
-        return {
-          title: `🎨 Lembar Mewarnai: ${cleanPrompt}`,
-          instruction: "Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!",
-          svg: composeColoringSceneSvg(cleanPrompt, variationSeed),
-          caption: cleanPrompt.charAt(0).toUpperCase() + cleanPrompt.slice(1),
-          variationCode: `#${variationSeed}`
-        };
-      }
-
-      if (currentMode === "writing_letters") {
-        const level = parseInt(document.getElementById("letterLevel").value, 10);
-        return {
-          title: `🔤 Latihan Menulis Huruf (Tingkat ${level})`,
-          instruction: "Tebalkan contoh huruf/kata pada kotak putus-putus, lalu tulis mandiri di kotak kosong!",
-          items: buildLetterWritingItems(cleanPrompt, level, count)
-        };
-      }
-
-      if (currentMode === "writing_numbers") {
-        const level = parseInt(document.getElementById("numberLevel").value, 10);
-        return {
-          title: `🔢 Latihan Menulis Angka (Tingkat ${level})`,
-          instruction: "Tebalkan angka pada garis putus-putus, lalu tulis ulang dengan rapi!",
-          items: buildNumberWritingItems(level, count)
-        };
-      }
-
-      if (currentMode === "reading") {
-        const pool = shuffleArray(extracted.words);
-        return {
-          title: `📖 Latihan Membaca: ${cleanPrompt}`,
-          instruction: "Eja setiap suku kata dengan lantang, lalu baca kata lengkapnya!",
-          items: Array.from({ length: count }, (_, idx) => pool[idx % pool.length])
-        };
-      }
-
-      if (currentMode === "counting") {
-        const objPool = shuffleArray(extracted.objects);
-        return {
-          title: `🧮 Berhitung Benda: ${cleanPrompt}`,
-          instruction: "Hitung berapa banyak gambar benda pada setiap kotak!",
-          items: Array.from({ length: count }, (_, idx) => {
-            const obj = objPool[idx % objPool.length];
-            const n = randInt(1, Math.min(maxNum, 15));
-            return { obj, n };
-          })
-        };
-      }
-
-      if (currentMode === "addition") {
-        const objPool = shuffleArray(extracted.objects);
-        return {
-          title: `➕ Penjumlahan: ${cleanPrompt}`,
-          instruction: "Jumlahkan kedua kelompok gambar berikut ini!",
-          items: Array.from({ length: count }, (_, idx) => {
-            const obj = objPool[idx % objPool.length];
-            const a = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
-            const b = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
-            return { obj, a, b, ans: a + b };
-          })
-        };
-      }
-
-      if (currentMode === "subtraction") {
-        const objPool = shuffleArray(extracted.objects);
-        return {
-          title: `➖ Pengurangan: ${cleanPrompt}`,
-          instruction: "Hitung sisa gambar yang tidak dicoret!",
-          items: Array.from({ length: count }, (_, idx) => {
-            const obj = objPool[idx % objPool.length];
-            const total = randInt(3, Math.max(4, maxNum));
-            const sub = randInt(1, total - 1);
-            return { obj, total, sub, ans: total - sub };
-          })
-        };
-      }
-
-      if (currentMode === "multiplication") {
-        const objPool = shuffleArray(extracted.objects);
-        return {
-          title: `✖️ Perkalian & Pembagian: ${cleanPrompt}`,
-          instruction: "Hitung total kelompok benda atau bagi rata benda berikut!",
-          items: Array.from({ length: count }, (_, idx) => {
-            const obj = objPool[idx % objPool.length];
-            const groups = randInt(2, 4);
-            const perGroup = randInt(2, 5);
-            return { obj, groups, perGroup, ans: groups * perGroup };
-          })
-        };
-      }
-    }
-
-    function renderWorksheetFromState() {
-      if (!currentGeneratedData || !currentMode) return;
-
-      const nameInput = document.getElementById("studentName").value.trim();
-      document.getElementById("displayName").textContent = nameInput || "______________________";
-      document.getElementById("displayDate").textContent = new Date().toLocaleDateString("id-ID", {
+    function updateStudentHeader() {
+      const nameVal = document.getElementById("studentName").value.trim();
+      document.getElementById("outName").textContent = nameVal || "______________________";
+      document.getElementById("outDate").textContent = new Date().toLocaleDateString("id-ID", {
         day: "2-digit",
         month: "long",
         year: "numeric"
       });
-
-      document.getElementById("wsTitle").textContent = currentGeneratedData.title;
-      document.getElementById("wsInstruction").textContent = currentGeneratedData.instruction;
-      const contentEl = document.getElementById("wsContent");
-      const toggleKeyBtn = document.getElementById("btnToggleKey");
-      const posBox = document.getElementById("positionControlBox");
-      const footerRight = document.getElementById("footerRightText");
-
-      if (currentMode === "coloring") {
-        toggleKeyBtn.classList.add("hidden");
-        posBox.classList.remove("hidden");
-        footerRight.textContent = `Lembar Mewarnai 1 Halaman Penuh • Variasi ${currentGeneratedData.variationCode}`;
-        contentEl.innerHTML = `
-          <div class="single-coloring-sheet">
-            ${currentGeneratedData.svg}
-            <div class="scene-caption-bar">
-              <span>Tema: ${currentGeneratedData.caption}</span>
-              <span>Bintang Prestasi: ⭐ ⭐ ⭐ ⭐ ⭐</span>
-            </div>
-          </div>`;
-        applySubjectTransform();
-      } else {
-        posBox.classList.add("hidden");
-        const isWriting = currentMode === "writing_letters" || currentMode === "writing_numbers";
-        toggleKeyBtn.classList.toggle("hidden", isWriting);
-        footerRight.innerHTML = isWriting
-          ? "Latihan Menulis Bertingkat — Siap Cetak A4"
-          : `Kunci Jawaban: <strong>${showKey ? "Ditampilkan" : "Tersembunyi"}</strong>`;
-
-        const items = currentGeneratedData.items;
-
-        if (isWriting) {
-          const rows = items.map((item) => {
-            const colsCount = item.wide ? 3 : 5;
-            const cells = Array.from({ length: colsCount }, (_, cIdx) => {
-              const isBlank = cIdx === colsCount - 1;
-              return `<div class="trace-cell ${isBlank ? "blank-practice" : ""}">${item.trace}</div>`;
-            }).join("");
-            return `<div class="tracing-row">
-              <div class="tracing-sample-box">
-                <div class="tracing-sample">${item.sample}</div>
-                <div class="tracing-subhint">${item.hint}</div>
-              </div>
-              <div class="tracing-lines ${item.wide ? "wide-cols" : ""}">${cells}</div>
-            </div>`;
-          }).join("");
-          contentEl.innerHTML = `<div>${rows}</div>`;
-        } else if (currentMode === "reading") {
-          const cards = items.map((w, idx) => {
-            const pills = w.syllables.map(s => `<span class="syllable-pill">${s}</span>`).join("");
-            return `<div class="read-card">
-              <div class="item-header">Kartu ${idx + 1}</div>
-              <div class="read-emoji">${w.emoji}</div>
-              <div class="syllables">${pills}</div>
-              <div class="full-word">${showKey ? w.word : "Baca: ________"}</div>
-            </div>`;
-          }).join("");
-          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        } else if (currentMode === "counting") {
-          const cards = items.map((it, idx) => `
-            <div class="item-card">
-              <div class="item-header">Soal ${idx + 1} — Hitung ${it.obj.name}</div>
-              <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.n)}</div></div>
-              <div class="answer-line">
-                <span>Jumlah ${it.obj.name}:</span>
-                <span class="blank-box">${showKey ? it.n : ""}</span>
-              </div>
-            </div>`).join("");
-          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        } else if (currentMode === "addition") {
-          const cards = items.map((it, idx) => `
-            <div class="item-card">
-              <div class="item-header">Soal ${idx + 1} (${it.obj.name})</div>
-              <div class="visual-art">
-                <span class="emoji-group">${renderEmojis(it.obj.emoji, it.a)}</span>
-                <strong style="font-size:20px;margin:0 6px;">+</strong>
-                <span class="emoji-group">${renderEmojis(it.obj.emoji, it.b)}</span>
-              </div>
-              <div class="math-expr">${it.a} + ${it.b} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
-            </div>`).join("");
-          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        } else if (currentMode === "subtraction") {
-          const cards = items.map((it, idx) => `
-            <div class="item-card">
-              <div class="item-header">Soal ${idx + 1} (${it.obj.name} dicoret ${it.sub})</div>
-              <div class="visual-art">
-                <div class="emoji-group">${renderEmojis(it.obj.emoji, it.total, it.sub)}</div>
-              </div>
-              <div class="math-expr">${it.total} − ${it.sub} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
-            </div>`).join("");
-          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        } else if (currentMode === "multiplication") {
-          const cards = items.map((it, idx) => {
-            const groupBoxes = Array.from({ length: it.groups }, () =>
-              `<span class="emoji-group">${renderEmojis(it.obj.emoji, it.perGroup)}</span>`
-            ).join(" ");
-            return `<div class="item-card">
-              <div class="item-header">Soal ${idx + 1} (${it.groups} kelompok × ${it.perGroup} ${it.obj.name})</div>
-              <div class="visual-art">${groupBoxes}</div>
-              <div class="math-expr">${it.groups} × ${it.perGroup} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
-            </div>`;
-          }).join("");
-          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        }
-      }
-
-      document.getElementById("step3Toolbar").classList.remove("hidden");
-      document.getElementById("worksheet").classList.remove("hidden");
     }
 
-    function runInstantGeneration(shouldScroll = true) {
-      if (!currentMode) return;
-      const userPrompt = document.getElementById("aiPromptInput").value.trim() || "Gajah mandi di sungai";
-      currentGeneratedData = buildWorksheetData(userPrompt);
-      renderWorksheetFromState();
-      if (shouldScroll) {
-        document.getElementById("worksheet").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
+    async function handleGenerateColoring() {
+      const btn = document.getElementById("btnRenderAi");
+      const statusBar = document.getElementById("statusBar");
+      const jsonBox = document.getElementById("jsonPreviewBox");
+      const target = document.getElementById("renderTarget");
+      const userPrompt = document.getElementById("userPromptInput").value.trim() || "Gajah lucu sedang mandi di sungai";
+      const artStyle = document.getElementById("artStyle").value;
+      const renderEngine = document.getElementById("renderEngine").value;
 
-    // Langkah 1: Pilih Jenis Lembar Kerja
-    document.querySelectorAll(".cat-card").forEach(card => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        currentMode = card.dataset.mode;
+      currentSeed = randInt(10000, 999999);
+      btn.disabled = true;
+      btn.textContent = "⏳ AI Sedang Menggambar...";
+      statusBar.classList.remove("hidden");
+      statusBar.textContent = `🤖 AI (${aiMode === "api" ? "Gemini API" : "Mode Gratis"}) sedang menyusun Prompt JSON untuk "${userPrompt}"...`;
 
-        document.getElementById("selectedModeTitle").textContent = `🤖 Pengaturan ${MODE_LABELS[currentMode]}`;
-        document.getElementById("step2Panel").classList.remove("hidden");
+      // Tampilkan lembar kerja A4 beserta animasi loading
+      document.getElementById("a4Worksheet").classList.remove("hidden");
+      document.getElementById("resultControlsPanel").classList.remove("hidden");
+      updateStudentHeader();
 
-        // Tampilkan input yang relevan saja sesuai mode
-        const isColoring = currentMode === "coloring";
-        const isLetterWriting = currentMode === "writing_letters";
-        const isNumberWriting = currentMode === "writing_numbers";
-        const isMath = ["counting", "addition", "subtraction", "multiplication"].includes(currentMode);
+      target.innerHTML = `
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+          <div>Sedang merender gambar mewarnai hitam-putih:<br/>"${userPrompt}"...</div>
+        </div>
+      `;
 
-        document.getElementById("promptChips").classList.toggle("hidden", isNumberWriting);
-        document.getElementById("letterLevelWrap").classList.toggle("hidden", !isLetterWriting);
-        document.getElementById("numberLevelWrap").classList.toggle("hidden", !isNumberWriting);
-        document.getElementById("countFieldWrap").classList.toggle("hidden", isColoring);
-        document.getElementById("mathLevelWrap").classList.toggle("hidden", !isMath);
+      try {
+        // Langkah 1: Dapatkan rencana Prompt JSON dari AI
+        const plan = await generateJsonPromptPlan(userPrompt, artStyle, currentSeed);
+        currentJsonPlan = plan;
+        jsonBox.textContent = JSON.stringify(plan, null, 2);
 
-        if (isNumberWriting) {
-          document.getElementById("aiPromptInput").placeholder = "Opsional: Judul latihan angka (misal: Belajar Angka Kelas 1)";
+        document.getElementById("sheetTitle").textContent = plan.judul_lembar || `🎨 Mewarnai: ${userPrompt}`;
+        document.getElementById("sheetSub").textContent = plan.instruksi_anak || "Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!";
+        document.getElementById("footerCaption").textContent = `Perintah: "${userPrompt}" • Variasi #${currentSeed}`;
+
+        if (renderEngine === "vector_instant") {
+          target.innerHTML = buildVectorColoringFallback(userPrompt, currentSeed);
+          statusBar.textContent = `✅ Gambar vektor mewarnai "${userPrompt}" selesai dirender secara instan!`;
         } else {
-          document.getElementById("aiPromptInput").placeholder = "Ketik bebas: gajah mandi di sungai, robot luar angkasa, kapal di laut...";
+          statusBar.textContent = `🎨 Prompt JSON siap! Merender ilustrasi garis hitam-putih dengan AI Image Renderer...`;
+          const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(plan.visual_prompt_en)}?width=768&height=576&seed=${currentSeed}&nologo=true&model=flux`;
+
+          try {
+            const cleanDataUrl = await loadImageAsCleanBase64(imageUrl);
+            target.innerHTML = `<img src="${cleanDataUrl}" alt="${userPrompt}" />`;
+            statusBar.textContent = `✅ Berhasil! Gambar mewarnai AI untuk "${userPrompt}" siap di-download sebagai file PDF.`;
+          } catch (imgErr) {
+            // Jika server gambar gratis sedang sibuk/rate-limit, langsung gunakan generator vektor hitam-putih lokal
+            target.innerHTML = buildVectorColoringFallback(userPrompt, currentSeed);
+            statusBar.textContent = `✅ Gambar mewarnai "${userPrompt}" berhasil dibuat (menggunakan Renderer Vektor Cadangan agar tetap instan & rapi).`;
+          }
         }
 
-        // Langsung tampilkan hasil awal saat memilih kategori agar terasa instan
-        runInstantGeneration(true);
-      });
+        applyTransform();
+        document.getElementById("a4Worksheet").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        statusBar.textContent = `⚠️ ${err.message}`;
+        target.innerHTML = buildVectorColoringFallback(userPrompt, currentSeed);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Buat Gambar Mewarnai AI";
+      }
+    }
+
+    // Event Listeners Mode AI (Gratis vs API Key)
+    document.getElementById("btnModeFree").addEventListener("click", () => {
+      aiMode = "free";
+      document.getElementById("btnModeFree").classList.add("active");
+      document.getElementById("btnModeApi").classList.remove("active");
+      document.getElementById("apiInputWrap").classList.add("hidden");
     });
 
-    // Klik Ide Cepat
-    document.querySelectorAll(".theme-chip").forEach(chip => {
+    document.getElementById("btnModeApi").addEventListener("click", () => {
+      aiMode = "api";
+      document.getElementById("btnModeApi").classList.add("active");
+      document.getElementById("btnModeFree").classList.remove("active");
+      document.getElementById("apiInputWrap").classList.remove("hidden");
+    });
+
+    // Klik Contoh Perintah
+    document.querySelectorAll(".chip").forEach(chip => {
       chip.addEventListener("click", () => {
-        document.getElementById("aiPromptInput").value = chip.dataset.prompt;
-        runInstantGeneration(true);
+        document.getElementById("userPromptInput").value = chip.dataset.prompt;
+        handleGenerateColoring();
       });
     });
 
-    // Enter di kotak perintah
-    document.getElementById("aiPromptInput").addEventListener("keydown", (e) => {
+    // Enter di kotak prompt
+    document.getElementById("userPromptInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        runInstantGeneration(true);
+        handleGenerateColoring();
       }
     });
 
-    // Perubahan Tingkat Menulis & Jumlah Soal langsung memperbarui lembar
-    document.getElementById("letterLevel").addEventListener("change", () => runInstantGeneration(false));
-    document.getElementById("numberLevel").addEventListener("change", () => runInstantGeneration(false));
-    document.getElementById("itemCount").addEventListener("change", () => runInstantGeneration(false));
-    document.getElementById("maxNumber").addEventListener("change", () => runInstantGeneration(false));
+    document.getElementById("btnRenderAi").addEventListener("click", handleGenerateColoring);
+    document.getElementById("btnRegenerate").addEventListener("click", handleGenerateColoring);
+    document.getElementById("studentName").addEventListener("input", updateStudentHeader);
 
-    // Tombol Buat & Acak Variasi
-    document.getElementById("btnGenerate").addEventListener("click", () => runInstantGeneration(true));
-    document.getElementById("btnRegenerate").addEventListener("click", () => runInstantGeneration(false));
-
-    // Kontrol Ubah Posisi Gambar Real-time
-    document.getElementById("rangePosX").addEventListener("input", (e) => {
-      imgPosX = parseInt(e.target.value, 10);
-      document.getElementById("valPosX").textContent = imgPosX;
-      applySubjectTransform();
+    // Toggle lihat Prompt JSON
+    document.getElementById("btnToggleJson").addEventListener("click", () => {
+      document.getElementById("jsonPreviewBox").classList.toggle("hidden");
     });
 
-    document.getElementById("rangePosY").addEventListener("input", (e) => {
-      imgPosY = parseInt(e.target.value, 10);
-      document.getElementById("valPosY").textContent = imgPosY;
-      applySubjectTransform();
+    // Kontrol Posisi & Zoom Gambar
+    document.getElementById("posX").addEventListener("input", (e) => {
+      posX = parseInt(e.target.value, 10);
+      document.getElementById("lblX").textContent = `${posX}px`;
+      applyTransform();
     });
 
-    document.getElementById("rangeScale").addEventListener("input", (e) => {
-      imgScale = parseInt(e.target.value, 10);
-      document.getElementById("valScale").textContent = `${imgScale}%`;
-      applySubjectTransform();
+    document.getElementById("posY").addEventListener("input", (e) => {
+      posY = parseInt(e.target.value, 10);
+      document.getElementById("lblY").textContent = `${posY}px`;
+      applyTransform();
     });
 
-    document.getElementById("btnFlipImg").addEventListener("click", () => {
-      imgFlipX = imgFlipX === 1 ? -1 : 1;
-      applySubjectTransform();
+    document.getElementById("scaleVal").addEventListener("input", (e) => {
+      scaleVal = parseInt(e.target.value, 10);
+      document.getElementById("lblScale").textContent = `${scaleVal}%`;
+      applyTransform();
     });
 
-    document.getElementById("btnResetPos").addEventListener("click", () => {
-      imgPosX = 0;
-      imgPosY = 0;
-      imgScale = 100;
-      imgFlipX = 1;
-      document.getElementById("rangePosX").value = 0;
-      document.getElementById("rangePosY").value = 0;
-      document.getElementById("rangeScale").value = 100;
-      document.getElementById("valPosX").textContent = "0";
-      document.getElementById("valPosY").textContent = "0";
-      document.getElementById("valScale").textContent = "100%";
-      applySubjectTransform();
+    document.getElementById("btnFlip").addEventListener("click", () => {
+      flipX = flipX === 1 ? -1 : 1;
+      applyTransform();
     });
 
-    // Update Nama Real-time
-    document.getElementById("studentName").addEventListener("input", renderWorksheetFromState);
-
-    // Toggle Kunci Jawaban
-    document.getElementById("btnToggleKey").addEventListener("click", (e) => {
-      showKey = !showKey;
-      e.target.textContent = showKey ? "🙈 Sembunyikan Kunci" : "👁️ Tampilkan Kunci";
-      renderWorksheetFromState();
+    document.getElementById("btnReset").addEventListener("click", () => {
+      posX = 0; posY = 0; scaleVal = 100; flipX = 1;
+      document.getElementById("posX").value = 0;
+      document.getElementById("posY").value = 0;
+      document.getElementById("scaleVal").value = 100;
+      document.getElementById("lblX").textContent = "0px";
+      document.getElementById("lblY").textContent = "0px";
+      document.getElementById("lblScale").textContent = "100%";
+      applyTransform();
     });
 
-    // Download File PDF (.pdf)
+    // Download File PDF (.pdf) Rapi Ukuran A4
     document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
       const btn = document.getElementById("btnDownloadPdf");
-      const element = document.getElementById("worksheet");
-      const rawPrompt = (document.getElementById("aiPromptInput").value.trim() || "lembar-kerja")
+      const element = document.getElementById("a4Worksheet");
+      const slug = (document.getElementById("userPromptInput").value.trim() || "gambar-mewarnai")
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-");
+        .replace(/[^a-z0-9]+/g, "-")
+        .slice(0, 40);
 
       btn.disabled = true;
-      btn.textContent = "⏳ Mengunduh PDF...";
+      btn.textContent = "⏳ Menyiapkan PDF A4...";
 
       const opt = {
-        margin: [8, 8, 8, 8],
-        filename: `${currentMode}-${rawPrompt}.pdf`,
+        margin: [10, 10, 10, 10],
+        filename: `mewarnai-${slug}.pdf`,
         image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, backgroundColor: "#ffffff" },
+        html2canvas: { scale: 2, backgroundColor: "#ffffff", useCORS: true },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
       };
 
@@ -1768,7 +1076,7 @@
         window.print();
       } finally {
         btn.disabled = false;
-        btn.textContent = "📄 Download File PDF";
+        btn.textContent = "📄 Download File PDF (A4)";
       }
     });
 
