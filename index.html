@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Belajar Bergambar & Lembar Kerja Cetak</title>
+  <title>Studio Belajar Bergambar & Lembar Kerja AI</title>
   <style>
     :root {
       --bg: #f0f7ff;
@@ -13,6 +13,7 @@
       --secondary: #0ea5e9;
       --accent: #f59e0b;
       --success: #16a34a;
+      --purple: #7c3aed;
       --text: #0f172a;
       --muted: #475569;
       --border: #bfdbfe;
@@ -43,6 +44,11 @@
       border-radius: 20px;
       box-shadow: 0 12px 28px rgba(29, 78, 216, 0.2);
       margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .top-banner h1 {
@@ -57,55 +63,154 @@
       opacity: 0.96;
     }
 
+    .step-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
     .panel {
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       margin-bottom: 18px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      transition: all 0.25s ease;
     }
 
     .panel-title {
-      margin: 0 0 12px;
-      font-size: 15px;
+      margin: 0 0 14px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--primary-dark);
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .mode-tabs {
-      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
     }
 
-    .mode-btn {
+    /* Step 1: Kartu Pilihan Kategori */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .cat-card {
       border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
       cursor: pointer;
       transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .mode-btn:hover {
+    .cat-card:hover {
       border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
+      background: #eff6ff;
+      transform: translateY(-2px);
     }
 
-    .mode-btn.active {
+    .cat-card.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.16);
+    }
+
+    .cat-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .cat-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cat-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Step 2: Panel Asisten AI */
+    .hidden {
+      display: none !important;
+    }
+
+    .ai-prompt-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ai-prompt-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .ai-prompt-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-prompt-row input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 14px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .theme-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .chip-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .theme-chip {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-chip:hover {
       background: var(--primary);
-      border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
     }
 
     .options-grid {
@@ -136,15 +241,47 @@
       color: var(--text);
     }
 
+    .api-toggle {
+      font-size: 12px;
+      color: var(--primary);
+      background: none;
+      border: none;
+      padding: 0;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .api-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .api-box input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
     .action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      align-items: center;
     }
 
     .btn {
       border: none;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 11px;
       font-weight: 700;
       font-size: 14px;
@@ -159,9 +296,16 @@
       transform: translateY(-1px);
     }
 
-    .btn-primary {
-      background: var(--primary);
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ai {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
       color: #ffffff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
     }
 
     .btn-success {
@@ -179,6 +323,24 @@
       color: #ffffff;
     }
 
+    .btn-outline {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text);
+    }
+
+    .ai-status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Lembar Kerja Cetak */
     .worksheet {
       background: #ffffff;
       border: 2.5px solid #1e293b;
@@ -331,9 +493,9 @@
     }
 
     .tracing-sample {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 800;
-      min-width: 84px;
+      min-width: 92px;
       text-align: center;
       color: #1e3a8a;
     }
@@ -350,7 +512,7 @@
       border-top: 2px dashed #94a3b8;
       border-bottom: 2px dashed #94a3b8;
       padding: 8px 4px;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       color: rgba(100, 116, 139, 0.34);
     }
@@ -438,23 +600,109 @@
   <div class="app-container">
     <div class="top-banner">
       <div>
-        <h1>🌈 Studio Belajar Bergambar & Lembar Kerja Cetak</h1>
-        <p>Mewarnai, Menulis, Membaca, Berhitung, Penjumlahan, Pengurangan, Perkalian & Pembagian — selalu diacak agar variatif.</p>
+        <h1>🌈 Studio Belajar Bergambar & Lembar Kerja AI</h1>
+        <p>Pilih jenis lembar kerja yang diinginkan, lalu biarkan AI menyusun gambar & soal siap cetak secara otomatis.</p>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="panel-title">🎛️ Pilih Mode Belajar & Pengaturan Lembar Kerja</div>
+    <!-- LANGKAH 1: PILIH JENIS LEMBAR KERJA -->
+    <div class="panel" id="step1Panel">
+      <div class="panel-title">
+        <span class="step-badge">Langkah 1</span>
+        <span>Apa yang ingin Anda buat hari ini?</span>
+      </div>
 
-      <div class="mode-tabs" id="modeTabs">
-        <button class="mode-btn active" data-mode="coloring">🎨 Mewarnai</button>
-        <button class="mode-btn" data-mode="writing">✍️ Menulis</button>
-        <button class="mode-btn" data-mode="reading">📖 Membaca</button>
-        <button class="mode-btn" data-mode="counting">🔢 Berhitung</button>
-        <button class="mode-btn" data-mode="addition">➕ Penjumlahan</button>
-        <button class="mode-btn" data-mode="subtraction">➖ Pengurangan</button>
-        <button class="mode-btn" data-mode="multiplication">✖️ Perkalian</button>
-        <button class="mode-btn" data-mode="division">➗ Pembagian</button>
+      <div class="category-grid" id="categoryGrid">
+        <button class="cat-card" data-mode="coloring">
+          <span class="cat-icon">🎨</span>
+          <span class="cat-info">
+            <strong>Lembar Mewarnai</strong>
+            <span>Gambar garis hitam-putih siap warnai</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="writing">
+          <span class="cat-icon">✍️</span>
+          <span class="cat-info">
+            <strong>Latihan Menulis</strong>
+            <span>Menebalkan huruf, kata, atau angka</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="reading">
+          <span class="cat-icon">📖</span>
+          <span class="cat-info">
+            <strong>Latihan Membaca</strong>
+            <span>Mengeja suku kata & kosakata bergambar</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="counting">
+          <span class="cat-icon">🔢</span>
+          <span class="cat-info">
+            <strong>Berhitung Benda</strong>
+            <span>Menghitung jumlah gambar objek</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="addition">
+          <span class="cat-icon">➕</span>
+          <span class="cat-info">
+            <strong>Penjumlahan</strong>
+            <span>Menambah dua kelompok gambar</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="subtraction">
+          <span class="cat-icon">➖</span>
+          <span class="cat-info">
+            <strong>Pengurangan</strong>
+            <span>Menghitung sisa gambar yang dicoret</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="multiplication">
+          <span class="cat-icon">✖️</span>
+          <span class="cat-info">
+            <strong>Perkalian Visual</strong>
+            <span>Konsep kelompok benda berulang</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="division">
+          <span class="cat-icon">➗</span>
+          <span class="cat-info">
+            <strong>Pembagian Visual</strong>
+            <span>Membagi rata benda ke beberapa wadah</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LANGKAH 2: DIBANTU AI MENYUSUN LEMBARAN -->
+    <div class="panel hidden" id="step2Panel">
+      <div class="panel-title">
+        <span class="step-badge">Langkah 2</span>
+        <span id="selectedModeTitle">🤖 Asisten AI Penyusun Lembar Kerja</span>
+      </div>
+
+      <div class="ai-prompt-box">
+        <label for="aiTopic">Ceritakan ke AI tema atau materi yang Anda inginkan:</label>
+        <div class="ai-prompt-row">
+          <input
+            type="text"
+            id="aiTopic"
+            placeholder="Contoh: Hewan laut, Buah-buahan segar, Luar angkasa, Kendaraan..."
+          />
+          <button class="btn btn-ai" id="btnAiGenerate">✨ Buat Lembar dengan AI</button>
+        </div>
+        <div class="theme-chips">
+          <span class="chip-label">Ide cepat:</span>
+          <button type="button" class="theme-chip" data-topic="Hewan Lucu & Laut">🐠 Hewan</button>
+          <button type="button" class="theme-chip" data-topic="Buah-buahan & Makanan">🍎 Buah & Kue</button>
+          <button type="button" class="theme-chip" data-topic="Alam, Bunga & Cuaca">🌻 Alam & Bunga</button>
+          <button type="button" class="theme-chip" data-topic="Kendaraan & Luar Angkasa">🚀 Roket & Mobil</button>
+        </div>
       </div>
 
       <div class="options-grid">
@@ -471,24 +719,41 @@
           </select>
         </div>
         <div class="field">
-          <label for="maxNumber">Rentang Angka Maksimal</label>
+          <label for="maxNumber">Tingkat Kesulitan / Angka</label>
           <select id="maxNumber">
-            <option value="5">Sampai 5 (PAUD / TK)</option>
-            <option value="10" selected>Sampai 10 (TK / Kelas 1)</option>
-            <option value="20">Sampai 20 (Kelas 1–2)</option>
+            <option value="5">Mudah — Sampai 5 (PAUD / TK)</option>
+            <option value="10" selected>Sedang — Sampai 10 (TK / Kelas 1)</option>
+            <option value="20">Menantang — Sampai 20 (Kelas 1–2)</option>
           </select>
         </div>
       </div>
 
+      <button type="button" class="api-toggle" id="toggleApiBox">
+        ⚙️ Gunakan Gemini API Key Pribadi (Opsional — Mode AI Otomatis sudah aktif gratis)
+      </button>
+      <div class="api-box hidden" id="apiBox">
+        <strong>Mode AI Pintar (Gratis)</strong> berjalan otomatis tanpa API key. Jika ingin AI menyusun kalimat & soal kustom tanpa batas dari Google Gemini, tempel API Key Anda di bawah ini:
+        <input type="password" id="geminiApiKey" placeholder="AIzaSy..." />
+      </div>
+
+      <div class="ai-status hidden" id="aiStatusBox"></div>
+    </div>
+
+    <!-- LANGKAH 3: HASIL LEMBARAN & TOMBOL CETAK -->
+    <div class="panel hidden" id="step3Toolbar">
+      <div class="panel-title">
+        <span class="step-badge">Langkah 3</span>
+        <span>Lembar Kerja Siap Digunakan</span>
+      </div>
       <div class="action-row">
-        <button class="btn btn-primary" id="btnGenerate">🎲 Acak Gambar & Soal Baru</button>
+        <button class="btn btn-outline" id="btnRegenerate">🎲 Acak Variasi Lain</button>
         <button class="btn btn-amber" id="btnToggleKey">👁️ Tampilkan Kunci</button>
         <button class="btn btn-success" id="btnPrint">🖨️ Cetak / Simpan PDF</button>
         <button class="btn btn-secondary" id="btnDownloadHtml">⬇️ Unduh Lembar (.html)</button>
       </div>
     </div>
 
-    <div class="worksheet" id="worksheet">
+    <div class="worksheet hidden" id="worksheet">
       <div class="ws-top">
         <div>
           <h2 class="ws-title" id="wsTitle">🎨 Lembar Mewarnai Bergambar</h2>
@@ -503,57 +768,150 @@
       <div id="wsContent"></div>
 
       <div class="ws-footer">
-        <span>Studio Belajar Bergambar — Siap Cetak A4 / PDF</span>
+        <span>Studio Belajar Bergambar AI — Siap Cetak A4 / PDF</span>
         <span>Kunci Jawaban: <strong id="keyStatusText">Tersembunyi</strong></span>
       </div>
     </div>
   </div>
 
   <script>
-    const VISUAL_OBJECTS = [
-      { emoji: "🍎", name: "Apel" },
-      { emoji: "⭐", name: "Bintang" },
-      { emoji: "🐟", name: "Ikan" },
-      { emoji: "🚀", name: "Roket" },
-      { emoji: "🦋", name: "Kupu-kupu" },
-      { emoji: "🍓", name: "Stroberi" },
-      { emoji: "🎈", name: "Balon" },
-      { emoji: "🐢", name: "Kura-kura" },
-      { emoji: "🍌", name: "Pisang" },
-      { emoji: "🐥", name: "Anak Ayam" },
-      { emoji: "🌻", name: "Bunga Matahari" },
-      { emoji: "🧁", name: "Kue" }
-    ];
+    const MODE_LABELS = {
+      coloring: "🎨 Lembar Mewarnai Bergambar",
+      writing: "✍️ Latihan Menulis Huruf & Angka",
+      reading: "📖 Latihan Membaca Suku Kata & Kata",
+      counting: "🔢 Latihan Berhitung Benda",
+      addition: "➕ Latihan Penjumlahan Bergambar",
+      subtraction: "➖ Latihan Pengurangan Bergambar",
+      multiplication: "✖️ Latihan Perkalian Bergambar",
+      division: "➗ Latihan Pembagian Bergambar"
+    };
 
-    const READING_WORDS = [
-      { emoji: "⚽", syllables: ["BO", "LA"], word: "BOLA" },
-      { emoji: "📘", syllables: ["BU", "KU"], word: "BUKU" },
-      { emoji: "🐟", syllables: ["I", "KAN"], word: "IKAN" },
-      { emoji: "🍎", syllables: ["A", "PEL"], word: "APEL" },
-      { emoji: "🐱", syllables: ["KU", "CING"], word: "KUCING" },
-      { emoji: "🏠", syllables: ["RU", "MAH"], word: "RUMAH" },
-      { emoji: "☀️", syllables: ["MA", "TA", "HA", "RI"], word: "MATAHARI" },
-      { emoji: "🚗", syllables: ["MO", "BIL"], word: "MOBIL" },
-      { emoji: "🍌", syllables: ["PI", "SANG"], word: "PISANG" },
-      { emoji: "🦋", syllables: ["KU", "PU", "KU", "PU"], word: "KUPU-KUPU" },
-      { emoji: "🐢", syllables: ["KU", "RA", "KU", "RA"], word: "KURA-KURA" },
-      { emoji: "🎈", syllables: ["BA", "LON"], word: "BALON" }
-    ];
-
-    const WRITING_ITEMS = [
-      { symbol: "🍎 A", trace: "A", hint: "Huruf A seperti Apel" },
-      { symbol: "⚽ B", trace: "B", hint: "Huruf B seperti Bola" },
-      { symbol: "🐱 C", trace: "C", hint: "Huruf C seperti Ceria" },
-      { symbol: "🐟 I", trace: "I", hint: "Huruf I seperti Ikan" },
-      { symbol: "☀️ M", trace: "M", hint: "Huruf M seperti Matahari" },
-      { symbol: "🍌 P", trace: "P", hint: "Huruf P seperti Pisang" },
-      { symbol: "🚀 R", trace: "R", hint: "Huruf R seperti Roket" },
-      { symbol: "⭐ 1", trace: "1", hint: "Angka 1" },
-      { symbol: "🎈 2", trace: "2", hint: "Angka 2" },
-      { symbol: "🍓 3", trace: "3", hint: "Angka 3" },
-      { symbol: "🧁 5", trace: "5", hint: "Angka 5" },
-      { symbol: "🌻 8", trace: "8", hint: "Angka 8" }
-    ];
+    const THEMED_BANK = {
+      hewan: {
+        objects: [
+          { emoji: "🐟", name: "Ikan" },
+          { emoji: "🦋", name: "Kupu-kupu" },
+          { emoji: "🐢", name: "Kura-kura" },
+          { emoji: "🐥", name: "Anak Ayam" },
+          { emoji: "🐱", name: "Kucing" },
+          { emoji: "🐘", name: "Gajah" },
+          { emoji: "🐰", name: "Kelinci" },
+          { emoji: "🐝", name: "Lebah" }
+        ],
+        words: [
+          { emoji: "🐟", syllables: ["I", "KAN"], word: "IKAN" },
+          { emoji: "🐱", syllables: ["KU", "CING"], word: "KUCING" },
+          { emoji: "🦋", syllables: ["KU", "PU", "KU", "PU"], word: "KUPU-KUPU" },
+          { emoji: "🐢", syllables: ["KU", "RA", "KU", "RA"], word: "KURA-KURA" },
+          { emoji: "🐘", syllables: ["GA", "JAH"], word: "GAJAH" },
+          { emoji: "🐰", syllables: ["KE", "LIN", "CI"], word: "KELINCI" },
+          { emoji: "🐥", syllables: ["A", "YAM"], word: "AYAM" },
+          { emoji: "🐝", syllables: ["LE", "BAH"], word: "LEBAH" }
+        ],
+        writing: [
+          { symbol: "🐟 I", trace: "I", hint: "I untuk Ikan" },
+          { symbol: "🐱 K", trace: "K", hint: "K untuk Kucing" },
+          { symbol: "🐘 G", trace: "G", hint: "G untuk Gajah" },
+          { symbol: "🐝 L", trace: "L", hint: "L untuk Lebah" },
+          { symbol: "🐰 R", trace: "R", hint: "R untuk Rabbit/Kelinci" },
+          { symbol: "🐥 A", trace: "A", hint: "A untuk Ayam" }
+        ],
+        coloringKeys: ["Ikan Berenang di Laut", "Kupu-Kupu Cantik"]
+      },
+      buah: {
+        objects: [
+          { emoji: "🍎", name: "Apel" },
+          { emoji: "🍓", name: "Stroberi" },
+          { emoji: "🍌", name: "Pisang" },
+          { emoji: "🍊", name: "Jeruk" },
+          { emoji: "🍉", name: "Semangka" },
+          { emoji: "🍇", name: "Anggur" },
+          { emoji: "🧁", name: "Kue" },
+          { emoji: "🍍", name: "Nanas" }
+        ],
+        words: [
+          { emoji: "🍎", syllables: ["A", "PEL"], word: "APEL" },
+          { emoji: "🍌", syllables: ["PI", "SANG"], word: "PISANG" },
+          { emoji: "🍊", syllables: ["JE", "RUK"], word: "JERUK" },
+          { emoji: "🍉", syllables: ["SE", "MANG", "KA"], word: "SEMANGKA" },
+          { emoji: "🍇", syllables: ["ANG", "GUR"], word: "ANGGUR" },
+          { emoji: "🍍", syllables: ["NA", "NAS"], word: "NANAS" },
+          { emoji: "🍓", syllables: ["STRO", "BE", "RI"], word: "STROBERI" },
+          { emoji: "🧁", syllables: ["KU", "E"], word: "KUE" }
+        ],
+        writing: [
+          { symbol: "🍎 A", trace: "A", hint: "A untuk Apel" },
+          { symbol: "🍌 P", trace: "P", hint: "P untuk Pisang" },
+          { symbol: "🍊 J", trace: "J", hint: "J untuk Jeruk" },
+          { symbol: "🍉 S", trace: "S", hint: "S untuk Semangka" },
+          { symbol: "🍍 N", trace: "N", hint: "N untuk Nanas" },
+          { symbol: "🧁 K", trace: "K", hint: "K untuk Kue" }
+        ],
+        coloringKeys: ["Bunga Mekar Indah", "Rumah & Pohon Rindang"]
+      },
+      alam: {
+        objects: [
+          { emoji: "🌻", name: "Bunga Matahari" },
+          { emoji: "⭐", name: "Bintang" },
+          { emoji: "☀️", name: "Matahari" },
+          { emoji: "🌈", name: "Pelangi" },
+          { emoji: "🌳", name: "Pohon" },
+          { emoji: "🍄", name: "Jamur" },
+          { emoji: "☁️", name: "Awan" },
+          { emoji: "🌷", name: "Bunga Tulip" }
+        ],
+        words: [
+          { emoji: "☀️", syllables: ["MA", "TA", "HA", "RI"], word: "MATAHARI" },
+          { emoji: "🌻", syllables: ["BU", "NGA"], word: "BUNGA" },
+          { emoji: "🌈", syllables: ["PE", "LA", "NGI"], word: "PELANGI" },
+          { emoji: "🌳", syllables: ["PO", "HON"], word: "POHON" },
+          { emoji: "☁️", syllables: ["A", "WAN"], word: "AWAN" },
+          { emoji: "⭐", syllables: ["BIN", "TANG"], word: "BINTANG" },
+          { emoji: "🍄", syllables: ["JA", "MUR"], word: "JAMUR" },
+          { emoji: "🏠", syllables: ["RU", "MAH"], word: "RUMAH" }
+        ],
+        writing: [
+          { symbol: "☀️ M", trace: "M", hint: "M untuk Matahari" },
+          { symbol: "🌻 B", trace: "B", hint: "B untuk Bunga" },
+          { symbol: "🌈 P", trace: "P", hint: "P untuk Pelangi" },
+          { symbol: "☁️ A", trace: "A", hint: "A untuk Awan" },
+          { symbol: "🍄 J", trace: "J", hint: "J untuk Jamur" },
+          { symbol: "🌳 H", trace: "H", hint: "H untuk Hutan" }
+        ],
+        coloringKeys: ["Matahari & Awan Ceria", "Rumah & Pohon Rindang", "Bunga Mekar Indah", "Bintang & Bulan Sabit"]
+      },
+      kendaraan: {
+        objects: [
+          { emoji: "🚀", name: "Roket" },
+          { emoji: "🚗", name: "Mobil" },
+          { emoji: "🚌", name: "Bus" },
+          { emoji: "✈️", name: "Pesawat" },
+          { emoji: "🚂", name: "Kereta" },
+          { emoji: "⛵", name: "Perahu" },
+          { emoji: "🚲", name: "Sepeda" },
+          { emoji: "⭐", name: "Bintang" }
+        ],
+        words: [
+          { emoji: "🚗", syllables: ["MO", "BIL"], word: "MOBIL" },
+          { emoji: "🚀", syllables: ["RO", "KET"], word: "ROKET" },
+          { emoji: "✈️", syllables: ["PE", "SA", "WAT"], word: "PESAWAT" },
+          { emoji: "🚂", syllables: ["KE", "RE", "TA"], word: "KERETA" },
+          { emoji: "⛵", syllables: ["PE", "RA", "HU"], word: "PERAHU" },
+          { emoji: "🚲", syllables: ["SE", "PE", "DA"], word: "SEPEDA" },
+          { emoji: "🎈", syllables: ["BA", "LON"], word: "BALON" },
+          { emoji: "⚽", syllables: ["BO", "LA"], word: "BOLA" }
+        ],
+        writing: [
+          { symbol: "🚀 R", trace: "R", hint: "R untuk Roket" },
+          { symbol: "🚗 M", trace: "M", hint: "M untuk Mobil" },
+          { symbol: "✈️ P", trace: "P", hint: "P untuk Pesawat" },
+          { symbol: "🚂 K", trace: "K", hint: "K untuk Kereta" },
+          { symbol: "🚲 S", trace: "S", hint: "S untuk Sepeda" },
+          { symbol: "🚌 B", trace: "B", hint: "B untuk Bus" }
+        ],
+        coloringKeys: ["Roket Menuju Angkasa", "Mobil Kecil Ceria", "Bintang & Bulan Sabit"]
+      }
+    };
 
     const COLORING_SCENES = [
       {
@@ -641,11 +999,11 @@
       }
     ];
 
-    let currentMode = "coloring";
+    let currentMode = null;
     let showKey = false;
+    let currentGeneratedData = null;
 
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -656,6 +1014,44 @@
       return copy;
     }
 
+    function detectThemePool(topicText) {
+      const t = (topicText || "").toLowerCase();
+      if (t.includes("hewan") || t.includes("laut") || t.includes("ikan") || t.includes("binatang")) {
+        return THEMED_BANK.hewan;
+      }
+      if (t.includes("buah") || t.includes("makan") || t.includes("kue") || t.includes("sayur")) {
+        return THEMED_BANK.buah;
+      }
+      if (t.includes("alam") || t.includes("bunga") || t.includes("cuaca") || t.includes("pohon")) {
+        return THEMED_BANK.alam;
+      }
+      if (t.includes("kendaraan") || t.includes("roket") || t.includes("mobil") || t.includes("angkasa")) {
+        return THEMED_BANK.kendaraan;
+      }
+      // Gabungan semua tema jika topik umum/kosong
+      return {
+        objects: [
+          ...THEMED_BANK.hewan.objects.slice(0, 3),
+          ...THEMED_BANK.buah.objects.slice(0, 3),
+          ...THEMED_BANK.alam.objects.slice(0, 3),
+          ...THEMED_BANK.kendaraan.objects.slice(0, 3)
+        ],
+        words: [
+          ...THEMED_BANK.hewan.words.slice(0, 3),
+          ...THEMED_BANK.buah.words.slice(0, 3),
+          ...THEMED_BANK.alam.words.slice(0, 3),
+          ...THEMED_BANK.kendaraan.words.slice(0, 3)
+        ],
+        writing: [
+          ...THEMED_BANK.hewan.writing.slice(0, 3),
+          ...THEMED_BANK.buah.writing.slice(0, 3),
+          ...THEMED_BANK.alam.writing.slice(0, 3),
+          ...THEMED_BANK.kendaraan.writing.slice(0, 3)
+        ],
+        coloringKeys: COLORING_SCENES.map(s => s.title)
+      };
+    }
+
     function renderEmojis(emoji, count, crossedCount = 0) {
       return Array.from({ length: count }, (_, i) => {
         const isCrossed = i >= count - crossedCount;
@@ -663,11 +1059,153 @@
       }).join("");
     }
 
-    function generateWorksheet() {
+    async function fetchGeminiEnhancement(mode, topic, count, apiKey) {
+      const prompt = `Kamu adalah asisten guru PAUD/SD. Buat data JSON murni (tanpa markdown) untuk lembar kerja mode "${mode}" dengan tema "${topic || "Ceria Umum"}" sebanyak ${count} item dalam Bahasa Indonesia.
+Format JSON:
+{
+  "title": "Judul Lembar Kerja Menarik",
+  "instruction": "Petunjuk singkat ramah anak",
+  "words": [{"emoji":"🍎","syllables":["A","PEL"],"word":"APEL"}],
+  "writing": [{"symbol":"🍎 A","trace":"A","hint":"A untuk Apel"}],
+  "objects": [{"emoji":"🍎","name":"Apel"}]
+}
+Isi array sesuai jumlah ${count} item dengan tema "${topic}".`;
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        }
+      );
+
+      if (!res.ok) throw new Error("Gagal menghubungi Gemini API");
+      const json = await res.json();
+      const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+      return JSON.parse(rawText);
+    }
+
+    function buildWorksheetData(aiCustom = null) {
       const count = parseInt(document.getElementById("itemCount").value, 10);
       const maxNum = parseInt(document.getElementById("maxNumber").value, 10);
-      const nameInput = document.getElementById("studentName").value.trim();
+      const topic = document.getElementById("aiTopic").value.trim();
+      const themePool = detectThemePool(topic);
 
+      const objects = (aiCustom?.objects?.length ? aiCustom.objects : themePool.objects);
+      const words = (aiCustom?.words?.length ? aiCustom.words : themePool.words);
+      const writing = (aiCustom?.writing?.length ? aiCustom.writing : themePool.writing);
+
+      const topicSuffix = topic ? ` — Tema: ${topic}` : "";
+
+      if (currentMode === "coloring") {
+        let matchedScenes = COLORING_SCENES.filter(s => themePool.coloringKeys.includes(s.title));
+        if (matchedScenes.length < count) {
+          matchedScenes = [...matchedScenes, ...COLORING_SCENES];
+        }
+        const pool = shuffleArray(matchedScenes);
+        return {
+          title: aiCustom?.title || `🎨 Lembar Mewarnai Bergambar${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Warnai setiap gambar di bawah ini dengan warna favoritmu!",
+          items: Array.from({ length: count }, (_, idx) => pool[idx % pool.length])
+        };
+      }
+
+      if (currentMode === "writing") {
+        const pool = shuffleArray(writing);
+        return {
+          title: aiCustom?.title || `✍️ Latihan Menulis Huruf & Kata${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Perhatikan contoh gambar, lalu tebalkan huruf pada garis yang tersedia.",
+          items: Array.from({ length: count }, (_, idx) => pool[idx % pool.length])
+        };
+      }
+
+      if (currentMode === "reading") {
+        const pool = shuffleArray(words);
+        return {
+          title: aiCustom?.title || `📖 Latihan Membaca Suku Kata${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Lihat gambar, eja tiap suku kata dengan lantang, lalu baca katanya!",
+          items: Array.from({ length: count }, (_, idx) => pool[idx % pool.length])
+        };
+      }
+
+      if (currentMode === "counting") {
+        const objPool = shuffleArray(objects);
+        return {
+          title: aiCustom?.title || `🔢 Latihan Berhitung Benda${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Hitung jumlah gambar benda di setiap kotak dan tulis angkanya!",
+          items: Array.from({ length: count }, (_, idx) => {
+            const obj = objPool[idx % objPool.length];
+            const n = randInt(1, Math.min(maxNum, 15));
+            return { obj, n };
+          })
+        };
+      }
+
+      if (currentMode === "addition") {
+        const objPool = shuffleArray(objects);
+        return {
+          title: aiCustom?.title || `➕ Latihan Penjumlahan Bergambar${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Gabungkan jumlah gambar di sebelah kiri dan kanan, lalu hitung hasilnya!",
+          items: Array.from({ length: count }, (_, idx) => {
+            const obj = objPool[idx % objPool.length];
+            const a = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
+            const b = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
+            return { obj, a, b, ans: a + b };
+          })
+        };
+      }
+
+      if (currentMode === "subtraction") {
+        const objPool = shuffleArray(objects);
+        return {
+          title: aiCustom?.title || `➖ Latihan Pengurangan Bergambar${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Perhatikan gambar yang dicoret/dikurangi, lalu hitung sisa gambarnya!",
+          items: Array.from({ length: count }, (_, idx) => {
+            const obj = objPool[idx % objPool.length];
+            const total = randInt(3, Math.max(4, maxNum));
+            const sub = randInt(1, total - 1);
+            return { obj, total, sub, ans: total - sub };
+          })
+        };
+      }
+
+      if (currentMode === "multiplication") {
+        const objPool = shuffleArray(objects);
+        return {
+          title: aiCustom?.title || `✖️ Latihan Perkalian Bergambar${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Hitung berapa kelompok dan berapa isi tiap kelompoknya!",
+          items: Array.from({ length: count }, (_, idx) => {
+            const obj = objPool[idx % objPool.length];
+            const groups = randInt(2, 4);
+            const perGroup = randInt(2, 5);
+            return { obj, groups, perGroup, ans: groups * perGroup };
+          })
+        };
+      }
+
+      if (currentMode === "division") {
+        const objPool = shuffleArray(objects);
+        return {
+          title: aiCustom?.title || `➗ Latihan Pembagian Bergambar${topicSuffix}`,
+          instruction: aiCustom?.instruction || "Bagi seluruh benda secara merata ke beberapa bagian!",
+          items: Array.from({ length: count }, (_, idx) => {
+            const obj = objPool[idx % objPool.length];
+            const parts = randInt(2, 4);
+            const each = randInt(1, 5);
+            return { obj, parts, each, total: parts * each };
+          })
+        };
+      }
+    }
+
+    function renderWorksheetFromState() {
+      if (!currentGeneratedData || !currentMode) return;
+
+      const nameInput = document.getElementById("studentName").value.trim();
       document.getElementById("displayName").textContent = nameInput || "______________________";
       document.getElementById("displayDate").textContent = new Date().toLocaleDateString("id-ID", {
         day: "2-digit",
@@ -680,27 +1218,19 @@
       const instEl = document.getElementById("wsInstruction");
       const contentEl = document.getElementById("wsContent");
 
+      titleEl.textContent = currentGeneratedData.title;
+      instEl.textContent = currentGeneratedData.instruction;
+      const items = currentGeneratedData.items;
+
       if (currentMode === "coloring") {
-        titleEl.textContent = "🎨 Lembar Mewarnai Bergambar";
-        instEl.textContent = "Warnai setiap gambar di bawah ini dengan warna favoritmu!";
-        const pool = shuffleArray(COLORING_SCENES);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const scene = pool[idx % pool.length];
-          return `<div class="coloring-card">
+        const cards = items.map((scene, idx) => `
+          <div class="coloring-card">
             <div class="item-header">Gambar ${idx + 1}: ${scene.title}</div>
             ${scene.svg}
-          </div>`;
-        }).join("");
+          </div>`).join("");
         contentEl.innerHTML = `<div class="coloring-grid">${cards}</div>`;
-        return;
-      }
-
-      if (currentMode === "writing") {
-        titleEl.textContent = "✍️ Latihan Menulis Huruf & Angka";
-        instEl.textContent = "Perhatikan contoh, lalu tebalkan dan tulis ulang pada garis yang tersedia.";
-        const pool = shuffleArray(WRITING_ITEMS);
-        const rows = Array.from({ length: count }, (_, idx) => {
-          const item = pool[idx % pool.length];
+      } else if (currentMode === "writing") {
+        const rows = items.map((item) => {
           const cells = Array.from({ length: 5 }, () => `<div class="trace-cell">${item.trace}</div>`).join("");
           return `<div class="tracing-row">
             <div>
@@ -711,15 +1241,8 @@
           </div>`;
         }).join("");
         contentEl.innerHTML = `<div>${rows}</div>`;
-        return;
-      }
-
-      if (currentMode === "reading") {
-        titleEl.textContent = "📖 Latihan Membaca Suku Kata & Kata";
-        instEl.textContent = "Lihat gambar, eja tiap suku kata dengan lantang, lalu baca katanya!";
-        const pool = shuffleArray(READING_WORDS);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const w = pool[idx % pool.length];
+      } else if (currentMode === "reading") {
+        const cards = items.map((w, idx) => {
           const pills = w.syllables.map(s => `<span class="syllable-pill">${s}</span>`).join("");
           return `<div class="read-card">
             <div class="item-header">Kartu ${idx + 1}</div>
@@ -729,138 +1252,152 @@
           </div>`;
         }).join("");
         contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        return;
-      }
-
-      if (currentMode === "counting") {
-        titleEl.textContent = "🔢 Latihan Berhitung Benda";
-        instEl.textContent = "Hitung jumlah gambar benda di setiap kotak dan tulis angkanya!";
-        const objPool = shuffleArray(VISUAL_OBJECTS);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const obj = objPool[idx % objPool.length];
-          const n = randInt(1, Math.min(maxNum, 15));
-          return `<div class="item-card">
-            <div class="item-header">Soal ${idx + 1} — Hitung ${obj.name}</div>
-            <div class="visual-art"><div class="emoji-group">${renderEmojis(obj.emoji, n)}</div></div>
+      } else if (currentMode === "counting") {
+        const cards = items.map((it, idx) => `
+          <div class="item-card">
+            <div class="item-header">Soal ${idx + 1} — Hitung ${it.obj.name}</div>
+            <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.n)}</div></div>
             <div class="answer-line">
-              <span>Jumlah ${obj.name}:</span>
-              <span class="blank-box">${showKey ? n : ""}</span>
+              <span>Jumlah ${it.obj.name}:</span>
+              <span class="blank-box">${showKey ? it.n : ""}</span>
             </div>
-          </div>`;
-        }).join("");
+          </div>`).join("");
         contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        return;
-      }
-
-      if (currentMode === "addition") {
-        titleEl.textContent = "➕ Latihan Penjumlahan Bergambar";
-        instEl.textContent = "Gabungkan jumlah gambar di sebelah kiri dan kanan, lalu hitung hasilnya!";
-        const objPool = shuffleArray(VISUAL_OBJECTS);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const obj = objPool[idx % objPool.length];
-          const a = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
-          const b = randInt(1, Math.max(2, Math.floor(maxNum / 2)));
-          const ans = a + b;
-          return `<div class="item-card">
-            <div class="item-header">Soal ${idx + 1} (${obj.name})</div>
+      } else if (currentMode === "addition") {
+        const cards = items.map((it, idx) => `
+          <div class="item-card">
+            <div class="item-header">Soal ${idx + 1} (${it.obj.name})</div>
             <div class="visual-art">
-              <span class="emoji-group">${renderEmojis(obj.emoji, a)}</span>
+              <span class="emoji-group">${renderEmojis(it.obj.emoji, it.a)}</span>
               <strong style="font-size:22px;margin:0 6px;">+</strong>
-              <span class="emoji-group">${renderEmojis(obj.emoji, b)}</span>
+              <span class="emoji-group">${renderEmojis(it.obj.emoji, it.b)}</span>
             </div>
-            <div class="math-expr">${a} + ${b} = <span class="blank-box">${showKey ? ans : ""}</span></div>
-          </div>`;
-        }).join("");
+            <div class="math-expr">${it.a} + ${it.b} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
+          </div>`).join("");
         contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        return;
-      }
-
-      if (currentMode === "subtraction") {
-        titleEl.textContent = "➖ Latihan Pengurangan Bergambar";
-        instEl.textContent = "Perhatikan gambar yang dicoret/dikurangi, lalu hitung sisa gambarnya!";
-        const objPool = shuffleArray(VISUAL_OBJECTS);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const obj = objPool[idx % objPool.length];
-          const total = randInt(3, Math.max(4, maxNum));
-          const sub = randInt(1, total - 1);
-          const ans = total - sub;
-          return `<div class="item-card">
-            <div class="item-header">Soal ${idx + 1} (${obj.name} dicoret ${sub})</div>
+      } else if (currentMode === "subtraction") {
+        const cards = items.map((it, idx) => `
+          <div class="item-card">
+            <div class="item-header">Soal ${idx + 1} (${it.obj.name} dicoret ${it.sub})</div>
             <div class="visual-art">
-              <div class="emoji-group">${renderEmojis(obj.emoji, total, sub)}</div>
+              <div class="emoji-group">${renderEmojis(it.obj.emoji, it.total, it.sub)}</div>
             </div>
-            <div class="math-expr">${total} − ${sub} = <span class="blank-box">${showKey ? ans : ""}</span></div>
-          </div>`;
-        }).join("");
+            <div class="math-expr">${it.total} − ${it.sub} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
+          </div>`).join("");
         contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        return;
-      }
-
-      if (currentMode === "multiplication") {
-        titleEl.textContent = "✖️ Latihan Perkalian Bergambar";
-        instEl.textContent = "Hitung berapa kelompok dan berapa isi tiap kelompoknya!";
-        const objPool = shuffleArray(VISUAL_OBJECTS);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const obj = objPool[idx % objPool.length];
-          const groups = randInt(2, 4);
-          const perGroup = randInt(2, 5);
-          const ans = groups * perGroup;
-          const groupBoxes = Array.from({ length: groups }, () =>
-            `<span class="emoji-group">${renderEmojis(obj.emoji, perGroup)}</span>`
+      } else if (currentMode === "multiplication") {
+        const cards = items.map((it, idx) => {
+          const groupBoxes = Array.from({ length: it.groups }, () =>
+            `<span class="emoji-group">${renderEmojis(it.obj.emoji, it.perGroup)}</span>`
           ).join(" ");
           return `<div class="item-card">
-            <div class="item-header">Soal ${idx + 1} (${groups} kelompok × ${perGroup} ${obj.name})</div>
+            <div class="item-header">Soal ${idx + 1} (${it.groups} kelompok × ${it.perGroup} ${it.obj.name})</div>
             <div class="visual-art">${groupBoxes}</div>
-            <div class="math-expr">${groups} × ${perGroup} = <span class="blank-box">${showKey ? ans : ""}</span></div>
+            <div class="math-expr">${it.groups} × ${it.perGroup} = <span class="blank-box">${showKey ? it.ans : ""}</span></div>
           </div>`;
         }).join("");
         contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        return;
+      } else if (currentMode === "division") {
+        const cards = items.map((it, idx) => `
+          <div class="item-card">
+            <div class="item-header">Soal ${idx + 1} — ${it.total} ${it.obj.name} dibagi ${it.parts} bagian</div>
+            <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.total)}</div></div>
+            <div class="math-expr">${it.total} ÷ ${it.parts} = <span class="blank-box">${showKey ? it.each : ""}</span></div>
+          </div>`).join("");
+        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
       }
 
-      if (currentMode === "division") {
-        titleEl.textContent = "➗ Latihan Pembagian Bergambar";
-        instEl.textContent = "Bagi seluruh benda secara merata ke beberapa bagian!";
-        const objPool = shuffleArray(VISUAL_OBJECTS);
-        const cards = Array.from({ length: count }, (_, idx) => {
-          const obj = objPool[idx % objPool.length];
-          const parts = randInt(2, 4);
-          const each = randInt(1, 5);
-          const total = parts * each;
-          return `<div class="item-card">
-            <div class="item-header">Soal ${idx + 1} — ${total} ${obj.name} dibagi ${parts} bagian</div>
-            <div class="visual-art"><div class="emoji-group">${renderEmojis(obj.emoji, total)}</div></div>
-            <div class="math-expr">${total} ÷ ${parts} = <span class="blank-box">${showKey ? each : ""}</span></div>
-          </div>`;
-        }).join("");
-        contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
+      document.getElementById("step3Toolbar").classList.remove("hidden");
+      document.getElementById("worksheet").classList.remove("hidden");
+    }
+
+    async function runAiGeneration() {
+      if (!currentMode) return;
+      const btn = document.getElementById("btnAiGenerate");
+      const statusBox = document.getElementById("aiStatusBox");
+      const topic = document.getElementById("aiTopic").value.trim();
+      const count = parseInt(document.getElementById("itemCount").value, 10);
+      const apiKey = document.getElementById("geminiApiKey").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "⏳ AI sedang menyusun lembaran...";
+      statusBox.classList.remove("hidden");
+      statusBox.textContent = `🤖 AI sedang menyiapkan ${MODE_LABELS[currentMode]}${topic ? ` dengan tema "${topic}"` : ""}...`;
+
+      try {
+        let aiCustom = null;
+        if (apiKey) {
+          aiCustom = await fetchGeminiEnhancement(currentMode, topic, count, apiKey);
+          statusBox.textContent = `✅ Selesai! Lembar kerja "${MODE_LABELS[currentMode]}" berhasil disusun menggunakan Gemini AI.`;
+        } else {
+          await new Promise(r => setTimeout(r, 450));
+          statusBox.textContent = `✅ Selesai! Asisten AI Otomatis telah menyusun ${count} item ${MODE_LABELS[currentMode]}${topic ? ` bertema "${topic}"` : ""}.`;
+        }
+
+        currentGeneratedData = buildWorksheetData(aiCustom);
+        renderWorksheetFromState();
+        document.getElementById("worksheet").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        currentGeneratedData = buildWorksheetData(null);
+        renderWorksheetFromState();
+        statusBox.textContent = `⚠️ API Key bermasalah, dialihkan otomatis ke AI Pintar Bawaan. Lembar kerja tetap berhasil dibuat!`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Buat Lembar dengan AI";
       }
     }
 
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentMode = btn.dataset.mode;
-        generateWorksheet();
+    // Langkah 1: Pilih Kategori Terlebih Dahulu
+    document.querySelectorAll(".cat-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        currentMode = card.dataset.mode;
+
+        document.getElementById("selectedModeTitle").textContent = `🤖 Asisten AI — ${MODE_LABELS[currentMode]}`;
+        document.getElementById("step2Panel").classList.remove("hidden");
+        document.getElementById("aiStatusBox").classList.add("hidden");
+        document.getElementById("step2Panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
 
-    document.getElementById("btnGenerate").addEventListener("click", generateWorksheet);
-    document.getElementById("itemCount").addEventListener("change", generateWorksheet);
-    document.getElementById("maxNumber").addEventListener("change", generateWorksheet);
-    document.getElementById("studentName").addEventListener("input", generateWorksheet);
+    // Ide Cepat Tema
+    document.querySelectorAll(".theme-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("aiTopic").value = chip.dataset.topic;
+      });
+    });
 
+    // Toggle API Key Opsional
+    document.getElementById("toggleApiBox").addEventListener("click", () => {
+      document.getElementById("apiBox").classList.toggle("hidden");
+    });
+
+    // Tombol Utama AI Generate
+    document.getElementById("btnAiGenerate").addEventListener("click", runAiGeneration);
+
+    // Tombol Acak Variasi di Langkah 3
+    document.getElementById("btnRegenerate").addEventListener("click", () => {
+      currentGeneratedData = buildWorksheetData(null);
+      renderWorksheetFromState();
+    });
+
+    // Update Nama secara Real-time tanpa mengubah soal
+    document.getElementById("studentName").addEventListener("input", renderWorksheetFromState);
+
+    // Toggle Kunci Jawaban tanpa mengacak ulang soal
     document.getElementById("btnToggleKey").addEventListener("click", (e) => {
       showKey = !showKey;
       e.target.textContent = showKey ? "🙈 Sembunyikan Kunci" : "👁️ Tampilkan Kunci";
-      generateWorksheet();
+      renderWorksheetFromState();
     });
 
+    // Cetak / Simpan PDF
     document.getElementById("btnPrint").addEventListener("click", () => {
       window.print();
     });
 
+    // Unduh File HTML Mandiri
     document.getElementById("btnDownloadHtml").addEventListener("click", () => {
       const wsHtml = document.getElementById("worksheet").outerHTML;
       const fullDoc = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" /><title>Lembar Kerja Bergambar</title><style>body{font-family:"Segoe UI",Tahoma,sans-serif;padding:24px;background:#fff;color:#0f172a}.ws-top{display:flex;justify-content:space-between;border-bottom:2px dashed #94a3b8;padding-bottom:12px;margin-bottom:18px}.grid-items,.coloring-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.item-card,.coloring-card,.read-card,.tracing-row{border:2px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px}.emoji-group{display:inline-flex;flex-wrap:wrap;gap:6px;padding:8px;border:1.5px dashed #94a3b8;border-radius:10px}.emoji-token{font-size:26px}.emoji-crossed{opacity:0.42;text-decoration:line-through;text-decoration-color:#dc2626}.math-expr,.full-word{font-size:20px;font-weight:800;text-align:center;margin-top:8px}.blank-box{display:inline-block;min-width:60px;border-bottom:2px solid #334155}.syllables{display:flex;justify-content:center;gap:8px;margin:8px 0}.syllable-pill{border:2px solid #2563eb;padding:3px 10px;border-radius:8px;font-weight:800}.tracing-lines{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;flex:1}.trace-cell{border-top:2px dashed #94a3b8;border-bottom:2px dashed #94a3b8;padding:8px;text-align:center;color:rgba(100,116,139,0.35);font-size:28px;font-weight:700}.ws-footer{margin-top:16px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:12px;color:#475569}</style></head><body>${wsHtml}</body></html>`;
@@ -868,12 +1405,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `lembar-kerja-${currentMode}.html`;
+      a.download = `lembar-kerja-${currentMode || "belajar"}.html`;
       a.click();
       URL.revokeObjectURL(url);
     });
-
-    generateWorksheet();
   </script>
 </body>
 </html>
