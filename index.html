@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KrayonAI Studio — Generator Gambar Mewarnai AI (Gratis Copy JSON & API)</title>
+  <title>KrayonAI Studio Pro — Generator Gambar Mewarnai AI (Siap Cetak & PDF)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -33,15 +33,96 @@
       min-height: 100vh;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= LOGIN GATE & ADMIN MODAL ================= */
+    .login-wrapper {
+      max-width: 460px;
+      margin: 45px auto;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: #ffffff;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .login-wrapper h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--primary-dark);
+    }
+
+    .login-wrapper p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .login-field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #93c5fd;
+      border-radius: 11px;
+      font-size: 14px;
+    }
+
+    .login-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .login-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
     .header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #7c3aed 100%);
       color: #ffffff;
-      padding: 22px 26px;
+      padding: 20px 24px;
       border-radius: 18px;
       box-shadow: 0 12px 28px rgba(30, 58, 138, 0.22);
       margin-bottom: 18px;
@@ -53,23 +134,41 @@
     }
 
     .header h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
+      margin: 0 0 5px;
+      font-size: 21px;
     }
 
     .header p {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       opacity: 0.95;
     }
 
-    .badge-pill {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 8px 14px;
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary-dark);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .panel {
@@ -82,7 +181,7 @@
     }
 
     .section-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -124,13 +223,9 @@
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
     .settings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -192,7 +287,6 @@
       color: #ffffff;
     }
 
-    /* Kotak Langkah Copy-Paste JSON (Mode Gratis Tanpa API Key) */
     .workflow-step-card {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -258,6 +352,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       text-decoration: none;
       transition: transform 0.15s ease, opacity 0.15s ease;
@@ -318,7 +413,6 @@
       border-left-color: var(--danger);
     }
 
-    /* Toolbar Posisi & Download PDF */
     .adjust-box {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
@@ -348,7 +442,12 @@
       cursor: pointer;
     }
 
-    /* LEMBAR KERJA A4 SIAP DOWNLOAD PDF */
+    /* ================= LEMBAR KERJA A4 / F4 (PORTRAIT & LANDSCAPE) ================= */
+    .sheet-scroll-wrap {
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
     .a4-sheet {
       width: 100%;
       max-width: 794px;
@@ -358,6 +457,28 @@
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      transition: max-width 0.2s ease;
+    }
+
+    .a4-sheet.landscape-mode {
+      max-width: 980px;
+    }
+
+    /* Gaya Bingkai Halaman Buku Mewarnai */
+    .a4-sheet.frame-classic {
+      border: 4px solid #111827;
+    }
+
+    .a4-sheet.frame-double {
+      border: 6px double #111827;
+    }
+
+    .a4-sheet.frame-dashed {
+      border: 3.5px dashed #111827;
+    }
+
+    .a4-sheet.frame-none {
+      border: 1px solid #e2e8f0;
     }
 
     .sheet-header {
@@ -391,7 +512,7 @@
     }
 
     .canvas-frame {
-      border: 3px solid #111827;
+      border: 2.5px solid #111827;
       border-radius: 12px;
       background: #ffffff;
       min-height: 520px;
@@ -399,7 +520,12 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      position: relative;
       padding: 10px;
+    }
+
+    .a4-sheet.landscape-mode .canvas-frame {
+      min-height: 410px;
     }
 
     .render-target {
@@ -416,6 +542,10 @@
       object-fit: contain;
       display: block;
       filter: grayscale(100%) contrast(150%) brightness(106%);
+    }
+
+    .a4-sheet.landscape-mode .render-target img {
+      max-height: 440px;
     }
 
     .render-target svg {
@@ -460,6 +590,29 @@
       gap: 8px;
     }
 
+    /* ================= ADMIN PANEL ================= */
+    .admin-list {
+      margin-top: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      background: #f8fafc;
+    }
+
+    .admin-email-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
     @media (max-width: 680px) {
       .sheet-header {
         flex-direction: column;
@@ -478,11 +631,11 @@
         padding: 0;
       }
       .header,
-      .panel {
+      .panel,
+      .login-wrapper {
         display: none !important;
       }
       .a4-sheet {
-        border: 2px solid #000000;
         box-shadow: none;
         padding: 12px;
         max-width: 100%;
@@ -491,13 +644,46 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- ================= GERBANG AKTIVASI EMAIL PEMBELI ================= -->
+  <div class="login-wrapper" id="loginGate">
+    <div class="login-logo">🎨</div>
+    <h1>KrayonAI Studio Pro</h1>
+    <p>Masukkan <strong>Email Pembeli Terdaftar</strong> atau <strong>Kode Akses</strong> Anda untuk membuka Generator Gambar Mewarnai AI.</p>
+
+    <div class="login-error hidden" id="loginErrorBox"></div>
+
+    <div class="login-field">
+      <label for="loginEmailInput">Email Terdaftar / Kode Akses</label>
+      <input type="text" id="loginEmailInput" placeholder="contoh: namaanda@gmail.com" />
+    </div>
+
+    <button type="button" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">🔓 Masuk ke Aplikasi</button>
+    <p style="margin-top:14px;font-size:11.5px;color:#64748b;">Lisensi Resmi • CuanPintar Digital</p>
+  </div>
+
+  <!-- ================= APLIKASI UTAMA ================= -->
+  <div class="container hidden" id="mainApp">
     <div class="header">
       <div>
-        <h1>🎨 KrayonAI Studio — Generator Gambar Mewarnai AI</h1>
-        <p>Buat gambar mewarnai hitam-putih sesuai keinginan via Prompt JSON (Mode Gratis Copy-Paste ke Gemini/ChatGPT atau Mode API Key) & Download PDF A4.</p>
+        <h1>🎨 KrayonAI Studio Pro — Generator Gambar Mewarnai AI</h1>
+        <p>Buat gambar mewarnai hitam-putih realistik sesuai keinginan via Prompt JSON & Download PDF A4 / F4.</p>
       </div>
-      <div class="badge-pill">⚡ Prompt JSON • Siap Download PDF</div>
+      <div class="header-actions">
+        <span class="user-pill" id="activeUserBadge">👤 User</span>
+        <button type="button" class="btn-header hidden" id="btnOpenAdmin">⚙️ Kelola Pembeli</button>
+        <button type="button" class="btn-header" id="btnLogout">Keluar</button>
+      </div>
+    </div>
+
+    <!-- PANEL ADMIN KELOLA EMAIL PEMBELI -->
+    <div class="panel hidden" id="adminPanel">
+      <div class="section-title">⚙️ Dashboard Admin — Kelola Email Pembeli Terdaftar</div>
+      <div class="btn-row" style="margin-top:0;">
+        <input type="email" id="newBuyerEmailInput" placeholder="Masukkan email pembeli baru (contoh: pembeli@gmail.com)" style="flex:1;min-width:220px;padding:10px 12px;border:1.5px solid #93c5fd;border-radius:10px;" />
+        <button type="button" class="btn btn-success" id="btnAddBuyerEmail">+ Tambah Email Pembeli</button>
+        <button type="button" class="btn btn-ext" id="btnCloseAdmin">Tutup</button>
+      </div>
+      <div class="admin-list" id="buyerEmailList"></div>
     </div>
 
     <!-- PANEL PENGATURAN & PROMPT -->
@@ -533,6 +719,27 @@
         </div>
       </div>
 
+      <div class="settings-grid">
+        <div class="field">
+          <label for="paperSize">Ukuran & Orientasi Kertas</label>
+          <select id="paperSize">
+            <option value="a4_portrait" selected>A4 — Portrait (Berdiri)</option>
+            <option value="a4_landscape">A4 — Landscape (Mendatar)</option>
+            <option value="f4_portrait">F4 / Folio — Portrait (Berdiri)</option>
+            <option value="f4_landscape">F4 / Folio — Landscape (Mendatar)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pageFrame">Bingkai Halaman Buku Mewarnai</label>
+          <select id="pageFrame">
+            <option value="frame-classic" selected>Bingkai Garis Tegas Klasik</option>
+            <option value="frame-double">Bingkai Ganda Buku Mewarnai</option>
+            <option value="frame-dashed">Bingkai Putus-Putus Ceria</option>
+            <option value="frame-none">Tanpa Bingkai Luar (Polos)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="chips-row">
         <span>Ide cepat:</span>
         <button type="button" class="chip" data-idea="Gajah lucu sedang mandi menyemprotkan air di sungai">🐘 Gajah mandi di sungai</button>
@@ -543,7 +750,7 @@
         <button type="button" class="chip" data-idea="Kereta api melaju di jembatan pegunungan">🚂 Kereta di gunung</button>
       </div>
 
-      <!-- ALUR 1: MODE GRATIS TANPA API KEY (COPY PROMPT -> GEMINI/CHATGPT -> PASTE JSON) -->
+      <!-- ALUR 1: MODE GRATIS TANPA API KEY -->
       <div id="freeModeSection">
         <div class="workflow-step-card">
           <div class="step-header">
@@ -562,19 +769,12 @@
         <div class="workflow-step-card">
           <div class="step-header">
             <span class="step-badge">LANGKAH B — TEMPEL HASIL PROMPT JSON DARI GEMINI / CHATGPT DI SINI</span>
-            <button type="button" class="btn btn-ext" id="btnFillSampleJson" style="padding:5px 10px;font-size:12px;">🧪 Isi Contoh JSON Otomatis (Tes Cepat)</button>
+            <button type="button" class="btn btn-ext" id="btnFillSampleJson" style="padding:5px 10px;font-size:12px;">🧪 Isi Contoh JSON (Tes Cepat)</button>
           </div>
           <textarea
             id="jsonInputBox"
             class="json-paste-box"
-            placeholder='Tempel kode JSON balasan dari Gemini atau ChatGPT di sini... Contoh:
-{
-  "judul_lembar": "Gajah Mandi di Sungai",
-  "instruksi": "Warnai gajah dan air sungai dengan rapi!",
-  "subjek": "gajah",
-  "latar": "sungai",
-  "visual_prompt_en": "cute baby elephant taking a bath splashing water in a river, thick black outlines, white background, coloring book page"
-}'
+            placeholder='Tempel kode JSON balasan dari Gemini atau ChatGPT di sini...'
           ></textarea>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="btnRenderFromJson">✨ Render Gambar Mewarnai dari JSON</button>
@@ -598,10 +798,10 @@
 
     <!-- PANEL HASIL: DOWNLOAD PDF & PENGATURAN POSISI -->
     <div class="panel hidden" id="resultPanel">
-      <div class="section-title">2. Rapikan Posisi Gambar & Download File PDF (A4)</div>
+      <div class="section-title">2. Rapikan Posisi Gambar & Download File PDF</div>
 
       <div class="btn-row" style="margin-top:0;">
-        <button type="button" class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF (A4)</button>
+        <button type="button" class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF</button>
         <button type="button" class="btn btn-primary" id="btnRerenderVariation">🔄 Render Ulang Variasi Baru</button>
         <button type="button" class="btn btn-success" id="btnPrint">🖨️ Cetak Printer</button>
       </div>
@@ -628,37 +828,162 @@
       </div>
     </div>
 
-    <!-- LEMBAR KERJA A4 (1 LEMBAR = 1 GAMBAR MEWARNAI RAPI) -->
-    <div class="a4-sheet hidden" id="a4Worksheet">
-      <div class="sheet-header">
-        <div>
-          <h2 class="sheet-title" id="sheetTitle">🎨 Lembar Mewarnai Gambar</h2>
-          <p class="sheet-sub" id="sheetSub">Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!</p>
+    <!-- LEMBAR KERJA SIAP DOWNLOAD PDF -->
+    <div class="sheet-scroll-wrap">
+      <div class="a4-sheet frame-classic hidden" id="a4Worksheet">
+        <div class="sheet-header">
+          <div>
+            <h2 class="sheet-title" id="sheetTitle">🎨 Lembar Mewarnai Gambar</h2>
+            <p class="sheet-sub" id="sheetSub">Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!</p>
+          </div>
+          <div class="student-meta">
+            <div><strong>Nama:</strong> <span id="outName">______________________</span></div>
+            <div><strong>Tanggal:</strong> <span id="outDate"></span></div>
+          </div>
         </div>
-        <div class="student-meta">
-          <div><strong>Nama:</strong> <span id="outName">______________________</span></div>
-          <div><strong>Tanggal:</strong> <span id="outDate"></span></div>
+
+        <div class="canvas-frame">
+          <div class="render-target" id="renderTarget"></div>
         </div>
-      </div>
 
-      <div class="canvas-frame">
-        <div class="render-target" id="renderTarget"></div>
-      </div>
-
-      <div class="sheet-footer">
-        <span id="footerCaption">Tema Gambar: -</span>
-        <span>Bintang Prestasi: ⭐ ⭐ ⭐ ⭐ ⭐</span>
+        <div class="sheet-footer">
+          <span id="footerCaption">Tema Gambar: -</span>
+          <span>Bintang Prestasi: ⭐ ⭐ ⭐ ⭐ ⭐</span>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    let currentMode = "free"; // "free" | "api"
+    // ================= 1. SISTEM LISENSI EMAIL PEMBELI & ADMIN =================
+    const STORAGE_BUYERS_KEY = "krayonai_approved_buyers_v1";
+    const STORAGE_SESSION_KEY = "krayonai_active_session_v1";
+    const DEFAULT_APPROVED_EMAILS = [
+      "admin@cuanpintar.id",
+      "riadi401@gmail.com",
+      "jayaraya1@gmail.com"
+    ];
+    const MASTER_PASSCODES = ["KRAYONPRO2026", "ADMIN2026"];
+
+    function getApprovedEmails() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_BUYERS_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      localStorage.setItem(STORAGE_BUYERS_KEY, JSON.stringify(DEFAULT_APPROVED_EMAILS));
+      return [...DEFAULT_APPROVED_EMAILS];
+    }
+
+    function saveApprovedEmails(list) {
+      localStorage.setItem(STORAGE_BUYERS_KEY, JSON.stringify(list));
+    }
+
+    function renderBuyerEmailList() {
+      const container = document.getElementById("buyerEmailList");
+      const list = getApprovedEmails();
+      container.innerHTML = list.map((email, idx) => `
+        <div class="admin-email-item">
+          <span>${idx + 1}. <strong>${email}</strong></span>
+          ${DEFAULT_APPROVED_EMAILS.includes(email)
+            ? `<span style="font-size:11px;color:#64748b;">Default Admin</span>`
+            : `<button type="button" onclick="removeBuyerEmail('${email}')" style="border:none;background:#fee2e2;color:#991b1b;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">Hapus</button>`
+          }
+        </div>
+      `).join("");
+    }
+
+    window.removeBuyerEmail = function(email) {
+      const updated = getApprovedEmails().filter(e => e !== email);
+      saveApprovedEmails(updated);
+      renderBuyerEmailList();
+    };
+
+    function activateSession(userId, isAdmin) {
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({ userId, isAdmin }));
+      document.getElementById("loginGate").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("activeUserBadge").textContent = `👤 ${userId}`;
+      document.getElementById("btnOpenAdmin").classList.toggle("hidden", !isAdmin);
+      if (isAdmin) renderBuyerEmailList();
+    }
+
+    document.getElementById("btnLoginSubmit").addEventListener("click", () => {
+      const val = document.getElementById("loginEmailInput").value.trim();
+      const errBox = document.getElementById("loginErrorBox");
+      if (!val) {
+        errBox.textContent = "Silakan masukkan email pembeli terdaftar atau kode akses.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const upper = val.toUpperCase();
+      const lower = val.toLowerCase();
+      const approved = getApprovedEmails().map(e => e.toLowerCase());
+
+      if (upper === "ADMIN2026" || lower === "admin@cuanpintar.id" || lower === "riadi401@gmail.com") {
+        errBox.classList.add("hidden");
+        activateSession(val, true);
+        return;
+      }
+
+      if (MASTER_PASSCODES.includes(upper) || approved.includes(lower)) {
+        errBox.classList.add("hidden");
+        activateSession(val, false);
+        return;
+      }
+
+      errBox.textContent = "Email belum terdaftar sebagai pembeli aktif. Silakan hubungi admin atau gunakan email pembelian Anda.";
+      errBox.classList.remove("hidden");
+    });
+
+    document.getElementById("loginEmailInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btnLoginSubmit").click();
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      location.reload();
+    });
+
+    document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+      document.getElementById("adminPanel").classList.toggle("hidden");
+      renderBuyerEmailList();
+    });
+
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
+      document.getElementById("adminPanel").classList.add("hidden");
+    });
+
+    document.getElementById("btnAddBuyerEmail").addEventListener("click", () => {
+      const input = document.getElementById("newBuyerEmailInput");
+      const email = input.value.trim().toLowerCase();
+      if (!email || !email.includes("@")) return;
+      const list = getApprovedEmails();
+      if (!list.includes(email)) {
+        list.push(email);
+        saveApprovedEmails(list);
+      }
+      input.value = "";
+      renderBuyerEmailList();
+    });
+
+    // Cek sesi tersimpan saat halaman dibuka
+    try {
+      const savedSession = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY));
+      if (savedSession && savedSession.userId) {
+        activateSession(savedSession.userId, !!savedSession.isAdmin);
+      }
+    } catch (e) {}
+
+    // ================= 2. LOGIKA GENERATOR GAMBAR MEWARNAI AI =================
+    let currentMode = "free";
     let lastJsonData = null;
     let seedCounter = Math.floor(Math.random() * 90000) + 10000;
     let posX = 0, posY = 0, scaleVal = 100, flipX = 1;
 
-    // 1. PEMBENTUK MASTER PROMPT UNTUK DISALIN KE GEMINI / CHATGPT
     function buildMasterPromptForUser() {
       const idea = document.getElementById("userIdeaInput").value.trim() || "Gajah lucu sedang mandi menyemprotkan air di sungai";
       const level = document.getElementById("artLevel").value;
@@ -689,7 +1014,6 @@ Aturan WAJIB:
       document.getElementById("generatedPromptText").value = buildMasterPromptForUser();
     }
 
-    // 2. PARSER JSON ANTI-ERROR (MEMBERSIHKAN MARKDOWN ```json DAN KOMA BERLEBIH)
     function parseCleanJson(rawText) {
       if (!rawText || typeof rawText !== "string") return null;
       let cleaned = rawText
@@ -703,7 +1027,6 @@ Aturan WAJIB:
         cleaned = cleaned.slice(firstBrace, lastBrace + 1);
       }
 
-      // Hapus trailing comma sebelum } atau ]
       cleaned = cleaned.replace(/,\s*([}\]])/g, "$1");
 
       try {
@@ -720,7 +1043,6 @@ Aturan WAJIB:
       if (isError) box.classList.add("error");
     }
 
-    // 3. KONVERSI GAMBAR AI KE BASE64 DATAURL AGAR 100% AMAN SAAT DOWNLOAD PDF
     function loadAiImageToDataUrl(url) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -753,11 +1075,9 @@ Aturan WAJIB:
       });
     }
 
-    // 4. CADANGAN KOMPOSER VEKTOR HITAM-PUTIH CERDAS (MEMBACA SUBJEK & LATAR DARI JSON)
     function buildSmartVectorFromJson(jsonObj, seed) {
       const textAll = `${jsonObj.subjek || ""} ${jsonObj.latar || ""} ${jsonObj.judul_lembar || ""} ${jsonObj.visual_prompt_en || ""}`.toLowerCase();
 
-      // Pilih Latar dari JSON
       let bg = `
         <circle cx="${100 + (seed % 3) * 35}" cy="75" r="32" fill="#ffffff"/>
         <path d="M520 75 a24 24 0 0 1 46 -7 a26 26 0 0 1 36 24 a20 20 0 0 1 -6 34 h-72 a21 21 0 0 1 -4 -51z" fill="#ffffff"/>
@@ -793,7 +1113,6 @@ Aturan WAJIB:
         `;
       }
 
-      // Pilih Subjek Utama dari JSON
       let subject = `
         <rect x="295" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
         <rect x="435" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
@@ -856,7 +1175,7 @@ Aturan WAJIB:
         `;
       }
 
-      return `<svg viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+      return `<svg viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
         <rect x="4" y="4" width="752" height="532" rx="14" fill="#ffffff" stroke="#111827" stroke-width="3"/>
         ${bg}
         ${subject}
@@ -870,6 +1189,16 @@ Aturan WAJIB:
       target.style.transform = `translate(${posX}px, ${posY}px) scale(${flipX * scale}, ${scale})`;
     }
 
+    function applyPaperAndFrameSettings() {
+      const sheet = document.getElementById("a4Worksheet");
+      const paperVal = document.getElementById("paperSize").value;
+      const frameVal = document.getElementById("pageFrame").value;
+
+      sheet.classList.toggle("landscape-mode", paperVal.includes("landscape"));
+      sheet.classList.remove("frame-classic", "frame-double", "frame-dashed", "frame-none");
+      sheet.classList.add(frameVal);
+    }
+
     function updateHeaderMeta() {
       const nameVal = document.getElementById("studentName").value.trim();
       document.getElementById("outName").textContent = nameVal || "______________________";
@@ -880,7 +1209,6 @@ Aturan WAJIB:
       });
     }
 
-    // 5. FUNGSI UTAMA MERENDER GAMBAR DARI OBJEK JSON
     async function renderColoringFromJsonObject(jsonObj) {
       lastJsonData = jsonObj;
       seedCounter = Math.floor(Math.random() * 900000) + 10000;
@@ -889,10 +1217,16 @@ Aturan WAJIB:
       const instr = jsonObj.instruksi || "Warnai gambar di bawah ini dengan pensil warna atau krayon kesukaanmu!";
       const enPrompt = jsonObj.visual_prompt_en || `${jsonObj.subjek || "cute elephant"} ${jsonObj.latar || "in river"}, black and white coloring book page, clean thick black outlines on pure white background, no shading, no color`;
 
+      const paperVal = document.getElementById("paperSize").value;
+      const isLandscape = paperVal.includes("landscape");
+      const imgWidth = isLandscape ? 896 : 768;
+      const imgHeight = isLandscape ? 576 : 576;
+
       document.getElementById("sheetTitle").textContent = title;
       document.getElementById("sheetSub").textContent = instr;
       document.getElementById("footerCaption").textContent = `Judul: ${title} • Variasi #${seedCounter}`;
       updateHeaderMeta();
+      applyPaperAndFrameSettings();
 
       document.getElementById("resultPanel").classList.remove("hidden");
       document.getElementById("a4Worksheet").classList.remove("hidden");
@@ -908,14 +1242,13 @@ Aturan WAJIB:
       showStatus("🎨 Memproses Prompt JSON dan merender ilustrasi garis hitam-putih...");
 
       const finalPrompt = `${enPrompt}, black and white coloring book line art, clean bold black outlines, pure white background, no shading, no grayscale`;
-      const imageUrl = `[https://image.pollinations.ai/prompt/$](https://image.pollinations.ai/prompt/$){encodeURIComponent(finalPrompt)}?width=768&height=576&seed=${seedCounter}&nologo=true&model=flux`;
+      const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=${imgWidth}&height=${imgHeight}&seed=${seedCounter}&nologo=true&model=flux`;
 
       try {
         const cleanDataUrl = await loadAiImageToDataUrl(imageUrl);
         target.innerHTML = `<img src="${cleanDataUrl}" alt="${title}" />`;
         showStatus(`✅ Berhasil! Gambar mewarnai "${title}" siap dirapikan & di-download sebagai PDF.`);
       } catch (err) {
-        // Jika server AI gambar eksternal sedang sibuk/rate-limit, langsung gunakan komposer vektor hitam-putih dari JSON
         target.innerHTML = buildSmartVectorFromJson(jsonObj, seedCounter);
         showStatus(`✅ Gambar mewarnai "${title}" selesai dirender (menggunakan Renderer Vektor Cadangan agar tetap instan & rapi).`);
       }
@@ -924,7 +1257,7 @@ Aturan WAJIB:
       document.getElementById("a4Worksheet").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    // EVENT LISTENERS MODE GRATIS (COPY-PASTE JSON)
+    // Event Listeners Mode & Pengaturan
     document.getElementById("btnModeFree").addEventListener("click", () => {
       currentMode = "free";
       document.getElementById("btnModeFree").classList.add("active");
@@ -944,6 +1277,8 @@ Aturan WAJIB:
     document.getElementById("userIdeaInput").addEventListener("input", refreshPromptBox);
     document.getElementById("artLevel").addEventListener("change", refreshPromptBox);
     document.getElementById("studentName").addEventListener("input", updateHeaderMeta);
+    document.getElementById("paperSize").addEventListener("change", applyPaperAndFrameSettings);
+    document.getElementById("pageFrame").addEventListener("change", applyPaperAndFrameSettings);
 
     document.querySelectorAll(".chip").forEach(chip => {
       chip.addEventListener("click", () => {
@@ -952,7 +1287,6 @@ Aturan WAJIB:
       });
     });
 
-    // Salin Prompt ke Clipboard
     document.getElementById("btnCopyPrompt").addEventListener("click", async () => {
       const text = document.getElementById("generatedPromptText").value;
       try {
@@ -965,7 +1299,6 @@ Aturan WAJIB:
       }
     });
 
-    // Tombol Tes Cepat Contoh JSON
     document.getElementById("btnFillSampleJson").addEventListener("click", () => {
       const idea = document.getElementById("userIdeaInput").value.trim() || "Gajah lucu sedang mandi menyemprotkan air di sungai";
       const sample = {
@@ -979,7 +1312,6 @@ Aturan WAJIB:
       showStatus("🧪 Contoh JSON siap! Klik tombol 'Render Gambar Mewarnai dari JSON'.");
     });
 
-    // Render dari JSON yang ditempel pengguna
     document.getElementById("btnRenderFromJson").addEventListener("click", async () => {
       const rawJson = document.getElementById("jsonInputBox").value.trim();
       if (!rawJson) {
@@ -994,7 +1326,6 @@ Aturan WAJIB:
       await renderColoringFromJsonObject(parsed);
     });
 
-    // MODE OTOMATIS DENGAN GEMINI API KEY
     document.getElementById("btnGenerateWithApi").addEventListener("click", async () => {
       const apiKey = document.getElementById("geminiApiKeyInput").value.trim();
       if (!apiKey) {
@@ -1010,7 +1341,7 @@ Aturan WAJIB:
       try {
         const promptText = buildMasterPromptForUser();
         const res = await fetch(
-          `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1046,14 +1377,12 @@ Aturan WAJIB:
       }
     });
 
-    // Render Ulang Variasi Baru dari JSON terakhir
     document.getElementById("btnRerenderVariation").addEventListener("click", () => {
       if (lastJsonData) {
         renderColoringFromJsonObject(lastJsonData);
       }
     });
 
-    // Kontrol Geser Posisi & Ukuran
     document.getElementById("posX").addEventListener("input", (e) => {
       posX = parseInt(e.target.value, 10);
       document.getElementById("lblX").textContent = `${posX}px`;
@@ -1088,24 +1417,32 @@ Aturan WAJIB:
       applyTransform();
     });
 
-    // Download File PDF (.pdf) A4 Rapi
+    // Download File PDF sesuai Ukuran & Orientasi Kertas yang dipilih
     document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
       const btn = document.getElementById("btnDownloadPdf");
       const element = document.getElementById("a4Worksheet");
+      const paperVal = document.getElementById("paperSize").value;
+      const isF4 = paperVal.startsWith("f4");
+      const isLandscape = paperVal.includes("landscape");
+
       const slug = (document.getElementById("userIdeaInput").value.trim() || "gambar-mewarnai")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .slice(0, 40);
 
       btn.disabled = true;
-      btn.textContent = "⏳ Menyiapkan PDF A4...";
+      btn.textContent = "⏳ Menyiapkan PDF...";
 
       const opt = {
-        margin: [10, 10, 10, 10],
+        margin: [8, 8, 8, 8],
         filename: `mewarnai-${slug}.pdf`,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2, backgroundColor: "#ffffff", useCORS: true },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        jsPDF: {
+          unit: "mm",
+          format: isF4 ? [215, 330] : "a4",
+          orientation: isLandscape ? "landscape" : "portrait"
+        }
       };
 
       try {
@@ -1114,16 +1451,14 @@ Aturan WAJIB:
         window.print();
       } finally {
         btn.disabled = false;
-        btn.textContent = "📄 Download File PDF (A4)";
+        btn.textContent = "📄 Download File PDF";
       }
     });
 
-    // Cetak Printer
     document.getElementById("btnPrint").addEventListener("click", () => {
       window.print();
     });
 
-    // Inisialisasi awal prompt siap salin
     refreshPromptBox();
   </script>
 </body>
