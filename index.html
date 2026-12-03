@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studio Belajar Bergambar & Lembar Kerja AI</title>
-  <!-- Library Export PDF Langsung -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -46,18 +45,32 @@
       border-radius: 20px;
       box-shadow: 0 12px 28px rgba(29, 78, 216, 0.2);
       margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .top-banner h1 {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 23px;
       letter-spacing: -0.2px;
     }
 
     .top-banner p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       opacity: 0.96;
+    }
+
+    .ai-badge-header {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .step-badge {
@@ -146,6 +159,49 @@
       display: none !important;
     }
 
+    /* Mode Selector (Gratis vs API Key) */
+    .ai-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-radius: 12px;
+    }
+
+    .mode-pill {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .api-key-inline {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .api-key-inline input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
     .ai-prompt-box {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -217,7 +273,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .field label {
@@ -239,37 +295,6 @@
       font-size: 14px;
       background: #ffffff;
       color: var(--text);
-    }
-
-    .api-toggle {
-      font-size: 12px;
-      color: var(--primary);
-      background: none;
-      border: none;
-      padding: 0;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    .api-box {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 12px;
-    }
-
-    .api-box input {
-      width: 100%;
-      margin-top: 6px;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 13px;
     }
 
     .action-row {
@@ -322,12 +347,6 @@
     .btn-amber {
       background: var(--accent);
       color: #111827;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      color: var(--text);
     }
 
     .ai-status {
@@ -460,7 +479,6 @@
       color: #16a34a;
     }
 
-    /* Kartu Mewarnai AI */
     .coloring-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -484,7 +502,7 @@
     .coloring-img-wrap {
       position: relative;
       width: 100%;
-      min-height: 230px;
+      min-height: 225px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -498,7 +516,7 @@
       max-height: 310px;
       object-fit: contain;
       display: block;
-      filter: contrast(125%) grayscale(100%);
+      filter: contrast(130%) grayscale(100%);
     }
 
     .img-loader {
@@ -515,7 +533,6 @@
       font-weight: 600;
     }
 
-    /* Latihan Menulis */
     .tracing-row {
       border: 2px solid #cbd5e1;
       border-radius: 12px;
@@ -530,9 +547,9 @@
     }
 
     .tracing-sample {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 800;
-      min-width: 110px;
+      min-width: 115px;
       text-align: center;
       color: #1e3a8a;
     }
@@ -549,12 +566,11 @@
       border-top: 2px dashed #94a3b8;
       border-bottom: 2px dashed #94a3b8;
       padding: 8px 4px;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: rgba(100, 116, 139, 0.36);
     }
 
-    /* Latihan Membaca */
     .read-card {
       border: 2px solid #cbd5e1;
       border-radius: 12px;
@@ -565,7 +581,7 @@
     }
 
     .read-emoji {
-      font-size: 48px;
+      font-size: 46px;
       margin-bottom: 6px;
     }
 
@@ -639,8 +655,9 @@
     <div class="top-banner">
       <div>
         <h1>🌈 Studio Belajar Bergambar & Lembar Kerja AI</h1>
-        <p>Pilih aktivitas, tulis perintah bebas (misal: "gajah mandi di sungai"), biarkan AI membuat gambar & tugas berbeda setiap saat, lalu download PDF.</p>
+        <p>Pilih aktivitas, tulis perintah bebas (misal: "gajah mandi di sungai"), biarkan AI membuat gambar & tugas berbeda setiap kali dibuat, lalu download PDF.</p>
       </div>
+      <div class="ai-badge-header">⚡ Dual Mode AI (Gratis & Gemini API)</div>
     </div>
 
     <!-- LANGKAH 1: PILIH APA YANG INGIN DIBUAT -->
@@ -663,7 +680,7 @@
           <span class="cat-icon">✍️</span>
           <span class="cat-info">
             <strong>Latihan Menulis</strong>
-            <span>Tebalkan huruf & kata sesuai perintah</span>
+            <span>Tebalkan kata & huruf sesuai perintah</span>
           </span>
         </button>
 
@@ -671,7 +688,7 @@
           <span class="cat-icon">📖</span>
           <span class="cat-info">
             <strong>Latihan Membaca</strong>
-            <span>Eja suku kata & kalimat cerita bergambar</span>
+            <span>Eja suku kata & kosakata sesuai tema</span>
           </span>
         </button>
 
@@ -717,11 +734,20 @@
       </div>
     </div>
 
-    <!-- LANGKAH 2: TULIS PERINTAH BEBAS & DIBANTU AI -->
+    <!-- LANGKAH 2: PERINTAH PENGGUNA & MESIN AI -->
     <div class="panel hidden" id="step2Panel">
       <div class="panel-title">
         <span class="step-badge">Langkah 2</span>
         <span id="selectedModeTitle">🤖 Perintah Anda untuk AI</span>
+      </div>
+
+      <!-- Pilihan Mode AI seperti aplikasi pembuat soal kemarin -->
+      <div class="ai-mode-bar">
+        <button type="button" class="mode-pill active" id="pillFreeMode">🆓 Mode AI Gratis (Tanpa API Key)</button>
+        <button type="button" class="mode-pill" id="pillApiMode">🔑 Mode Gemini API Key</button>
+        <div class="api-key-inline hidden" id="apiKeyBox">
+          <input type="password" id="geminiApiKey" placeholder="Tempel Gemini API Key Anda (AIzaSy...)..." />
+        </div>
       </div>
 
       <div class="ai-prompt-box">
@@ -730,7 +756,7 @@
           <input
             type="text"
             id="aiPromptInput"
-            placeholder="Contoh: gajah mandi di sungai, kucing naik sepeda, roket di bulan..."
+            placeholder="Contoh: gajah mandi di sungai, kucing naik sepeda, dinosaurus makan apel..."
           />
           <button class="btn btn-ai" id="btnAiGenerate">✨ Buat Lembar dengan AI</button>
         </div>
@@ -739,7 +765,7 @@
           <button type="button" class="theme-chip" data-prompt="Gajah mandi di sungai">🐘 Gajah mandi di sungai</button>
           <button type="button" class="theme-chip" data-prompt="Kucing bermain bola di taman">🐱 Kucing main bola di taman</button>
           <button type="button" class="theme-chip" data-prompt="Dinosaurus makan buah apel">🦕 Dinosaurus makan apel</button>
-          <button type="button" class="theme-chip" data-prompt="Roket terbang ke bulan dan bintang">🚀 Roket terbang ke bulan</button>
+          <button type="button" class="theme-chip" data-prompt="Anak menanam bunga di kebun">🌻 Anak menanam bunga</button>
         </div>
       </div>
 
@@ -766,22 +792,14 @@
         </div>
       </div>
 
-      <button type="button" class="api-toggle" id="toggleApiBox">
-        ⚙️ Opsional: Masukkan Gemini API Key Pribadi (AI Gambar & Tugas Otomatis sudah aktif gratis)
-      </button>
-      <div class="api-box hidden" id="apiBox">
-        Mode gratis sudah otomatis menghasilkan gambar mewarnai sesuai perintah bebas Anda. Tambahkan Gemini API Key jika ingin variasi soal cerita & bahasa lebih kaya:
-        <input type="password" id="geminiApiKey" placeholder="AIzaSy..." />
-      </div>
-
       <div class="ai-status hidden" id="aiStatusBox"></div>
     </div>
 
-    <!-- LANGKAH 3: DOWNLOAD PDF & KONTROL LEMBARAN -->
+    <!-- LANGKAH 3: HASIL LEMBARAN & DOWNLOAD PDF -->
     <div class="panel hidden" id="step3Toolbar">
       <div class="panel-title">
         <span class="step-badge">Langkah 3</span>
-        <span>Lembar Kerja Siap — Download PDF atau Buat Variasi Baru</span>
+        <span>Lembar Kerja Siap — Download File PDF atau Buat Variasi Baru</span>
       </div>
       <div class="action-row">
         <button class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF</button>
@@ -824,11 +842,10 @@
       division: "➗ Pembagian Bergambar"
     };
 
-    // Kamus terjemahan kata kunci umum ID -> EN agar AI gambar selalu akurat memahami perintah Bahasa Indonesia
     const ID_TO_EN_DICT = {
       "gajah": "cute elephant",
       "mandi": "taking a bath splashing water",
-      "sungai": "in a river with rocks and plants",
+      "sungai": "in a river with rocks and water ripples",
       "kucing": "cute cat",
       "bermain": "playing",
       "bola": "with a ball",
@@ -845,12 +862,13 @@
       "laut": "underwater in the ocean",
       "kupu-kupu": "butterfly",
       "bunga": "flowers",
+      "menanam": "planting",
+      "kebun": "in a garden",
       "mobil": "cartoon car",
       "rumah": "cozy house",
       "pohon": "big tree",
       "burung": "cute bird",
       "kelinci": "cute rabbit",
-      "wortel": "carrot",
       "anak": "happy child",
       "sekolah": "at school",
       "hujan": "in the rain with umbrella",
@@ -864,17 +882,15 @@
       "pisang": "banana"
     };
 
-    // Variasi sudut pandang / adegan agar setiap kali klik "Buat", gambar selalu berbeda
     const SCENE_VARIATIONS = [
-      { label: "Adegan Ceria", enExtra: "wide angle full body view, smiling happily, simple river clouds background" },
-      { label: "Gaya Lucu Kartun", enExtra: "playful pose, splashing water droplets, cute nature scenery" },
+      { label: "Adegan Ceria", enExtra: "wide angle full body view, smiling happily, clouds and nature background" },
+      { label: "Gaya Lucu Kartun", enExtra: "playful dynamic pose, splashing water droplets, cute scenery" },
       { label: "Tampak Dekat", enExtra: "medium close-up view, big expressive eyes, cheerful atmosphere" },
-      { label: "Petualangan Seru", enExtra: "dynamic action pose, sun and trees in background, storybook style" },
+      { label: "Petualangan Seru", enExtra: "action pose, sun and trees in background, storybook style" },
       { label: "Bersama Teman Kecil", enExtra: "accompanied by a tiny friendly bird or butterfly, joyful scene" },
       { label: "Suasana Pagi Cerah", enExtra: "morning sunbeams, grass and pebbles around, clean composition" }
     ];
 
-    // Kamus Objek Emoji & Suku Kata berdasarkan kata kunci perintah pengguna
     const KEYWORD_ITEMS = [
       { keys: ["gajah"], emoji: "🐘", name: "Gajah", syllables: ["GA", "JAH"], word: "GAJAH" },
       { keys: ["sungai", "air", "mandi", "laut"], emoji: "💦", name: "Percikan Air", syllables: ["SU", "NGAI"], word: "SUNGAI" },
@@ -889,7 +905,7 @@
       { keys: ["bintang"], emoji: "⭐", name: "Bintang", syllables: ["BIN", "TANG"], word: "BINTANG" },
       { keys: ["mobil"], emoji: "🚗", name: "Mobil", syllables: ["MO", "BIL"], word: "MOBIL" },
       { keys: ["sepeda"], emoji: "🚲", name: "Sepeda", syllables: ["SE", "PE", "DA"], word: "SEPEDA" },
-      { keys: ["bunga", "taman"], emoji: "🌻", name: "Bunga", syllables: ["BU", "NGA"], word: "BUNGA" },
+      { keys: ["bunga", "taman", "kebun"], emoji: "🌻", name: "Bunga", syllables: ["BU", "NGA"], word: "BUNGA" },
       { keys: ["pohon", "hutan"], emoji: "🌳", name: "Pohon", syllables: ["PO", "HON"], word: "POHON" },
       { keys: ["kupu"], emoji: "🦋", name: "Kupu-kupu", syllables: ["KU", "PU"], word: "KUPU-KUPU" },
       { keys: ["kelinci"], emoji: "🐰", name: "Kelinci", syllables: ["KE", "LIN", "CI"], word: "KELINCI" },
@@ -898,6 +914,7 @@
     ];
 
     let currentMode = null;
+    let aiEngineMode = "free"; // "free" atau "api"
     let showKey = false;
     let currentGeneratedData = null;
 
@@ -912,14 +929,36 @@
       return copy;
     }
 
+    // Pembersih JSON Anti-Error (seperti yang digunakan pada SoalCraft / ModulPintar AI)
+    function safeParseAiJson(rawText) {
+      if (!rawText || typeof rawText !== "string") return null;
+      let cleaned = rawText
+        .replace(/```json/gi, "")
+        .replace(/```/g, "")
+        .trim();
+
+      const firstBrace = cleaned.indexOf("{");
+      const lastBrace = cleaned.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      }
+
+      // Perbaiki koma berlebih sebelum } atau ]
+      cleaned = cleaned.replace(/,\s*([}\]])/g, "$1");
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        return null;
+      }
+    }
+
     function translatePromptToEnglish(indonesianPrompt) {
       const clean = (indonesianPrompt || "cute elephant bathing in a river").toLowerCase();
       const words = clean.split(/[\s,.-]+/);
-      const mapped = words.map(w => ID_TO_EN_DICT[w] || w);
-      return mapped.join(" ");
+      return words.map(w => ID_TO_EN_DICT[w] || w).join(" ");
     }
 
-    // Pemecah suku kata sederhana otomatis untuk kata apa pun dari perintah pengguna
     function splitIndonesianSyllables(word) {
       const clean = word.toUpperCase().replace(/[^A-Z]/g, "");
       if (!clean) return ["BA", "CA"];
@@ -927,12 +966,10 @@
       return parts && parts.length > 0 ? parts : [clean];
     }
 
-    // Ekstrak objek, kata, dan huruf langsung dari perintah bebas pengguna
     function extractItemsFromUserPrompt(userPrompt) {
       const lower = (userPrompt || "gajah mandi di sungai").toLowerCase();
       const matched = KEYWORD_ITEMS.filter(item => item.keys.some(k => lower.includes(k)));
 
-      // Ambil juga kata-kata penting dari input pengguna
       const rawWords = userPrompt
         .replace(/[^a-zA-Z\s-]/g, "")
         .split(/\s+/)
@@ -961,17 +998,16 @@
       return { objects: combinedObjects, words: combinedWords };
     }
 
-    function buildAiColoringImageUrl(baseEnglishPrompt, variationExtra, seed) {
-      const fullPrompt = `kids coloring book page of ${baseEnglishPrompt}, ${variationExtra}, thick bold black outlines, pure white background, no shading, no grayscale, no color fill, clean simple line art for children`;
+    function buildAiColoringImageUrl(englishScenePrompt, seed) {
+      const fullPrompt = `children coloring book page of ${englishScenePrompt}, thick bold black outlines, pure white background, no shading, no grayscale, no color fill, clean simple line art for kids`;
       return `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=640&height=480&seed=${seed}&nologo=true&model=flux`;
     }
 
-    // Fallback SVG dinamis jika server gambar eksternal sedang lambat/offline
     function buildFallbackSvg(titleText, seed) {
       const variant = seed % 3;
       return `<svg viewBox="0 0 320 200" fill="none" stroke="#111827" stroke-width="3" xmlns="http://www.w3.org/2000/svg">
         <rect x="8" y="8" width="304" height="184" rx="12" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
-        <circle cx="${60 + variant * 20}" cy="44" r="18"/>
+        <circle cx="${60 + variant * 25}" cy="44" r="18"/>
         <path d="M220 46 a16 16 0 0 1 30 -4 a18 18 0 0 1 24 16 a14 14 0 0 1 -4 24 h-48 a14 14 0 0 1 -2 -36z"/>
         <ellipse cx="160" cy="115" rx="54" ry="34"/>
         <circle cx="110" cy="102" r="24"/>
@@ -990,37 +1026,65 @@
       }).join("");
     }
 
-    async function fetchGeminiPromptPlan(mode, userPrompt, count, apiKey) {
-      const sysPrompt = `Kamu adalah asisten pembuat lembar kerja anak PAUD/SD.
+    // Panggilan AI Dual Mode (Mode Gratis Pollinations Text AI / Mode Gemini API Key)
+    async function requestAiWorksheetPlan(mode, userPrompt, count, randomSalt) {
+      const instructionPrompt = `Kamu adalah asisten pembuat lembar kerja anak PAUD/SD.
 Perintah pengguna: "${userPrompt}"
 Mode: "${mode}"
 Jumlah item: ${count}
-Buat JSON murni (tanpa markdown) dalam Bahasa Indonesia:
+Kode Variasi Acak: ${randomSalt}
+
+Kembalikan HANYA JSON valid (tanpa teks tambahan, tanpa markdown) dengan struktur persis berikut:
 {
   "title": "Judul Lembar Kerja sesuai perintah pengguna",
-  "instruction": "Instruksi ramah anak",
-  "coloringPromptsEn": ["deskripsi adegan gambar mewarnai bahasa inggris 1 yang berbeda", "deskripsi 2 yang berbeda"],
-  "coloringCaptionsId": ["Keterangan gambar 1 Bahasa Indonesia", "Keterangan 2"],
-  "words": [{"emoji":"🐘","syllables":["GA","JAH"],"word":"GAJAH"}],
-  "objects": [{"emoji":"🐘","name":"Gajah"}]
+  "instruction": "Instruksi singkat ramah anak",
+  "coloringScenes": [
+    {"en": "english visual description of scene 1 matching user command with unique pose", "id": "Keterangan adegan 1 Bahasa Indonesia"}
+  ],
+  "words": [
+    {"emoji": "🐘", "syllables": ["GA", "JAH"], "word": "GAJAH"}
+  ],
+  "objects": [
+    {"emoji": "🐘", "name": "Gajah"}
+  ]
 }
-Pastikan setiap item pada coloringPromptsEn memiliki variasi pose/latar yang berbeda sesuai perintah "${userPrompt}".`;
+Wajib buat ${count} variasi berbeda pada coloringScenes, words, dan objects yang benar-benar sesuai dengan perintah "${userPrompt}".`;
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: sysPrompt }] }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
+      if (aiEngineMode === "api") {
+        const apiKey = document.getElementById("geminiApiKey").value.trim();
+        if (!apiKey) throw new Error("Masukkan Gemini API Key terlebih dahulu.");
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: instructionPrompt }] }],
+              generationConfig: { responseMimeType: "application/json", temperature: 0.9 }
+            })
+          }
+        );
+        if (!res.ok) throw new Error("Gagal terhubung ke Gemini API");
+        const data = await res.json();
+        const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        return safeParseAiJson(raw);
+      } else {
+        // Mode Gratis: Gunakan text.pollinations.ai dengan seed acak agar setiap klik menghasilkan konten baru
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 9000);
+        try {
+          const url = `https://text.pollinations.ai/${encodeURIComponent(instructionPrompt)}?seed=${randomSalt}&json=true`;
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (!res.ok) return null;
+          const raw = await res.text();
+          return safeParseAiJson(raw);
+        } catch (e) {
+          clearTimeout(timeoutId);
+          return null;
         }
-      );
-
-      if (!res.ok) throw new Error("Gemini API error");
-      const data = await res.json();
-      return JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+      }
     }
 
     function buildWorksheetData(userPrompt, aiPlan = null) {
@@ -1036,13 +1100,14 @@ Pastikan setiap item pada coloringPromptsEn memiliki variasi pose/latar yang ber
         const baseEn = translatePromptToEnglish(cleanPrompt);
         const shuffledVars = shuffleArray(SCENE_VARIATIONS);
         const items = Array.from({ length: count }, (_, idx) => {
-          const seed = randInt(10000, 999999) + idx * 137;
+          const seed = randInt(10000, 999999) + idx * 179;
           const varObj = shuffledVars[idx % shuffledVars.length];
-          const customEn = aiPlan?.coloringPromptsEn?.[idx] || `${baseEn}, ${varObj.enExtra}`;
-          const captionId = aiPlan?.coloringCaptionsId?.[idx] || `${cleanPrompt} (${varObj.label})`;
+          const aiScene = aiPlan?.coloringScenes?.[idx];
+          const sceneEn = aiScene?.en || `${baseEn}, ${varObj.enExtra}`;
+          const captionId = aiScene?.id || `${cleanPrompt} — ${varObj.label}`;
           return {
             caption: captionId,
-            imgUrl: buildAiColoringImageUrl(customEn, "", seed),
+            imgUrl: buildAiColoringImageUrl(sceneEn, seed),
             seed
           };
         });
@@ -1201,10 +1266,10 @@ Pastikan setiap item pada coloringPromptsEn memiliki variasi pose/latar yang ber
         contentEl.innerHTML = `<div>${rows}</div>`;
       } else if (currentMode === "reading") {
         const cards = items.map((w, idx) => {
-          const pills = w.syllables.map(s => `<span class="syllable-pill">${s}</span>`).join("");
+          const pills = (w.syllables || [w.word]).map(s => `<span class="syllable-pill">${s}</span>`).join("");
           return `<div class="read-card">
             <div class="item-header">Kartu ${idx + 1}</div>
-            <div class="read-emoji">${w.emoji}</div>
+            <div class="read-emoji">${w.emoji || "📘"}</div>
             <div class="syllables">${pills}</div>
             <div class="full-word">${showKey ? w.word : "Baca: ________"}</div>
           </div>`;
@@ -1275,33 +1340,30 @@ Pastikan setiap item pada coloringPromptsEn memiliki variasi pose/latar yang ber
       const statusBox = document.getElementById("aiStatusBox");
       const userPrompt = document.getElementById("aiPromptInput").value.trim() || "Gajah mandi di sungai";
       const count = parseInt(document.getElementById("itemCount").value, 10);
-      const apiKey = document.getElementById("geminiApiKey").value.trim();
+      const randomSalt = randInt(100000, 999999);
 
       btn.disabled = true;
       btn.textContent = "⏳ AI sedang membuat...";
       statusBox.classList.remove("hidden");
-      statusBox.textContent = `🤖 AI sedang menyusun ${MODE_LABELS[currentMode]} sesuai perintah: "${userPrompt}"...`;
+      statusBox.textContent = `🤖 AI (${aiEngineMode === "api" ? "Gemini API" : "Mode Gratis"}) sedang menyusun ${MODE_LABELS[currentMode]} untuk perintah: "${userPrompt}"...`;
 
       try {
-        let aiPlan = null;
-        if (apiKey) {
-          aiPlan = await fetchGeminiPromptPlan(currentMode, userPrompt, count, apiKey);
-        }
+        const aiPlan = await requestAiWorksheetPlan(currentMode, userPrompt, count, randomSalt);
         currentGeneratedData = buildWorksheetData(userPrompt, aiPlan);
         renderWorksheetFromState();
-        statusBox.textContent = `✅ Berhasil! Lembar "${MODE_LABELS[currentMode]}" untuk "${userPrompt}" siap diunduh sebagai PDF.`;
+        statusBox.textContent = `✅ Selesai! Lembar "${MODE_LABELS[currentMode]}" (${userPrompt}) berhasil dibuat dengan variasi baru.`;
         document.getElementById("worksheet").scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
         currentGeneratedData = buildWorksheetData(userPrompt, null);
         renderWorksheetFromState();
-        statusBox.textContent = `✅ Lembar kerja "${userPrompt}" telah dibuat dengan AI Otomatis.`;
+        statusBox.textContent = `⚠️ ${err.message || "Menggunakan AI Lokal Otomatis"}. Lembar kerja "${userPrompt}" siap diunduh!`;
       } finally {
         btn.disabled = false;
         btn.textContent = "✨ Buat Lembar dengan AI";
       }
     }
 
-    // Langkah 1: Pilih Kategori
+    // Langkah 1: Pilih Jenis Lembar Kerja
     document.querySelectorAll(".cat-card").forEach(card => {
       card.addEventListener("click", () => {
         document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
@@ -1315,16 +1377,26 @@ Pastikan setiap item pada coloringPromptsEn memiliki variasi pose/latar yang ber
       });
     });
 
+    // Switch Mode Gratis vs Gemini API Key
+    document.getElementById("pillFreeMode").addEventListener("click", () => {
+      aiEngineMode = "free";
+      document.getElementById("pillFreeMode").classList.add("active");
+      document.getElementById("pillApiMode").classList.remove("active");
+      document.getElementById("apiKeyBox").classList.add("hidden");
+    });
+
+    document.getElementById("pillApiMode").addEventListener("click", () => {
+      aiEngineMode = "api";
+      document.getElementById("pillApiMode").classList.add("active");
+      document.getElementById("pillFreeMode").classList.remove("active");
+      document.getElementById("apiKeyBox").classList.remove("hidden");
+    });
+
     // Chip Contoh Perintah
     document.querySelectorAll(".theme-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         document.getElementById("aiPromptInput").value = chip.dataset.prompt;
       });
-    });
-
-    // Toggle API Key
-    document.getElementById("toggleApiBox").addEventListener("click", () => {
-      document.getElementById("apiBox").classList.toggle("hidden");
     });
 
     // Jalankan AI
@@ -1363,7 +1435,6 @@ Pastikan setiap item pada coloringPromptsEn memiliki variasi pose/latar yang ber
       try {
         await html2pdf().set(opt).from(element).save();
       } catch (e) {
-        // Fallback jika ada gambar eksternal yang terblokir CORS
         window.print();
       } finally {
         btn.disabled = false;
