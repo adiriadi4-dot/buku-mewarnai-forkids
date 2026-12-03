@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Mewarnai & Lembar Kerja Anak — 100% Gratis & Instan</title>
+  <title>Studio Mewarnai (120+ Adegan) & Lembar Kerja Anak Gratis</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -34,7 +34,7 @@
     }
 
     .app-container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
     }
 
@@ -54,7 +54,7 @@
 
     .top-banner h1 {
       margin: 0 0 6px;
-      font-size: 23px;
+      font-size: 22px;
     }
 
     .top-banner p {
@@ -106,7 +106,7 @@
 
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
@@ -212,7 +212,7 @@
       border: 1px solid #bfdbfe;
       background: #eff6ff;
       color: var(--primary-dark);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -227,7 +227,7 @@
 
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
     }
 
@@ -250,6 +250,70 @@
       font-size: 14px;
       background: #ffffff;
       color: var(--text);
+    }
+
+    /* Panel Kontrol Ubah Posisi Gambar */
+    .position-control-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .position-control-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .mini-btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      border: 1.5px solid #16a34a;
+      background: #ffffff;
+      color: #166534;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: #16a34a;
+      color: #ffffff;
     }
 
     .action-row {
@@ -298,7 +362,7 @@
       color: #111827;
     }
 
-    /* LEMBAR KERJA A4 (1 LEMBAR = 1 GAMBAR BESAR UNTUK MEWARNAI) */
+    /* LEMBAR KERJA A4 */
     .worksheet {
       background: #ffffff;
       border: 3px solid #111827;
@@ -342,7 +406,7 @@
     .single-coloring-sheet {
       border: 3px solid #111827;
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       background: #ffffff;
       text-align: center;
     }
@@ -350,13 +414,13 @@
     .single-coloring-sheet svg {
       width: 100%;
       height: auto;
-      max-height: 640px;
+      max-height: 630px;
       display: block;
       margin: 0 auto;
     }
 
     .scene-caption-bar {
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1.5px dashed #cbd5e1;
       font-size: 14px;
@@ -369,7 +433,7 @@
       gap: 8px;
     }
 
-    /* Grid Tugas Lainnya (Menulis, Membaca, Berhitung) */
+    /* Grid Tugas Lainnya */
     .grid-items {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -450,6 +514,7 @@
       color: #16a34a;
     }
 
+    /* Latihan Menulis Bertingkat (Huruf & Angka) */
     .tracing-row {
       border: 2px solid #cbd5e1;
       border-radius: 12px;
@@ -459,31 +524,54 @@
       align-items: center;
       gap: 14px;
       background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .tracing-sample-box {
+      min-width: 135px;
+      text-align: center;
+      border-right: 2px dashed #e2e8f0;
+      padding-right: 12px;
     }
 
     .tracing-sample {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 800;
-      min-width: 115px;
-      text-align: center;
       color: #1e3a8a;
+      line-height: 1.15;
+    }
+
+    .tracing-subhint {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
     }
 
     .tracing-lines {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       text-align: center;
+    }
+
+    .tracing-lines.wide-cols {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .trace-cell {
       border-top: 2px dashed #94a3b8;
       border-bottom: 2px dashed #94a3b8;
-      padding: 8px 4px;
-      font-size: 22px;
+      padding: 9px 4px;
+      font-size: 26px;
       font-weight: 700;
-      color: rgba(100, 116, 139, 0.36);
+      color: rgba(100, 116, 139, 0.34);
+      letter-spacing: 1px;
+    }
+
+    .trace-cell.blank-practice {
+      color: transparent;
     }
 
     .read-card {
@@ -543,6 +631,19 @@
       .ws-student-box {
         text-align: left;
       }
+      .tracing-row {
+        flex-direction: column;
+      }
+      .tracing-sample-box {
+        border-right: none;
+        border-bottom: 2px dashed #e2e8f0;
+        padding-right: 0;
+        padding-bottom: 8px;
+        width: 100%;
+      }
+      .tracing-lines {
+        width: 100%;
+      }
     }
 
     @media print {
@@ -567,10 +668,10 @@
   <div class="app-container">
     <div class="top-banner">
       <div>
-        <h1>🌈 Studio Mewarnai & Lembar Kerja Anak</h1>
-        <p>100% Gratis & Instan! Pilih aktivitas, tulis perintah bebas (misal: "gajah mandi di sungai"), langsung muncul 1 lembar 1 gambar besar hitam-putih siap cetak & download PDF.</p>
+        <h1>🌈 Studio Mewarnai (120+ Gambar) & Lembar Kerja Anak</h1>
+        <p>100% Gratis! Gambar hitam-putih sesuai perintah, posisi gambar bisa digeser & diatur ukurannya, serta latihan menulis huruf & angka bertingkat.</p>
       </div>
-      <div class="free-badge">⚡ 100% GRATIS • TANPA API KEY</div>
+      <div class="free-badge">⚡ 100% GRATIS • 120+ ADEGAN</div>
     </div>
 
     <!-- LANGKAH 1: PILIH AKTIVITAS -->
@@ -584,16 +685,24 @@
         <button class="cat-card" data-mode="coloring">
           <span class="cat-icon">🎨</span>
           <span class="cat-info">
-            <strong>Gambar Mewarnai (1 Lembar 1 Gambar)</strong>
-            <span>Garis hitam-putih besar sesuai perintah</span>
+            <strong>Gambar Mewarnai (120+ Adegan)</strong>
+            <span>1 lembar 1 gambar besar, posisi bisa diubah</span>
           </span>
         </button>
 
-        <button class="cat-card" data-mode="writing">
-          <span class="cat-icon">✍️</span>
+        <button class="cat-card" data-mode="writing_letters">
+          <span class="cat-icon">🔤</span>
           <span class="cat-info">
-            <strong>Latihan Menulis</strong>
-            <span>Tebalkan kata & huruf sesuai tema</span>
+            <strong>Menulis Huruf Bertingkat</strong>
+            <span>Mulai 1 huruf → suku kata → kata</span>
+          </span>
+        </button>
+
+        <button class="cat-card" data-mode="writing_numbers">
+          <span class="cat-icon">🔢</span>
+          <span class="cat-info">
+            <strong>Menulis Angka Bertingkat</strong>
+            <span>Mulai satuan 1-9 → belasan → puluhan</span>
           </span>
         </button>
 
@@ -606,7 +715,7 @@
         </button>
 
         <button class="cat-card" data-mode="counting">
-          <span class="cat-icon">🔢</span>
+          <span class="cat-icon">🧮</span>
           <span class="cat-info">
             <strong>Berhitung Benda</strong>
             <span>Hitung objek sesuai tema perintah</span>
@@ -632,47 +741,41 @@
         <button class="cat-card" data-mode="multiplication">
           <span class="cat-icon">✖️</span>
           <span class="cat-info">
-            <strong>Perkalian Visual</strong>
-            <span>Kelompok benda berulang sesuai tema</span>
-          </span>
-        </button>
-
-        <button class="cat-card" data-mode="division">
-          <span class="cat-icon">➗</span>
-          <span class="cat-info">
-            <strong>Pembagian Visual</strong>
-            <span>Bagi rata benda ke beberapa bagian</span>
+            <strong>Perkalian & Pembagian</strong>
+            <span>Kelompok benda & bagi rata</span>
           </span>
         </button>
       </div>
     </div>
 
-    <!-- LANGKAH 2: PERINTAH BEBAS -->
+    <!-- LANGKAH 2: PERINTAH & PENGATURAN TINGKAT -->
     <div class="panel hidden" id="step2Panel">
       <div class="panel-title">
         <span class="step-badge">Langkah 2</span>
-        <span id="selectedModeTitle">🤖 Tulis Perintah Gambar / Tugas</span>
+        <span id="selectedModeTitle">🤖 Tulis Perintah & Pilih Tingkat</span>
       </div>
 
-      <div class="ai-prompt-box">
-        <label for="aiPromptInput">Apa yang ingin digambar atau dibuatkan tugasnya?</label>
+      <div class="ai-prompt-box" id="promptBoxWrap">
+        <label for="aiPromptInput">Tulis perintah bebas sesuai keinginan Anda:</label>
         <div class="ai-prompt-row">
           <input
             type="text"
             id="aiPromptInput"
-            placeholder="Ketik bebas: gajah mandi di sungai, kucing main bola di taman, roket di bulan..."
+            placeholder="Contoh: gajah mandi di sungai, robot di luar angkasa, kapal di laut, kereta di gunung..."
           />
-          <button class="btn btn-ai" id="btnGenerate">✨ Buat Gambar & Lembar Sekarang</button>
+          <button class="btn btn-ai" id="btnGenerate">✨ Buat Lembar Sekarang</button>
         </div>
-        <div class="theme-chips">
-          <span class="chip-label">Klik ide cepat:</span>
+        <div class="theme-chips" id="promptChips">
+          <span class="chip-label">Contoh perintah (120+ kombinasi):</span>
           <button type="button" class="theme-chip" data-prompt="Gajah mandi di sungai">🐘 Gajah mandi di sungai</button>
-          <button type="button" class="theme-chip" data-prompt="Kucing bermain bola di taman bunga">🐱 Kucing di taman bunga</button>
-          <button type="button" class="theme-chip" data-prompt="Dinosaurus berjalan di gunung">🦕 Dinosaurus di gunung</button>
-          <button type="button" class="theme-chip" data-prompt="Roket terbang ke bulan dan bintang">🚀 Roket di luar angkasa</button>
-          <button type="button" class="theme-chip" data-prompt="Ikan dan kura-kura berenang di laut">🐠 Ikan & kura-kura di laut</button>
-          <button type="button" class="theme-chip" data-prompt="Mobil melaju dekat rumah dan pohon">🚗 Mobil & rumah ceria</button>
+          <button type="button" class="theme-chip" data-prompt="Kucing bermain bola di taman bunga">🐱 Kucing di taman</button>
+          <button type="button" class="theme-chip" data-prompt="Dinosaurus di gunung berapi">🦕 Dino di gunung</button>
+          <button type="button" class="theme-chip" data-prompt="Roket terbang ke bulan dan bintang">🚀 Roket di angkasa</button>
+          <button type="button" class="theme-chip" data-prompt="Kapal berlayar dan ikan di laut">⛵ Kapal & ikan di laut</button>
+          <button type="button" class="theme-chip" data-prompt="Kereta api melaju di pegunungan">🚂 Kereta di gunung</button>
+          <button type="button" class="theme-chip" data-prompt="Robot lucu di planet luar angkasa">🤖 Robot luar angkasa</button>
           <button type="button" class="theme-chip" data-prompt="Singa dan jerapah di padang rumput">🦁 Singa & jerapah</button>
+          <button type="button" class="theme-chip" data-prompt="Pesawat terbang di atas awan">✈️ Pesawat di awan</button>
           <button type="button" class="theme-chip" data-prompt="Kelinci dan kupu-kupu di kebun">🐰 Kelinci & kupu-kupu</button>
         </div>
       </div>
@@ -682,16 +785,40 @@
           <label for="studentName">Nama Anak / Siswa</label>
           <input type="text" id="studentName" placeholder="Contoh: Aisyah / Budi" />
         </div>
-        <div class="field" id="countFieldWrap">
-          <label for="itemCount">Jumlah Soal (Untuk Tugas)</label>
-          <select id="itemCount">
-            <option value="4" selected>4 Soal</option>
-            <option value="6">6 Soal</option>
-            <option value="8">8 Soal</option>
+
+        <!-- Tingkat Menulis Huruf -->
+        <div class="field hidden" id="letterLevelWrap">
+          <label for="letterLevel">Tingkat Menulis Huruf (Bertingkat)</label>
+          <select id="letterLevel">
+            <option value="1" selected>Tingkat 1: 1 Huruf Tunggal (A, B, C...)</option>
+            <option value="2">Tingkat 2: Suku Kata (GA, JAH, KU, CING...)</option>
+            <option value="3">Tingkat 3: Kata Pendek (GAJAH, BOLA, IKAN...)</option>
+            <option value="4">Tingkat 4: Kata Panjang (KUPU-KUPU, MATAHARI...)</option>
           </select>
         </div>
-        <div class="field" id="levelFieldWrap">
-          <label for="maxNumber">Rentang Angka (Untuk Hitungan)</label>
+
+        <!-- Tingkat Menulis Angka -->
+        <div class="field hidden" id="numberLevelWrap">
+          <label for="numberLevel">Tingkat Menulis Angka (Bertingkat)</label>
+          <select id="numberLevel">
+            <option value="1" selected>Tingkat 1: Angka Satuan (1 – 9)</option>
+            <option value="2">Tingkat 2: Angka Belasan (10 – 20)</option>
+            <option value="3">Tingkat 3: Angka Puluhan (21 – 50)</option>
+            <option value="4">Tingkat 4: Angka Besar (50 – 100)</option>
+          </select>
+        </div>
+
+        <div class="field" id="countFieldWrap">
+          <label for="itemCount">Jumlah Baris / Soal</label>
+          <select id="itemCount">
+            <option value="5" selected>5 Baris / Soal</option>
+            <option value="6">6 Baris / Soal</option>
+            <option value="8">8 Baris / Soal</option>
+          </select>
+        </div>
+
+        <div class="field" id="mathLevelWrap">
+          <label for="maxNumber">Rentang Angka Berhitung</label>
           <select id="maxNumber">
             <option value="5">Mudah — Angka 1–5 (PAUD / TK)</option>
             <option value="10" selected>Sedang — Angka 1–10 (TK / Kelas 1)</option>
@@ -701,17 +828,42 @@
       </div>
     </div>
 
-    <!-- LANGKAH 3: DOWNLOAD PDF & VARIASI BARU -->
+    <!-- LANGKAH 3: DOWNLOAD PDF & KONTROL UBAH POSISI GAMBAR -->
     <div class="panel hidden" id="step3Toolbar">
       <div class="panel-title">
         <span class="step-badge">Langkah 3</span>
-        <span>Lembar Kerja Siap (1 Lembar A4) — Download PDF atau Ubah Variasi</span>
+        <span>Lembar Kerja Siap — Atur Posisi Gambar & Download File PDF</span>
       </div>
       <div class="action-row">
         <button class="btn btn-pdf" id="btnDownloadPdf">📄 Download File PDF</button>
-        <button class="btn btn-ai" id="btnRegenerate">🔄 Buat Variasi Gambar Baru</button>
+        <button class="btn btn-ai" id="btnRegenerate">🔄 Acak Variasi / Soal Baru</button>
         <button class="btn btn-amber hidden" id="btnToggleKey">👁️ Tampilkan Kunci</button>
         <button class="btn btn-success" id="btnPrint">🖨️ Cetak Printer</button>
+      </div>
+
+      <!-- Kontrol Geser Posisi & Ukuran Gambar (Khusus Mode Mewarnai) -->
+      <div class="position-control-box hidden" id="positionControlBox">
+        <div class="position-control-title">
+          <span>🎛️ Atur Posisi, Ukuran & Arah Gambar di Lembar Cetak:</span>
+          <div class="mini-btn-group">
+            <button type="button" class="btn-mini" id="btnFlipImg">↔️ Balik Arah (Kiri/Kanan)</button>
+            <button type="button" class="btn-mini" id="btnResetPos">↺ Reset Posisi Tengah</button>
+          </div>
+        </div>
+        <div class="sliders-grid">
+          <div class="slider-item">
+            <label><span>Geser Kiri ↔ Kanan</span><span id="valPosX">0</span></label>
+            <input type="range" id="rangePosX" min="-180" max="180" value="0" />
+          </div>
+          <div class="slider-item">
+            <label><span>Geser Atas ↕ Bawah</span><span id="valPosY">0</span></label>
+            <input type="range" id="rangePosY" min="-130" max="130" value="0" />
+          </div>
+          <div class="slider-item">
+            <label><span>Ukuran Gambar (Zoom)</span><span id="valScale">100%</span></label>
+            <input type="range" id="rangeScale" min="60" max="135" value="100" />
+          </div>
+        </div>
       </div>
     </div>
 
@@ -732,21 +884,21 @@
 
       <div class="ws-footer">
         <span>Studio Belajar Bergambar Anak — Siap Cetak A4</span>
-        <span id="footerRightText">Selamat Mewarnai & Berkarya!</span>
+        <span id="footerRightText">Selamat Belajar & Berkarya!</span>
       </div>
     </div>
   </div>
 
   <script>
     const MODE_LABELS = {
-      coloring: "🎨 Gambar Mewarnai (1 Lembar 1 Gambar)",
-      writing: "✍️ Latihan Menulis",
-      reading: "📖 Latihan Membaca",
-      counting: "🔢 Berhitung Benda",
+      coloring: "🎨 Gambar Mewarnai (120+ Adegan)",
+      writing_letters: "🔤 Latihan Menulis Huruf Bertingkat",
+      writing_numbers: "🔢 Latihan Menulis Angka Bertingkat",
+      reading: "📖 Latihan Membaca Suku Kata",
+      counting: "🧮 Berhitung Benda",
       addition: "➕ Penjumlahan Bergambar",
       subtraction: "➖ Pengurangan Bergambar",
-      multiplication: "✖️ Perkalian Bergambar",
-      division: "➗ Pembagian Bergambar"
+      multiplication: "✖️ Perkalian & Pembagian"
     };
 
     const KEYWORD_ITEMS = [
@@ -767,12 +919,22 @@
       { keys: ["kelinci"], emoji: "🐰", name: "Kelinci", syllables: ["KE", "LIN", "CI"], word: "KELINCI" },
       { keys: ["kura"], emoji: "🐢", name: "Kura-kura", syllables: ["KU", "RA"], word: "KURA-KURA" },
       { keys: ["singa"], emoji: "🦁", name: "Singa", syllables: ["SI", "NGA"], word: "SINGA" },
-      { keys: ["jerapah"], emoji: "🦒", name: "Jerapah", syllables: ["JE", "RA", "PAH"], word: "JERAPAH" }
+      { keys: ["jerapah"], emoji: "🦒", name: "Jerapah", syllables: ["JE", "RA", "PAH"], word: "JERAPAH" },
+      { keys: ["kereta"], emoji: "🚂", name: "Kereta", syllables: ["KE", "RE", "TA"], word: "KERETA" },
+      { keys: ["pesawat"], emoji: "✈️", name: "Pesawat", syllables: ["PE", "SA", "WAT"], word: "PESAWAT" },
+      { keys: ["kapal", "perahu"], emoji: "⛵", name: "Kapal", syllables: ["KA", "PAL"], word: "KAPAL" },
+      { keys: ["robot"], emoji: "🤖", name: "Robot", syllables: ["RO", "BOT"], word: "ROBOT" }
     ];
 
     let currentMode = null;
     let showKey = false;
     let currentGeneratedData = null;
+
+    // State Posisi Gambar Mewarnai (bisa diubah-ubah pengguna)
+    let imgPosX = 0;
+    let imgPosY = 0;
+    let imgScale = 100;
+    let imgFlipX = 1;
 
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
@@ -786,366 +948,340 @@
     }
 
     // =========================================================================
-    // MESIN COMPOSER GAMBAR MEWARNAI HITAM-PUTIH (100% GRATIS, INSTAN, ANTI-GAGAL)
-    // Merakit Subjek Utama + Aksi + Latar + Dekorasi Acak sesuai Perintah Pengguna
+    // KOLEKSI 120+ KOMBINASI GAMBAR MEWARNAI HITAM-PUTIH (16 SUBJEK × 8 LATAR)
     // =========================================================================
 
     const SVG_BACKGROUNDS = {
       sungai: (v) => `
-        <!-- Langit & Awan -->
-        <circle cx="${90 + (v % 3) * 45}" cy="75" r="34" fill="#ffffff"/>
-        <line x1="${90 + (v % 3) * 45}" y1="26" x2="${90 + (v % 3) * 45}" y2="35"/>
-        <line x1="${90 + (v % 3) * 45}" y1="115" x2="${90 + (v % 3) * 45}" y2="124"/>
-        <line x1="${42 + (v % 3) * 45}" y1="75" x2="${50 + (v % 3) * 45}" y2="75"/>
-        <line x1="${130 + (v % 3) * 45}" y1="75" x2="${138 + (v % 3) * 45}" y2="75"/>
+        <circle cx="${95 + (v % 3) * 40}" cy="75" r="34" fill="#ffffff"/>
+        <line x1="${95 + (v % 3) * 40}" y1="26" x2="${95 + (v % 3) * 40}" y2="35"/>
+        <line x1="${95 + (v % 3) * 40}" y1="115" x2="${95 + (v % 3) * 40}" y2="124"/>
         <path d="M510 75 a24 24 0 0 1 46 -7 a26 26 0 0 1 36 24 a20 20 0 0 1 -6 34 h-72 a21 21 0 0 1 -4 -51z" fill="#ffffff"/>
-        <!-- Bukit & Semak Tepi Sungai -->
         <path d="M10 340 Q140 270 280 340 T560 335 T750 345" fill="none"/>
-        <!-- Batu Sungai -->
         <ellipse cx="115" cy="395" rx="42" ry="22" fill="#ffffff"/>
         <ellipse cx="155" cy="405" rx="28" ry="15" fill="#ffffff"/>
         <ellipse cx="645" cy="400" rx="46" ry="24" fill="#ffffff"/>
-        <!-- Rumput Tepi -->
         <path d="M55 395 L48 365 M65 395 L65 360 M75 395 L82 368"/>
-        <path d="M685 400 L678 368 M695 400 L696 362 M705 400 L714 370"/>
-        <!-- Gelombang Air Sungai -->
         <path d="M10 430 Q95 412 180 430 T350 430 T520 430 T750 430" fill="none"/>
         <path d="M25 468 Q115 450 205 468 T385 468 T565 468 T735 468" fill="none"/>
         <path d="M15 505 Q110 488 205 505 T395 505 T585 505 T745 505" fill="none"/>
       `,
       laut: (v) => `
-        <!-- Ombak Permukaan Laut -->
         <path d="M10 65 Q70 45 130 65 T250 65 T370 65 T490 65 T610 65 T750 65" fill="none"/>
-        <!-- Gelembung Udara -->
-        <circle cx="${140 + (v % 4) * 30}" cy="150" r="14" fill="#ffffff"/>
-        <circle cx="${165 + (v % 4) * 30}" cy="115" r="9" fill="#ffffff"/>
-        <circle cx="${590 - (v % 3) * 25}" cy="170" r="16" fill="#ffffff"/>
-        <circle cx="${615 - (v % 3) * 25}" cy="130" r="10" fill="#ffffff"/>
-        <!-- Rumput Laut & Karang -->
+        <circle cx="${140 + (v % 4) * 25}" cy="150" r="14" fill="#ffffff"/>
+        <circle cx="${165 + (v % 4) * 25}" cy="115" r="9" fill="#ffffff"/>
+        <circle cx="590" cy="170" r="16" fill="#ffffff"/>
         <path d="M75 520 Q55 460 80 410 Q100 360 75 310" fill="none"/>
         <path d="M105 520 Q125 470 100 420 Q80 375 105 330" fill="none"/>
         <path d="M655 520 Q635 465 660 415 Q680 365 655 315" fill="none"/>
-        <path d="M685 520 Q705 475 680 430" fill="none"/>
-        <!-- Dasar Pasir & Kerang -->
         <path d="M10 495 Q190 475 380 495 T750 495" fill="none"/>
-        <path d="M210 510 L195 485 Q215 472 235 485 Z" fill="#ffffff"/>
         <polygon points="530,482 537,496 552,498 541,508 544,522 530,515 516,522 519,508 508,498 523,496" fill="#ffffff"/>
       `,
       angkasa: (v) => `
-        <!-- Bulan Sabit & Planet -->
         <path d="M115 65 A45 45 0 1 0 145 145 A36 36 0 1 1 115 65 Z" fill="#ffffff"/>
         <circle cx="625" cy="115" r="36" fill="#ffffff"/>
         <ellipse cx="625" cy="115" rx="64" ry="14" transform="rotate(-18 625 115)" fill="none"/>
-        <!-- Bintang-Bintang -->
         <polygon points="240,65 246,80 262,82 250,92 253,108 240,100 227,108 230,92 218,82 234,80" fill="#ffffff"/>
         <polygon points="480,55 485,68 499,70 488,79 491,92 480,85 469,92 472,79 461,70 475,68" fill="#ffffff"/>
         <polygon points="120,340 126,355 142,357 130,367 133,383 120,375 107,383 110,367 98,357 114,355" fill="#ffffff"/>
         <polygon points="640,360 646,375 662,377 650,387 653,403 640,395 627,403 630,387 618,377 634,375" fill="#ffffff"/>
-        <!-- Permukaan Bulan / Kawah -->
         <path d="M10 475 Q200 440 380 475 T750 475" fill="none"/>
         <ellipse cx="190" cy="495" rx="34" ry="11" fill="#ffffff"/>
         <ellipse cx="560" cy="500" rx="40" ry="12" fill="#ffffff"/>
       `,
       taman: (v) => `
-        <!-- Matahari & Awan -->
         <circle cx="95" cy="75" r="32" fill="#ffffff"/>
-        <line x1="95" y1="28" x2="95" y2="38"/><line x1="95" y1="112" x2="95" y2="122"/>
-        <line x1="48" y1="75" x2="58" y2="75"/><line x1="132" y1="75" x2="142" y2="75"/>
         <path d="M520 70 a22 22 0 0 1 42 -6 a24 24 0 0 1 34 22 a18 18 0 0 1 -6 32 h-68 a20 20 0 0 1 -2 -48z" fill="#ffffff"/>
-        <!-- Bukit & Tanah Taman -->
         <path d="M10 435 Q190 405 380 435 T750 435" fill="none"/>
-        <!-- Bunga Kiri -->
         <line x1="105" y1="425" x2="105" y2="495"/>
         <circle cx="105" cy="405" r="12" fill="#ffffff"/>
         <circle cx="88" cy="395" r="11" fill="#ffffff"/><circle cx="122" cy="395" r="11" fill="#ffffff"/>
         <circle cx="88" cy="415" r="11" fill="#ffffff"/><circle cx="122" cy="415" r="11" fill="#ffffff"/>
-        <!-- Bunga Kanan -->
         <line x1="655" y1="425" x2="655" y2="495"/>
         <circle cx="655" cy="405" r="12" fill="#ffffff"/>
         <circle cx="638" cy="395" r="11" fill="#ffffff"/><circle cx="672" cy="395" r="11" fill="#ffffff"/>
         <circle cx="638" cy="415" r="11" fill="#ffffff"/><circle cx="672" cy="415" r="11" fill="#ffffff"/>
-        <!-- Pagar Kayu Kecil -->
-        <rect x="25" y="455" width="16" height="55" fill="#ffffff"/>
-        <rect x="52" y="455" width="16" height="55" fill="#ffffff"/>
-        <rect x="690" y="455" width="16" height="55" fill="#ffffff"/>
-        <rect x="717" y="455" width="16" height="55" fill="#ffffff"/>
       `,
       gunung: (v) => `
-        <!-- Dua Gunung Besar -->
         <polygon points="40,420 210,130 380,420" fill="#ffffff"/>
         <polyline points="168,200 192,218 210,198 228,218 252,200" fill="none"/>
         <polygon points="350,420 540,110 730,420" fill="#ffffff"/>
         <polyline points="495,185 520,205 540,182 560,205 585,185" fill="none"/>
-        <!-- Matahari di Tengah -->
         <circle cx="375" cy="85" r="30" fill="#ffffff"/>
-        <!-- Tanah & Batu -->
         <path d="M10 420 L750 420" fill="none"/>
         <path d="M60 475 L52 445 M72 475 L72 440 M84 475 L92 448"/>
-        <path d="M660 480 L652 450 M672 480 L672 445 M684 480 L692 452"/>
+      `,
+      kota: (v) => `
+        <rect x="45" y="190" width="95" height="230" fill="#ffffff"/>
+        <rect x="65" y="215" width="22" height="26" fill="#ffffff"/><rect x="102" y="215" width="22" height="26" fill="#ffffff"/>
+        <rect x="65" y="260" width="22" height="26" fill="#ffffff"/><rect x="102" y="260" width="22" height="26" fill="#ffffff"/>
+        <polygon points="585,250 650,185 715,250" fill="#ffffff"/>
+        <rect x="600" y="250" width="100" height="170" fill="#ffffff"/>
+        <rect x="636" y="345" width="28" height="75" fill="#ffffff"/>
+        <path d="M10 420 L750 420" fill="none"/>
+        <line x1="40" y1="465" x2="120" y2="465" stroke-dasharray="28 24"/>
+        <line x1="340" y1="465" x2="450" y2="465" stroke-dasharray="28 24"/>
+        <line x1="620" y1="465" x2="720" y2="465" stroke-dasharray="28 24"/>
+      `,
+      awan: (v) => `
+        <circle cx="110" cy="85" r="36" fill="#ffffff"/>
+        <path d="M75 210 a28 28 0 0 1 54 -8 a30 30 0 0 1 42 28 a22 22 0 0 1 -8 38 h-84 a24 24 0 0 1 -4 -58z" fill="#ffffff"/>
+        <path d="M510 155 a30 30 0 0 1 58 -8 a32 32 0 0 1 44 28 a24 24 0 0 1 -8 40 h-90 a26 26 0 0 1 -4 -60z" fill="#ffffff"/>
+        <path d="M120 435 a32 32 0 0 1 62 -10 a34 34 0 0 1 48 30 a24 24 0 0 1 -8 42 h-98 a26 26 0 0 1 -4 -62z" fill="#ffffff"/>
+        <path d="M470 430 a30 30 0 0 1 58 -8 a32 32 0 0 1 44 28 a24 24 0 0 1 -8 40 h-90 a26 26 0 0 1 -4 -60z" fill="#ffffff"/>
+      `,
+      padang: (v) => `
+        <path d="M570 395 L570 220" stroke-width="14"/>
+        <circle cx="570" cy="185" r="68" fill="#ffffff"/>
+        <circle cx="520" cy="205" r="45" fill="#ffffff"/>
+        <circle cx="620" cy="205" r="45" fill="#ffffff"/>
+        <circle cx="110" cy="80" r="32" fill="#ffffff"/>
+        <path d="M10 415 Q200 390 390 415 T750 415" fill="none"/>
+        <path d="M90 465 L82 435 M102 465 L102 430 M114 465 L122 438"/>
+        <path d="M270 485 L262 455 M282 485 L282 450 M294 485 L302 458"/>
       `
     };
 
     const SVG_SUBJECTS = {
-      gajah: (isBathing, v) => `
-        <g transform="translate(${v % 2 === 0 ? 0 : 12}, 0)">
-          <!-- Kaki Gajah -->
-          <rect x="295" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
-          <rect x="435" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
-          <!-- Badan Gajah Besar -->
-          <ellipse cx="395" cy="295" rx="115" ry="82" fill="#ffffff"/>
-          <!-- Ekor -->
-          <path d="M508 285 Q540 295 535 325" fill="none"/>
-          <!-- Kepala Gajah -->
-          <circle cx="285" cy="245" r="68" fill="#ffffff"/>
-          <!-- Telinga Besar -->
-          <ellipse cx="338" cy="245" rx="36" ry="52" fill="#ffffff"/>
-          <!-- Belalai Mengangkat Menyemprot Air -->
-          <path d="M225 255 Q175 265 170 215 Q168 175 202 175 Q220 175 218 198 Q216 222 242 225" fill="#ffffff"/>
-          <!-- Mata & Senyum Ceria -->
-          <circle cx="262" cy="228" r="7" fill="#111827"/>
-          <circle cx="264" cy="226" r="2.5" fill="#ffffff" stroke="none"/>
-          <path d="M250 268 Q268 282 286 268" fill="none"/>
-          ${isBathing ? `
-            <!-- Semprotan Air Mancur dari Belalai -->
-            <path d="M192 170 Q175 120 140 135" fill="none" stroke-dasharray="8 6"/>
-            <path d="M200 168 Q200 110 225 115" fill="none" stroke-dasharray="8 6"/>
-            <path d="M208 172 Q235 125 265 145" fill="none" stroke-dasharray="8 6"/>
-            <circle cx="132" cy="145" r="7" fill="#ffffff"/>
-            <circle cx="232" cy="108" r="8" fill="#ffffff"/>
-            <circle cx="274" cy="154" r="7" fill="#ffffff"/>
-            <!-- Cipratan Air di Sekitar Badan -->
-            <circle cx="255" cy="405" r="8" fill="#ffffff"/>
-            <circle cx="515" cy="405" r="9" fill="#ffffff"/>
-          ` : ""}
-        </g>
+      gajah: (isBathing) => `
+        <rect x="295" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
+        <rect x="435" y="345" width="38" height="75" rx="14" fill="#ffffff"/>
+        <ellipse cx="395" cy="295" rx="115" ry="82" fill="#ffffff"/>
+        <path d="M508 285 Q540 295 535 325" fill="none"/>
+        <circle cx="285" cy="245" r="68" fill="#ffffff"/>
+        <ellipse cx="338" cy="245" rx="36" ry="52" fill="#ffffff"/>
+        <path d="M225 255 Q175 265 170 215 Q168 175 202 175 Q220 175 218 198 Q216 222 242 225" fill="#ffffff"/>
+        <circle cx="262" cy="228" r="7" fill="#111827"/>
+        <path d="M250 268 Q268 282 286 268" fill="none"/>
+        ${isBathing ? `
+          <path d="M192 170 Q175 120 140 135" fill="none" stroke-dasharray="8 6"/>
+          <path d="M200 168 Q200 110 225 115" fill="none" stroke-dasharray="8 6"/>
+          <path d="M208 172 Q235 125 265 145" fill="none" stroke-dasharray="8 6"/>
+          <circle cx="132" cy="145" r="7" fill="#ffffff"/><circle cx="232" cy="108" r="8" fill="#ffffff"/><circle cx="274" cy="154" r="7" fill="#ffffff"/>
+        ` : ""}
       `,
-      kucing: (hasBall, v) => `
-        <g transform="translate(${v % 2 === 0 ? -15 : 15}, 0)">
-          <!-- Ekor Melengkung -->
-          <path d="M455 340 Q525 310 510 250 Q502 225 485 240" fill="none"/>
-          <!-- Badan Kucing -->
-          <ellipse cx="380" cy="335" rx="78" ry="68" fill="#ffffff"/>
-          <!-- Kaki Depan & Belakang -->
-          <ellipse cx="335" cy="395" rx="22" ry="16" fill="#ffffff"/>
-          <ellipse cx="425" cy="395" rx="22" ry="16" fill="#ffffff"/>
-          <!-- Kepala Kucing -->
-          <circle cx="380" cy="225" r="66" fill="#ffffff"/>
-          <!-- Telinga Segitiga -->
-          <polygon points="325,180 315,120 362,162" fill="#ffffff"/>
-          <polygon points="435,180 445,120 398,162" fill="#ffffff"/>
-          <!-- Mata, Hidung, Kumis -->
-          <circle cx="356" cy="215" r="8" fill="#111827"/>
-          <circle cx="404" cy="215" r="8" fill="#111827"/>
-          <polygon points="373,234 387,234 380,244" fill="#111827"/>
-          <path d="M362 252 Q380 266 398 252" fill="none"/>
-          <line x1="295" y1="226" x2="338" y2="232"/><line x1="295" y1="244" x2="338" y2="242"/>
-          <line x1="465" y1="226" x2="422" y2="232"/><line x1="465" y1="244" x2="422" y2="242"/>
-          ${hasBall ? `
-            <!-- Bola Mainan di Samping Kucing -->
-            <circle cx="245" cy="380" r="36" fill="#ffffff"/>
-            <path d="M220 355 Q245 380 220 405" fill="none"/>
-            <path d="M270 355 Q245 380 270 405" fill="none"/>
-          ` : ""}
-        </g>
+      kucing: (hasBall) => `
+        <path d="M455 340 Q525 310 510 250 Q502 225 485 240" fill="none"/>
+        <ellipse cx="380" cy="335" rx="78" ry="68" fill="#ffffff"/>
+        <ellipse cx="335" cy="395" rx="22" ry="16" fill="#ffffff"/>
+        <ellipse cx="425" cy="395" rx="22" ry="16" fill="#ffffff"/>
+        <circle cx="380" cy="225" r="66" fill="#ffffff"/>
+        <polygon points="325,180 315,120 362,162" fill="#ffffff"/>
+        <polygon points="435,180 445,120 398,162" fill="#ffffff"/>
+        <circle cx="356" cy="215" r="8" fill="#111827"/>
+        <circle cx="404" cy="215" r="8" fill="#111827"/>
+        <polygon points="373,234 387,234 380,244" fill="#111827"/>
+        <path d="M362 252 Q380 266 398 252" fill="none"/>
+        <line x1="295" y1="226" x2="338" y2="232"/><line x1="295" y1="244" x2="338" y2="242"/>
+        <line x1="465" y1="226" x2="422" y2="232"/><line x1="465" y1="244" x2="422" y2="242"/>
+        ${hasBall ? `<circle cx="245" cy="380" r="36" fill="#ffffff"/><path d="M220 355 Q245 380 220 405" fill="none"/><path d="M270 355 Q245 380 270 405" fill="none"/>` : ""}
       `,
-      dinosaurus: (v) => `
-        <g>
-          <!-- Ekor Panjang -->
-          <path d="M445 335 Q555 345 585 290 Q545 305 455 290" fill="#ffffff"/>
-          <!-- Duri Punggung -->
-          <polygon points="355,220 375,195 392,222" fill="#ffffff"/>
-          <polygon points="395,225 418,202 432,232" fill="#ffffff"/>
-          <polygon points="435,238 458,218 468,248" fill="#ffffff"/>
-          <!-- Badan Dino -->
-          <ellipse cx="380" cy="315" rx="92" ry="75" fill="#ffffff"/>
-          <!-- Leher & Kepala -->
-          <path d="M295 300 Q260 220 270 155 Q275 115 325 115 Q365 115 365 155 Q365 185 335 190 Q335 245 355 270" fill="#ffffff"/>
-          <!-- Mata & Senyum -->
-          <circle cx="305" cy="145" r="7" fill="#111827"/>
-          <path d="M275 168 Q298 182 322 168" fill="none"/>
-          <!-- Kaki -->
-          <rect x="315" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
-          <rect x="405" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
-          <!-- Bintik Badan -->
-          <circle cx="385" cy="300" r="14" fill="#ffffff"/>
-          <circle cx="425" cy="325" r="11" fill="#ffffff"/>
-        </g>
+      dinosaurus: () => `
+        <path d="M445 335 Q555 345 585 290 Q545 305 455 290" fill="#ffffff"/>
+        <polygon points="355,220 375,195 392,222" fill="#ffffff"/>
+        <polygon points="395,225 418,202 432,232" fill="#ffffff"/>
+        <polygon points="435,238 458,218 468,248" fill="#ffffff"/>
+        <ellipse cx="380" cy="315" rx="92" ry="75" fill="#ffffff"/>
+        <path d="M295 300 Q260 220 270 155 Q275 115 325 115 Q365 115 365 155 Q365 185 335 190 Q335 245 355 270" fill="#ffffff"/>
+        <circle cx="305" cy="145" r="7" fill="#111827"/>
+        <path d="M275 168 Q298 182 322 168" fill="none"/>
+        <rect x="315" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
+        <rect x="405" y="370" width="34" height="55" rx="12" fill="#ffffff"/>
+        <circle cx="385" cy="300" r="14" fill="#ffffff"/><circle cx="425" cy="325" r="11" fill="#ffffff"/>
       `,
-      roket: (v) => `
-        <g transform="rotate(${v % 2 === 0 ? -12 : 12} 380 270)">
-          <!-- Sayap Kiri & Kanan -->
-          <polygon points="315,310 255,385 322,365" fill="#ffffff"/>
-          <polygon points="445,310 505,385 438,365" fill="#ffffff"/>
-          <!-- Badan Roket -->
-          <path d="M380 95 C445 165, 455 275, 435 365 L325 365 C305 275, 315 165, 380 95 Z" fill="#ffffff"/>
-          <!-- Garis Moncong -->
-          <path d="M342 165 Q380 180 418 165" fill="none"/>
-          <!-- Jendela Bundar -->
-          <circle cx="380" cy="245" r="34" fill="#ffffff"/>
-          <circle cx="380" cy="245" r="24" fill="#ffffff"/>
-          <!-- Api Pendorong -->
-          <path d="M345 368 Q365 445 380 415 Q395 445 415 368" fill="#ffffff"/>
-        </g>
+      roket: () => `
+        <polygon points="315,310 255,385 322,365" fill="#ffffff"/>
+        <polygon points="445,310 505,385 438,365" fill="#ffffff"/>
+        <path d="M380 95 C445 165, 455 275, 435 365 L325 365 C305 275, 315 165, 380 95 Z" fill="#ffffff"/>
+        <path d="M342 165 Q380 180 418 165" fill="none"/>
+        <circle cx="380" cy="245" r="34" fill="#ffffff"/><circle cx="380" cy="245" r="24" fill="#ffffff"/>
+        <path d="M345 368 Q365 445 380 415 Q395 445 415 368" fill="#ffffff"/>
       `,
-      ikan: (hasTurtle, v) => `
-        <g>
-          <!-- Badan Ikan Utama -->
-          <ellipse cx="340" cy="255" rx="115" ry="68" fill="#ffffff"/>
-          <!-- Ekor Ikan -->
-          <polygon points="452,255 535,195 535,315" fill="#ffffff"/>
-          <!-- Sirip Atas & Bawah -->
-          <path d="M310 188 Q345 140 385 188" fill="#ffffff"/>
-          <path d="M320 322 Q345 360 375 322" fill="#ffffff"/>
-          <!-- Insang, Mata, Mulut -->
-          <path d="M285 210 Q312 255 285 300" fill="none"/>
-          <circle cx="262" cy="240" r="9" fill="#111827"/>
-          <path d="M228 268 Q248 280 264 268" fill="none"/>
-          <!-- Sisik Hias -->
-          <path d="M340 230 Q358 245 340 260" fill="none"/>
-          <path d="M375 245 Q393 260 375 275" fill="none"/>
-          ${hasTurtle ? `
-            <!-- Kura-kura Kecil Teman Berenang -->
-            <g transform="translate(150, 120) scale(0.55)">
-              <path d="M460 340 A85 75 0 0 1 630 340 Z" fill="#ffffff"/>
-              <circle cx="430" cy="325" r="28" fill="#ffffff"/>
-              <circle cx="422" cy="320" r="5" fill="#111827"/>
-              <ellipse cx="485" cy="352" rx="22" ry="12" fill="#ffffff"/>
-              <ellipse cx="605" cy="352" rx="22" ry="12" fill="#ffffff"/>
-            </g>
-          ` : ""}
-        </g>
+      ikan: () => `
+        <ellipse cx="340" cy="255" rx="115" ry="68" fill="#ffffff"/>
+        <polygon points="452,255 535,195 535,315" fill="#ffffff"/>
+        <path d="M310 188 Q345 140 385 188" fill="#ffffff"/>
+        <path d="M320 322 Q345 360 375 322" fill="#ffffff"/>
+        <path d="M285 210 Q312 255 285 300" fill="none"/>
+        <circle cx="262" cy="240" r="9" fill="#111827"/>
+        <path d="M228 268 Q248 280 264 268" fill="none"/>
+        <path d="M340 230 Q358 245 340 260" fill="none"/><path d="M375 245 Q393 260 375 275" fill="none"/>
       `,
-      mobil: (v) => `
-        <g>
-          <!-- Badan Mobil -->
-          <path d="M175 355 L215 245 L445 245 L515 300 L585 315 L585 375 L175 375 Z" fill="#ffffff"/>
-          <!-- Jendela -->
-          <rect x="240" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
-          <rect x="345" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
-          <!-- Lampu Depan -->
-          <ellipse cx="575" cy="335" rx="10" ry="14" fill="#ffffff"/>
-          <!-- Roda Kiri & Kanan -->
-          <circle cx="265" cy="380" r="42" fill="#ffffff"/>
-          <circle cx="265" cy="380" r="18" fill="#ffffff"/>
-          <circle cx="495" cy="380" r="42" fill="#ffffff"/>
-          <circle cx="495" cy="380" r="18" fill="#ffffff"/>
-        </g>
+      kura: () => `
+        <path d="M250 325 A135 115 0 0 1 520 325 Z" fill="#ffffff"/>
+        <circle cx="215" cy="300" r="42" fill="#ffffff"/>
+        <circle cx="202" cy="292" r="7" fill="#111827"/>
+        <path d="M185 314 Q205 326 222 314" fill="none"/>
+        <ellipse cx="290" cy="348" rx="34" ry="22" fill="#ffffff"/>
+        <ellipse cx="475" cy="348" rx="34" ry="22" fill="#ffffff"/>
+        <polygon points="340,255 385,235 430,255 415,295 355,295" fill="none"/>
       `,
-      singa: (hasGiraffe, v) => `
-        <g>
-          <!-- Surai Singa -->
-          <circle cx="310" cy="245" r="88" fill="#ffffff" stroke-dasharray="14 6"/>
-          <!-- Badan Singa -->
-          <ellipse cx="420" cy="315" rx="95" ry="65" fill="#ffffff"/>
-          <!-- Ekor -->
-          <path d="M512 300 Q565 265 555 225" fill="none"/>
-          <ellipse cx="555" cy="218" rx="14" ry="18" fill="#ffffff"/>
-          <!-- Kaki -->
-          <rect x="345" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
-          <rect x="445" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
-          <!-- Wajah Singa -->
-          <circle cx="310" cy="245" r="58" fill="#ffffff"/>
-          <circle cx="290" cy="234" r="7" fill="#111827"/>
-          <circle cx="330" cy="234" r="7" fill="#111827"/>
-          <polygon points="302,252 318,252 310,262" fill="#111827"/>
-          <path d="M294 272 Q310 284 326 272" fill="none"/>
-        </g>
+      mobil: () => `
+        <path d="M175 355 L215 245 L445 245 L515 300 L585 315 L585 375 L175 375 Z" fill="#ffffff"/>
+        <rect x="240" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
+        <rect x="345" y="262" width="85" height="48" rx="8" fill="#ffffff"/>
+        <circle cx="265" cy="380" r="42" fill="#ffffff"/><circle cx="265" cy="380" r="18" fill="#ffffff"/>
+        <circle cx="495" cy="380" r="42" fill="#ffffff"/><circle cx="495" cy="380" r="18" fill="#ffffff"/>
       `,
-      kelinci: (v) => `
-        <g>
-          <!-- Telinga Panjang -->
-          <ellipse cx="348" cy="135" rx="18" ry="58" transform="rotate(-10 348 135)" fill="#ffffff"/>
-          <ellipse cx="412" cy="135" rx="18" ry="58" transform="rotate(10 412 135)" fill="#ffffff"/>
-          <!-- Badan Kelinci -->
-          <ellipse cx="380" cy="335" rx="74" ry="72" fill="#ffffff"/>
-          <!-- Ekor Bulat -->
-          <circle cx="458" cy="365" r="22" fill="#ffffff"/>
-          <!-- Kaki -->
-          <ellipse cx="345" cy="402" rx="28" ry="15" fill="#ffffff"/>
-          <ellipse cx="415" cy="402" rx="28" ry="15" fill="#ffffff"/>
-          <!-- Kepala Kelinci -->
-          <circle cx="380" cy="230" r="62" fill="#ffffff"/>
-          <circle cx="358" cy="220" r="7" fill="#111827"/>
-          <circle cx="402" cy="220" r="7" fill="#111827"/>
-          <circle cx="380" cy="238" r="6" fill="#111827"/>
-          <path d="M364 252 Q380 264 396 252" fill="none"/>
-          <!-- Kupu-kupu Kecil di Samping -->
-          <g transform="translate(530, 195)">
-            <line x1="0" y1="-25" x2="0" y2="25"/>
-            <ellipse cx="-18" cy="-6" rx="18" ry="14" fill="#ffffff"/>
-            <ellipse cx="18" cy="-6" rx="18" ry="14" fill="#ffffff"/>
-            <ellipse cx="-14" cy="14" rx="13" ry="10" fill="#ffffff"/>
-            <ellipse cx="14" cy="14" rx="13" ry="10" fill="#ffffff"/>
-          </g>
-        </g>
+      kereta: () => `
+        <rect x="200" y="220" width="230" height="130" rx="14" fill="#ffffff"/>
+        <rect x="430" y="165" width="125" height="185" rx="10" fill="#ffffff"/>
+        <rect x="455" y="190" width="75" height="55" rx="6" fill="#ffffff"/>
+        <rect x="245" y="160" width="38" height="60" fill="#ffffff"/>
+        <circle cx="255" cy="125" r="22" fill="#ffffff"/><circle cx="295" cy="105" r="28" fill="#ffffff"/>
+        <circle cx="255" cy="365" r="36" fill="#ffffff"/><circle cx="365" cy="365" r="36" fill="#ffffff"/><circle cx="495" cy="365" r="44" fill="#ffffff"/>
+      `,
+      pesawat: () => `
+        <ellipse cx="385" cy="255" rx="185" ry="48" fill="#ffffff"/>
+        <polygon points="525,245 595,180 575,260" fill="#ffffff"/>
+        <polygon points="345,245 280,145 385,235" fill="#ffffff"/>
+        <polygon points="345,275 285,365 395,280" fill="#ffffff"/>
+        <circle cx="275" cy="248" r="14" fill="#ffffff"/><circle cx="320" cy="248" r="14" fill="#ffffff"/>
+        <circle cx="365" cy="248" r="14" fill="#ffffff"/><circle cx="410" cy="248" r="14" fill="#ffffff"/>
+      `,
+      kapal: () => `
+        <polygon points="180,315 580,315 520,405 240,405" fill="#ffffff"/>
+        <line x1="380" y1="125" x2="380" y2="315" stroke-width="6"/>
+        <polygon points="380,135 235,295 380,295" fill="#ffffff"/>
+        <polygon points="392,155 515,295 392,295" fill="#ffffff"/>
+        <circle cx="310" cy="355" r="14" fill="#ffffff"/><circle cx="380" cy="355" r="14" fill="#ffffff"/><circle cx="450" cy="355" r="14" fill="#ffffff"/>
+      `,
+      robot: () => `
+        <line x1="380" y1="95" x2="380" y2="135"/><circle cx="380" cy="85" r="12" fill="#ffffff"/>
+        <rect x="315" y="135" width="130" height="95" rx="18" fill="#ffffff"/>
+        <circle cx="352" cy="175" r="14" fill="#ffffff"/><circle cx="408" cy="175" r="14" fill="#ffffff"/>
+        <rect x="348" y="202" width="64" height="14" rx="6" fill="#ffffff"/>
+        <rect x="295" y="242" width="170" height="125" rx="16" fill="#ffffff"/>
+        <rect x="335" y="270" width="90" height="55" rx="8" fill="#ffffff"/>
+        <rect x="240" y="255" width="45" height="95" rx="14" fill="#ffffff"/>
+        <rect x="475" y="255" width="45" height="95" rx="14" fill="#ffffff"/>
+        <rect x="325" y="367" width="38" height="65" rx="10" fill="#ffffff"/>
+        <rect x="397" y="367" width="38" height="65" rx="10" fill="#ffffff"/>
+      `,
+      singa: () => `
+        <circle cx="310" cy="245" r="88" fill="#ffffff" stroke-dasharray="14 6"/>
+        <ellipse cx="420" cy="315" rx="95" ry="65" fill="#ffffff"/>
+        <path d="M512 300 Q565 265 555 225" fill="none"/><ellipse cx="555" cy="218" rx="14" ry="18" fill="#ffffff"/>
+        <rect x="345" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
+        <rect x="445" y="360" width="30" height="62" rx="12" fill="#ffffff"/>
+        <circle cx="310" cy="245" r="58" fill="#ffffff"/>
+        <circle cx="290" cy="234" r="7" fill="#111827"/><circle cx="330" cy="234" r="7" fill="#111827"/>
+        <polygon points="302,252 318,252 310,262" fill="#111827"/>
+        <path d="M294 272 Q310 284 326 272" fill="none"/>
+      `,
+      jerapah: () => `
+        <ellipse cx="425" cy="320" rx="82" ry="56" fill="#ffffff"/>
+        <rect x="360" y="360" width="24" height="75" rx="10" fill="#ffffff"/>
+        <rect x="460" y="360" width="24" height="75" rx="10" fill="#ffffff"/>
+        <polygon points="355,295 315,145 355,145 395,285" fill="#ffffff"/>
+        <ellipse cx="325" cy="135" rx="42" ry="32" fill="#ffffff"/>
+        <line x1="312" y1="105" x2="305" y2="82"/><circle cx="305" cy="78" r="7" fill="#ffffff"/>
+        <line x1="338" y1="105" x2="345" y2="82"/><circle cx="345" cy="78" r="7" fill="#ffffff"/>
+        <circle cx="310" cy="128" r="6" fill="#111827"/>
+        <circle cx="352" cy="195" r="11" fill="#ffffff"/><circle cx="365" cy="240" r="12" fill="#ffffff"/>
+      `,
+      kelinci: () => `
+        <ellipse cx="348" cy="135" rx="18" ry="58" transform="rotate(-10 348 135)" fill="#ffffff"/>
+        <ellipse cx="412" cy="135" rx="18" ry="58" transform="rotate(10 412 135)" fill="#ffffff"/>
+        <ellipse cx="380" cy="335" rx="74" ry="72" fill="#ffffff"/>
+        <circle cx="458" cy="365" r="22" fill="#ffffff"/>
+        <ellipse cx="345" cy="402" rx="28" ry="15" fill="#ffffff"/>
+        <ellipse cx="415" cy="402" rx="28" ry="15" fill="#ffffff"/>
+        <circle cx="380" cy="230" r="62" fill="#ffffff"/>
+        <circle cx="358" cy="220" r="7" fill="#111827"/><circle cx="402" cy="220" r="7" fill="#111827"/>
+        <circle cx="380" cy="238" r="6" fill="#111827"/>
+        <path d="M364 252 Q380 264 396 252" fill="none"/>
+      `,
+      kupu: () => `
+        <ellipse cx="380" cy="275" rx="18" ry="95" fill="#ffffff"/>
+        <circle cx="380" cy="165" r="22" fill="#ffffff"/>
+        <path d="M370 145 Q345 105 330 115" fill="none"/>
+        <path d="M390 145 Q415 105 430 115" fill="none"/>
+        <ellipse cx="285" cy="225" rx="85" ry="62" fill="#ffffff"/>
+        <ellipse cx="475" cy="225" rx="85" ry="62" fill="#ffffff"/>
+        <ellipse cx="295" cy="325" rx="68" ry="52" fill="#ffffff"/>
+        <ellipse cx="465" cy="325" rx="68" ry="52" fill="#ffffff"/>
+        <circle cx="280" cy="220" r="24" fill="#ffffff"/><circle cx="480" cy="220" r="24" fill="#ffffff"/>
+      `,
+      burung: () => `
+        <ellipse cx="375" cy="265" rx="95" ry="68" fill="#ffffff"/>
+        <polygon points="468,255 545,215 535,295" fill="#ffffff"/>
+        <circle cx="305" cy="215" r="52" fill="#ffffff"/>
+        <polygon points="255,215 215,228 255,238" fill="#ffffff"/>
+        <circle cx="292" cy="205" r="7" fill="#111827"/>
+        <path d="M355 245 Q405 185 445 245 Q405 275 355 245 Z" fill="#ffffff"/>
+        <line x1="355" y1="332" x2="355" y2="385"/><line x1="405" y1="332" x2="405" y2="385"/>
       `
     };
 
     function composeColoringSceneSvg(userPrompt, variationSeed) {
       const p = (userPrompt || "Gajah mandi di sungai").toLowerCase();
 
-      // 1. Deteksi Latar Belakang dari Perintah Pengguna
+      // 1. Deteksi Latar Belakang (8 Latar)
       let bgKey = "taman";
       if (p.includes("sungai") || p.includes("mandi") || p.includes("air") || p.includes("danau")) bgKey = "sungai";
-      else if (p.includes("laut") || p.includes("ikan") || p.includes("pantai") || p.includes("samudra")) bgKey = "laut";
+      else if (p.includes("laut") || p.includes("ikan") || p.includes("pantai") || p.includes("kapal")) bgKey = "laut";
       else if (p.includes("bulan") || p.includes("bintang") || p.includes("angkasa") || p.includes("roket") || p.includes("planet")) bgKey = "angkasa";
       else if (p.includes("gunung") || p.includes("bukit") || p.includes("dino")) bgKey = "gunung";
-      else if (p.includes("taman") || p.includes("bunga") || p.includes("kebun") || p.includes("rumah")) bgKey = "taman";
-
-      // 2. Deteksi Subjek Utama dari Perintah Pengguna
-      let subjectSvg = "";
-      if (p.includes("gajah")) {
-        const isBathing = p.includes("mandi") || p.includes("air") || p.includes("sungai") || variationSeed % 2 === 0;
-        subjectSvg = SVG_SUBJECTS.gajah(isBathing, variationSeed);
-      } else if (p.includes("kucing")) {
-        const hasBall = p.includes("bola") || p.includes("main") || variationSeed % 2 === 0;
-        subjectSvg = SVG_SUBJECTS.kucing(hasBall, variationSeed);
-      } else if (p.includes("dino")) {
-        subjectSvg = SVG_SUBJECTS.dinosaurus(variationSeed);
-      } else if (p.includes("roket") || p.includes("pesawat")) {
-        subjectSvg = SVG_SUBJECTS.roket(variationSeed);
-      } else if (p.includes("ikan") || p.includes("kura") || p.includes("laut")) {
-        const hasTurtle = p.includes("kura") || variationSeed % 2 === 0;
-        subjectSvg = SVG_SUBJECTS.ikan(hasTurtle, variationSeed);
-      } else if (p.includes("mobil") || p.includes("kendaraan") || p.includes("rumah")) {
-        subjectSvg = SVG_SUBJECTS.mobil(variationSeed);
-      } else if (p.includes("singa") || p.includes("jerapah") || p.includes("hutan")) {
-        subjectSvg = SVG_SUBJECTS.singa(p.includes("jerapah"), variationSeed);
-      } else if (p.includes("kelinci") || p.includes("kupu")) {
-        subjectSvg = SVG_SUBJECTS.kelinci(variationSeed);
-      } else {
-        // Jika perintah sangat unik/umum, acak dari seluruh koleksi subjek agar selalu variatif
-        const allFns = [
-          () => SVG_SUBJECTS.gajah(true, variationSeed),
-          () => SVG_SUBJECTS.kucing(true, variationSeed),
-          () => SVG_SUBJECTS.dinosaurus(variationSeed),
-          () => SVG_SUBJECTS.roket(variationSeed),
-          () => SVG_SUBJECTS.ikan(true, variationSeed),
-          () => SVG_SUBJECTS.mobil(variationSeed),
-          () => SVG_SUBJECTS.singa(true, variationSeed),
-          () => SVG_SUBJECTS.kelinci(variationSeed)
-        ];
-        subjectSvg = allFns[variationSeed % allFns.length]();
+      else if (p.includes("kota") || p.includes("mobil") || p.includes("rumah") || p.includes("jalan")) bgKey = "kota";
+      else if (p.includes("awan") || p.includes("pesawat") || p.includes("langit") || p.includes("terbang")) bgKey = "awan";
+      else if (p.includes("rumput") || p.includes("hutan") || p.includes("singa") || p.includes("jerapah")) bgKey = "padang";
+      else {
+        const bgKeys = Object.keys(SVG_BACKGROUNDS);
+        bgKey = bgKeys[variationSeed % bgKeys.length];
       }
 
-      // 3. Tambahkan Dekorasi Acak (Burung / Kupu-kupu di Langit) agar tiap klik selalu berbeda
-      const skyDeco = variationSeed % 2 === 0
-        ? `<path d="M350 95 Q362 82 374 95 Q386 82 398 95" fill="none"/>
-           <path d="M415 115 Q425 104 435 115 Q445 104 455 115" fill="none"/>`
-        : `<path d="M270 110 Q282 98 294 110 Q306 98 318 110" fill="none"/>`;
+      // 2. Deteksi Subjek Utama (16 Subjek)
+      let subjectSvg = "";
+      if (p.includes("gajah")) subjectSvg = SVG_SUBJECTS.gajah(p.includes("mandi") || p.includes("sungai") || variationSeed % 2 === 0);
+      else if (p.includes("kucing")) subjectSvg = SVG_SUBJECTS.kucing(p.includes("bola") || variationSeed % 2 === 0);
+      else if (p.includes("dino")) subjectSvg = SVG_SUBJECTS.dinosaurus();
+      else if (p.includes("roket")) subjectSvg = SVG_SUBJECTS.roket();
+      else if (p.includes("ikan")) subjectSvg = SVG_SUBJECTS.ikan();
+      else if (p.includes("kura")) subjectSvg = SVG_SUBJECTS.kura();
+      else if (p.includes("mobil")) subjectSvg = SVG_SUBJECTS.mobil();
+      else if (p.includes("kereta")) subjectSvg = SVG_SUBJECTS.kereta();
+      else if (p.includes("pesawat")) subjectSvg = SVG_SUBJECTS.pesawat();
+      else if (p.includes("kapal") || p.includes("perahu")) subjectSvg = SVG_SUBJECTS.kapal();
+      else if (p.includes("robot")) subjectSvg = SVG_SUBJECTS.robot();
+      else if (p.includes("singa")) subjectSvg = SVG_SUBJECTS.singa();
+      else if (p.includes("jerapah")) subjectSvg = SVG_SUBJECTS.jerapah();
+      else if (p.includes("kelinci")) subjectSvg = SVG_SUBJECTS.kelinci();
+      else if (p.includes("kupu")) subjectSvg = SVG_SUBJECTS.kupu();
+      else if (p.includes("burung")) subjectSvg = SVG_SUBJECTS.burung();
+      else {
+        const allKeys = Object.keys(SVG_SUBJECTS);
+        const chosenKey = allKeys[variationSeed % allKeys.length];
+        subjectSvg = SVG_SUBJECTS[chosenKey](true);
+      }
 
       const bgSvg = SVG_BACKGROUNDS[bgKey](variationSeed);
 
-      return `<svg viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      // Transformasi Posisi Subjek sesuai Slider Pengguna (Geser X, Geser Y, Zoom, Flip)
+      const scaleFactor = (imgScale / 100).toFixed(2);
+      const transformStr = `translate(${380 + imgPosX}, ${270 + imgPosY}) scale(${imgFlipX * scaleFactor}, ${scaleFactor}) translate(-380, -270)`;
+
+      return `<svg id="coloringSvgCanvas" viewBox="0 0 760 540" fill="none" stroke="#111827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
         <rect x="4" y="4" width="752" height="532" rx="14" fill="#ffffff" stroke="#111827" stroke-width="3"/>
         ${bgSvg}
-        ${skyDeco}
-        ${subjectSvg}
+        <g id="movableSubjectGroup" transform="${transformStr}">
+          ${subjectSvg}
+        </g>
       </svg>`;
     }
 
+    function applySubjectTransform() {
+      const group = document.getElementById("movableSubjectGroup");
+      if (!group) return;
+      const scaleFactor = (imgScale / 100).toFixed(2);
+      group.setAttribute(
+        "transform",
+        `translate(${380 + imgPosX}, ${270 + imgPosY}) scale(${imgFlipX * scaleFactor}, ${scaleFactor}) translate(-380, -270)`
+      );
+    }
+
     // =========================================================================
-    // GENERATOR TUGAS BELAJAR (MENULIS, MEMBACA, BERHITUNG)
+    // GENERATOR MENULIS HURUF & ANGKA BERTINGKAT
     // =========================================================================
 
     function splitIndonesianSyllables(word) {
@@ -1155,36 +1291,112 @@
       return parts && parts.length > 0 ? parts : [clean];
     }
 
+    function buildLetterWritingItems(userPrompt, level, count) {
+      const cleanWords = (userPrompt || "Gajah mandi di sungai")
+        .toUpperCase()
+        .replace(/[^A-Z\s]/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const defaultWords = ["GAJAH", "SUNGAI", "KUCING", "BOLA", "ROKET", "BUNGA", "IKAN", "MOBIL", "APEL", "BUKU"];
+      const sourceWords = cleanWords.length > 0 ? [...cleanWords, ...defaultWords] : defaultWords;
+
+      if (level === 1) {
+        // Tingkat 1: 1 Huruf Tunggal (Huruf depan dari perintah + abjad acak)
+        const promptChars = Array.from(new Set(sourceWords.join("").split("")));
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+        const pool = [...promptChars, ...shuffleArray(alphabet)];
+        return Array.from({ length: count }, (_, idx) => {
+          const ch = pool[idx % pool.length];
+          return {
+            sample: `${ch} ${ch.toLowerCase()}`,
+            trace: ch,
+            hint: `Tingkat 1 • Huruf "${ch}"`,
+            wide: false
+          };
+        });
+      }
+
+      if (level === 2) {
+        // Tingkat 2: Suku Kata (2-3 huruf)
+        let syllablesPool = [];
+        sourceWords.forEach(w => {
+          syllablesPool.push(...splitIndonesianSyllables(w));
+        });
+        syllablesPool = Array.from(new Set(syllablesPool));
+        return Array.from({ length: count }, (_, idx) => {
+          const syl = syllablesPool[idx % syllablesPool.length];
+          return {
+            sample: syl,
+            trace: syl,
+            hint: `Tingkat 2 • Suku kata "${syl}"`,
+            wide: false
+          };
+        });
+      }
+
+      if (level === 3) {
+        // Tingkat 3: Kata Pendek (3-6 huruf)
+        const shortWords = Array.from(new Set(sourceWords.filter(w => w.length <= 6)));
+        const pool = shortWords.length ? shortWords : ["BOLA", "IKAN", "BUKU", "APEL", "GAJAH", "ROKET"];
+        return Array.from({ length: count }, (_, idx) => {
+          const word = pool[idx % pool.length];
+          return {
+            sample: word,
+            trace: word,
+            hint: `Tingkat 3 • Kata pendek`,
+            wide: true
+          };
+        });
+      }
+
+      // Tingkat 4: Kata Panjang / Gabungan
+      const longWords = ["MATAHARI", "KUPU-KUPU", "DINOSAURUS", "BERMAIN BOLA", "MANDI DI SUNGAI", "PESAWAT TERBANG"];
+      const customPhrase = userPrompt.trim().length > 5 ? [userPrompt.trim().toUpperCase()] : [];
+      const pool = [...customPhrase, ...shuffleArray(longWords)];
+      return Array.from({ length: count }, (_, idx) => {
+        const phrase = pool[idx % pool.length];
+        return {
+          sample: phrase,
+          trace: phrase,
+          hint: `Tingkat 4 • Kata / Kalimat`,
+          wide: true
+        };
+      });
+    }
+
+    function buildNumberWritingItems(level, count) {
+      let min = 1, max = 9, label = "Tingkat 1 • Satuan (1–9)";
+      if (level === 2) { min = 10; max = 20; label = "Tingkat 2 • Belasan (10–20)"; }
+      else if (level === 3) { min = 21; max = 50; label = "Tingkat 3 • Puluhan (21–50)"; }
+      else if (level === 4) { min = 50; max = 100; label = "Tingkat 4 • Angka Besar (50–100)"; }
+
+      const nums = [];
+      for (let n = min; n <= max; n++) nums.push(n);
+      const selected = level === 1 ? nums.slice(0, count) : shuffleArray(nums).slice(0, count).sort((a, b) => a - b);
+
+      return selected.map(n => {
+        const dots = n <= 10 ? "🔵".repeat(n) : `${n} satuan`;
+        return {
+          sample: String(n),
+          trace: String(n),
+          hint: `${label} (${dots})`,
+          wide: false
+        };
+      });
+    }
+
+    // =========================================================================
+    // GENERATOR TUGAS BERGAMBAR LAINNYA
+    // =========================================================================
+
     function extractItemsFromUserPrompt(userPrompt) {
       const lower = (userPrompt || "gajah mandi di sungai").toLowerCase();
       const matched = KEYWORD_ITEMS.filter(item => item.keys.some(k => lower.includes(k)));
-
-      const rawWords = userPrompt
-        .replace(/[^a-zA-Z\s-]/g, "")
-        .split(/\s+/)
-        .filter(w => w.length >= 3 && !["dan", "yang", "di", "ke", "dari", "sedang", "pada"].includes(w.toLowerCase()));
-
-      const customWordItems = rawWords.map((w, idx) => {
-        const existing = matched.find(m => m.word.toLowerCase() === w.toLowerCase());
-        if (existing) return existing;
-        const fallbackEmojis = ["🎨", "🌟", "📘", "🎈", "🧩", "🌈"];
-        return {
-          emoji: matched[idx % Math.max(1, matched.length)]?.emoji || fallbackEmojis[idx % fallbackEmojis.length],
-          name: w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(),
-          syllables: splitIndonesianSyllables(w),
-          word: w.toUpperCase()
-        };
-      });
-
       const combinedObjects = matched.length > 0
-        ? [...matched, ...shuffleArray(KEYWORD_ITEMS.filter(k => !matched.includes(k))).slice(0, 5)]
+        ? [...matched, ...shuffleArray(KEYWORD_ITEMS.filter(k => !matched.includes(k))).slice(0, 6)]
         : shuffleArray(KEYWORD_ITEMS).slice(0, 8);
-
-      const combinedWords = customWordItems.length > 0
-        ? [...customWordItems, ...matched, ...shuffleArray(KEYWORD_ITEMS).slice(0, 5)]
-        : shuffleArray(KEYWORD_ITEMS).slice(0, 8);
-
-      return { objects: combinedObjects, words: combinedWords };
+      return { objects: combinedObjects, words: combinedObjects };
     }
 
     function renderEmojis(emoji, count, crossedCount = 0) {
@@ -1211,37 +1423,37 @@
         };
       }
 
-      if (currentMode === "writing") {
-        const pool = shuffleArray(extracted.words);
-        const items = Array.from({ length: count }, (_, idx) => {
-          const item = pool[idx % pool.length];
-          return {
-            symbol: `${item.emoji} ${item.word}`,
-            trace: item.word,
-            hint: `Tebalkan kata "${item.word}"`
-          };
-        });
+      if (currentMode === "writing_letters") {
+        const level = parseInt(document.getElementById("letterLevel").value, 10);
         return {
-          title: `✍️ Latihan Menulis: ${cleanPrompt}`,
-          instruction: "Tebalkan kata-kata di bawah ini dengan rapi sesuai contoh!",
-          items
+          title: `🔤 Latihan Menulis Huruf (Tingkat ${level})`,
+          instruction: "Tebalkan contoh huruf/kata pada kotak putus-putus, lalu tulis mandiri di kotak kosong!",
+          items: buildLetterWritingItems(cleanPrompt, level, count)
+        };
+      }
+
+      if (currentMode === "writing_numbers") {
+        const level = parseInt(document.getElementById("numberLevel").value, 10);
+        return {
+          title: `🔢 Latihan Menulis Angka (Tingkat ${level})`,
+          instruction: "Tebalkan angka pada garis putus-putus, lalu tulis ulang dengan rapi!",
+          items: buildNumberWritingItems(level, count)
         };
       }
 
       if (currentMode === "reading") {
         const pool = shuffleArray(extracted.words);
-        const items = Array.from({ length: count }, (_, idx) => pool[idx % pool.length]);
         return {
           title: `📖 Latihan Membaca: ${cleanPrompt}`,
           instruction: "Eja setiap suku kata dengan lantang, lalu baca kata lengkapnya!",
-          items
+          items: Array.from({ length: count }, (_, idx) => pool[idx % pool.length])
         };
       }
 
       if (currentMode === "counting") {
         const objPool = shuffleArray(extracted.objects);
         return {
-          title: `🔢 Berhitung Benda: ${cleanPrompt}`,
+          title: `🧮 Berhitung Benda: ${cleanPrompt}`,
           instruction: "Hitung berapa banyak gambar benda pada setiap kotak!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
@@ -1282,27 +1494,13 @@
       if (currentMode === "multiplication") {
         const objPool = shuffleArray(extracted.objects);
         return {
-          title: `✖️ Perkalian: ${cleanPrompt}`,
-          instruction: "Hitung total benda dari seluruh kelompok!",
+          title: `✖️ Perkalian & Pembagian: ${cleanPrompt}`,
+          instruction: "Hitung total kelompok benda atau bagi rata benda berikut!",
           items: Array.from({ length: count }, (_, idx) => {
             const obj = objPool[idx % objPool.length];
             const groups = randInt(2, 4);
             const perGroup = randInt(2, 5);
             return { obj, groups, perGroup, ans: groups * perGroup };
-          })
-        };
-      }
-
-      if (currentMode === "division") {
-        const objPool = shuffleArray(extracted.objects);
-        return {
-          title: `➗ Pembagian: ${cleanPrompt}`,
-          instruction: "Bagi rata seluruh benda ke beberapa bagian!",
-          items: Array.from({ length: count }, (_, idx) => {
-            const obj = objPool[idx % objPool.length];
-            const parts = randInt(2, 4);
-            const each = randInt(1, 5);
-            return { obj, parts, each, total: parts * each };
           })
         };
       }
@@ -1323,33 +1521,45 @@
       document.getElementById("wsInstruction").textContent = currentGeneratedData.instruction;
       const contentEl = document.getElementById("wsContent");
       const toggleKeyBtn = document.getElementById("btnToggleKey");
+      const posBox = document.getElementById("positionControlBox");
       const footerRight = document.getElementById("footerRightText");
 
       if (currentMode === "coloring") {
         toggleKeyBtn.classList.add("hidden");
+        posBox.classList.remove("hidden");
         footerRight.textContent = `Lembar Mewarnai 1 Halaman Penuh • Variasi ${currentGeneratedData.variationCode}`;
         contentEl.innerHTML = `
           <div class="single-coloring-sheet">
             ${currentGeneratedData.svg}
             <div class="scene-caption-bar">
               <span>Tema: ${currentGeneratedData.caption}</span>
-              <span>Nilai / Bintang: ⭐ ⭐ ⭐ ⭐ ⭐</span>
+              <span>Bintang Prestasi: ⭐ ⭐ ⭐ ⭐ ⭐</span>
             </div>
           </div>`;
+        applySubjectTransform();
       } else {
-        toggleKeyBtn.classList.remove("hidden");
-        footerRight.innerHTML = `Kunci Jawaban: <strong>${showKey ? "Ditampilkan" : "Tersembunyi"}</strong>`;
+        posBox.classList.add("hidden");
+        const isWriting = currentMode === "writing_letters" || currentMode === "writing_numbers";
+        toggleKeyBtn.classList.toggle("hidden", isWriting);
+        footerRight.innerHTML = isWriting
+          ? "Latihan Menulis Bertingkat — Siap Cetak A4"
+          : `Kunci Jawaban: <strong>${showKey ? "Ditampilkan" : "Tersembunyi"}</strong>`;
+
         const items = currentGeneratedData.items;
 
-        if (currentMode === "writing") {
+        if (isWriting) {
           const rows = items.map((item) => {
-            const cells = Array.from({ length: 4 }, () => `<div class="trace-cell">${item.trace}</div>`).join("");
+            const colsCount = item.wide ? 3 : 5;
+            const cells = Array.from({ length: colsCount }, (_, cIdx) => {
+              const isBlank = cIdx === colsCount - 1;
+              return `<div class="trace-cell ${isBlank ? "blank-practice" : ""}">${item.trace}</div>`;
+            }).join("");
             return `<div class="tracing-row">
-              <div>
-                <div class="tracing-sample">${item.symbol}</div>
-                <div style="font-size:11px;color:#64748b;text-align:center;">${item.hint}</div>
+              <div class="tracing-sample-box">
+                <div class="tracing-sample">${item.sample}</div>
+                <div class="tracing-subhint">${item.hint}</div>
               </div>
-              <div class="tracing-lines">${cells}</div>
+              <div class="tracing-lines ${item.wide ? "wide-cols" : ""}">${cells}</div>
             </div>`;
           }).join("");
           contentEl.innerHTML = `<div>${rows}</div>`;
@@ -1409,14 +1619,6 @@
             </div>`;
           }).join("");
           contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
-        } else if (currentMode === "division") {
-          const cards = items.map((it, idx) => `
-            <div class="item-card">
-              <div class="item-header">Soal ${idx + 1} — ${it.total} ${it.obj.name} dibagi ${it.parts} bagian</div>
-              <div class="visual-art"><div class="emoji-group">${renderEmojis(it.obj.emoji, it.total)}</div></div>
-              <div class="math-expr">${it.total} ÷ ${it.parts} = <span class="blank-box">${showKey ? it.each : ""}</span></div>
-            </div>`).join("");
-          contentEl.innerHTML = `<div class="grid-items">${cards}</div>`;
         }
       }
 
@@ -1441,19 +1643,33 @@
         card.classList.add("active");
         currentMode = card.dataset.mode;
 
-        document.getElementById("selectedModeTitle").textContent = `🤖 Perintah untuk ${MODE_LABELS[currentMode]}`;
+        document.getElementById("selectedModeTitle").textContent = `🤖 Pengaturan ${MODE_LABELS[currentMode]}`;
         document.getElementById("step2Panel").classList.remove("hidden");
 
-        // Sembunyikan pilihan jumlah soal jika mode mewarnai (karena 1 lembar = 1 gambar besar)
+        // Tampilkan input yang relevan saja sesuai mode
         const isColoring = currentMode === "coloring";
-        document.getElementById("countFieldWrap").classList.toggle("hidden", isColoring);
-        document.getElementById("levelFieldWrap").classList.toggle("hidden", isColoring);
+        const isLetterWriting = currentMode === "writing_letters";
+        const isNumberWriting = currentMode === "writing_numbers";
+        const isMath = ["counting", "addition", "subtraction", "multiplication"].includes(currentMode);
 
-        document.getElementById("aiPromptInput").focus();
+        document.getElementById("promptChips").classList.toggle("hidden", isNumberWriting);
+        document.getElementById("letterLevelWrap").classList.toggle("hidden", !isLetterWriting);
+        document.getElementById("numberLevelWrap").classList.toggle("hidden", !isNumberWriting);
+        document.getElementById("countFieldWrap").classList.toggle("hidden", isColoring);
+        document.getElementById("mathLevelWrap").classList.toggle("hidden", !isMath);
+
+        if (isNumberWriting) {
+          document.getElementById("aiPromptInput").placeholder = "Opsional: Judul latihan angka (misal: Belajar Angka Kelas 1)";
+        } else {
+          document.getElementById("aiPromptInput").placeholder = "Ketik bebas: gajah mandi di sungai, robot luar angkasa, kapal di laut...";
+        }
+
+        // Langsung tampilkan hasil awal saat memilih kategori agar terasa instan
+        runInstantGeneration(true);
       });
     });
 
-    // Klik Ide Cepat -> Langsung Buat Gambar Seketika
+    // Klik Ide Cepat
     document.querySelectorAll(".theme-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         document.getElementById("aiPromptInput").value = chip.dataset.prompt;
@@ -1461,7 +1677,7 @@
       });
     });
 
-    // Tekan Enter di Kotak Perintah -> Langsung Buat
+    // Enter di kotak perintah
     document.getElementById("aiPromptInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -1469,9 +1685,53 @@
       }
     });
 
-    // Tombol Buat & Variasi Baru
+    // Perubahan Tingkat Menulis & Jumlah Soal langsung memperbarui lembar
+    document.getElementById("letterLevel").addEventListener("change", () => runInstantGeneration(false));
+    document.getElementById("numberLevel").addEventListener("change", () => runInstantGeneration(false));
+    document.getElementById("itemCount").addEventListener("change", () => runInstantGeneration(false));
+    document.getElementById("maxNumber").addEventListener("change", () => runInstantGeneration(false));
+
+    // Tombol Buat & Acak Variasi
     document.getElementById("btnGenerate").addEventListener("click", () => runInstantGeneration(true));
     document.getElementById("btnRegenerate").addEventListener("click", () => runInstantGeneration(false));
+
+    // Kontrol Ubah Posisi Gambar Real-time
+    document.getElementById("rangePosX").addEventListener("input", (e) => {
+      imgPosX = parseInt(e.target.value, 10);
+      document.getElementById("valPosX").textContent = imgPosX;
+      applySubjectTransform();
+    });
+
+    document.getElementById("rangePosY").addEventListener("input", (e) => {
+      imgPosY = parseInt(e.target.value, 10);
+      document.getElementById("valPosY").textContent = imgPosY;
+      applySubjectTransform();
+    });
+
+    document.getElementById("rangeScale").addEventListener("input", (e) => {
+      imgScale = parseInt(e.target.value, 10);
+      document.getElementById("valScale").textContent = `${imgScale}%`;
+      applySubjectTransform();
+    });
+
+    document.getElementById("btnFlipImg").addEventListener("click", () => {
+      imgFlipX = imgFlipX === 1 ? -1 : 1;
+      applySubjectTransform();
+    });
+
+    document.getElementById("btnResetPos").addEventListener("click", () => {
+      imgPosX = 0;
+      imgPosY = 0;
+      imgScale = 100;
+      imgFlipX = 1;
+      document.getElementById("rangePosX").value = 0;
+      document.getElementById("rangePosY").value = 0;
+      document.getElementById("rangeScale").value = 100;
+      document.getElementById("valPosX").textContent = "0";
+      document.getElementById("valPosY").textContent = "0";
+      document.getElementById("valScale").textContent = "100%";
+      applySubjectTransform();
+    });
 
     // Update Nama Real-time
     document.getElementById("studentName").addEventListener("input", renderWorksheetFromState);
@@ -1487,7 +1747,7 @@
     document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
       const btn = document.getElementById("btnDownloadPdf");
       const element = document.getElementById("worksheet");
-      const rawPrompt = (document.getElementById("aiPromptInput").value.trim() || "lembar-mewarnai")
+      const rawPrompt = (document.getElementById("aiPromptInput").value.trim() || "lembar-kerja")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
 
